@@ -182,7 +182,10 @@ class Engine:
             # from fill to close.
             pre = ref.dropna()
             held_before = _shares_before(shares, trades, d).reindex(pre.index).fillna(0.0)
-            price_pnl = float((held_before * (marks.reindex(pre.index).fillna(pre) - pre)).sum())
+            # Use today's close for every pre-trade holding, including names fully sold
+            # today (they are no longer in ``marks``); a name with no bar keeps its ref.
+            pre_marks = c_today.reindex(pre.index).fillna(pre)
+            price_pnl = float((held_before * (pre_marks - pre)).sum())
             expected = prev_nav + price_pnl + trade_pnl + div_cash - day_costs
             if i > 0 and abs(nav - expected) > self.tol * max(1.0, abs(prev_nav)):
                 raise AccountingError(f"{d.date()}: NAV {nav:.6f} != expected {expected:.6f}")

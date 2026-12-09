@@ -118,3 +118,23 @@ def test_missing_bar_rejects_order_and_marks_stale():
         BuyAndHold({"A": 0.5, "B": 0.5}), b.date.min(), b.date.max()
     )
     assert "rejected_no_bar" in set(res.trades["status"])
+
+
+def test_identity_holds_when_position_fully_exited():
+    """Regression: a name sold to zero at the open still has P&L from the prior close to
+    the fill; the accounting check must include it (found on real data, 2026-12-09)."""
+    bars = make_bars(ids=("A", "B"), periods=40, seed=7)
+
+    class Flip:
+        n = 0
+
+        def target(self, as_of, pit):
+            self.n += 1
+            return pd.Series({"A": 1.0}) if self.n % 2 else pd.Series({"B": 1.0})
+
+    obs = pd.DataFrame(
+        columns=["security_id", "field", "effective_at", "value", "available_at", "source"]
+    )
+    pit = PITStore(bars, empty_actions(), obs)
+    res = Engine(pit).run(Flip(), bars["date"].min(), bars["date"].max())
+    assert (res.trades["shares"] < 0).any()
