@@ -68,7 +68,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 
 | ID | Name | Family | Status | Deflated SR | DSR | PBO | Marginal ΔSR to portfolio | Last update |
 |---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+| S001 | Risk-adjusted momentum with trend gate | momentum | in_development | — | — | — | — | 2026-12-09 |
 
 **Running trial count:** total trials 0, N_eff 0 (from `research/trials.jsonl`).
 
@@ -139,4 +139,31 @@ Copy this for each new idea (`S###` IDs, never reused). The **Pre-registration**
 
 ## Entries
 
-*(none yet)*
+### S001 · Risk-adjusted momentum with trend gate
+
+**Status:** in_development · **Family:** momentum (with trend-filter timing) · **Created:** 2026-12-09 · **Last updated:** 2026-12-09
+**Related prior ideas:** none (first entry) · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: see `git log -- research/ideas/S001.md`, first commit)
+- **Hypothesis & economic rationale:** smooth intermediate-term winners keep outperforming (under-reaction to gradual news, lagged performance-chasing flows). Vol-scaling favours steady winners and lowers crash exposure. Full text in `research/ideas/S001.md`.
+- **Expected regime:** trending and steady bull markets; fails at sharp reversals and in trendless chop.
+- **Universe, frequency & intended holding period:** `us_large_cap_static` (107 names, 11 sectors, SURVIVORSHIP_BIASED); monthly rebalance; 2–6 month holds.
+- **Signal definition & decision-time information:** score = total return (t−L → t−21) / its daily vol; top q by score; inverse-63d-vol weights, 10% name cap, 30% sector cap; optional 200d-SMA gate on the equal-weight index → cash. Decided at the close, executed next open.
+- **Data sources & point-in-time limitations:** Yahoo (no delisted names, no permanent IDs). No macro.
+- **Benchmark (exposure-matched) & cost assumptions:** SPY and equal-weight universe at matched exposure; plain 12-1 momentum as factor proxy. Default cost model, ×1.5/×2 stress.
+- **Entry / exit families (RISK.md §4):** rank-based entry/exit at monthly rebalance; trend-gate exit to cash.
+- **Selection rule for the final configuration:** highest median-path DSR over the 8-trial grid (L ∈ {126,252}, q ∈ {0.1,0.2}, gate ∈ {off,on}), subject to neighbour-median Sharpe ≥ 70% of the optimum.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08 (`research/holdout.yaml`).
+- **Kill criteria:** DSR < 0.95, PBO > 0.25, exposure-matched excess ≤ 0, DSR at costs ×2 < 0.90, P&L concentration in one year/sector, or DD₉₉ beyond DD_max after RISK.md budget scaling.
+- **Expected correlation to existing strategies:** none exist; 0.6–0.8 to the equal-weight market without the gate.
+
+#### Development results (CPCV)
+*Pending.*
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+
+#### Next step
+- Implement the strategy and run the 8-trial CPCV grid on the development set.
+

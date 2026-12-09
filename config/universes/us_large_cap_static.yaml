@@ -1,0 +1,115 @@
+# Static US large-cap universe: roughly the S&P 100 as of 2026-12.
+# SURVIVORSHIP_BIASED: membership is today's list applied to the past, with no delisted
+# names (e.g. no Lehman, GE-era losers that left the index). Results built on it cannot pass
+# to paper on that evidence alone (RESEARCH.md §1). Sector = current GICS sector.
+# start is a floor: a name only enters once it has price history (IPO, spin-off).
+name: us_large_cap_static
+point_in_time: false
+members:
+  - {security_id: "YF:AAPL", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:MSFT", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:NVDA", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:AVGO", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:ORCL", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:CRM", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:ADBE", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:CSCO", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:ACN", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:IBM", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:INTC", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:AMD", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:QCOM", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:TXN", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:INTU", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:AMAT", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:MU", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:ADI", start: 2000-01-01, sector: "Information Technology"}
+  - {security_id: "YF:GOOGL", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:META", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:NFLX", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:DIS", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:CMCSA", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:T", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:VZ", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:TMUS", start: 2000-01-01, sector: "Communication Services"}
+  - {security_id: "YF:AMZN", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:TSLA", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:HD", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:MCD", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:NKE", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:LOW", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:SBUX", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:BKNG", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:TGT", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:GM", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:F", start: 2000-01-01, sector: "Consumer Discretionary"}
+  - {security_id: "YF:WMT", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:PG", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:KO", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:PEP", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:COST", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:PM", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:MO", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:MDLZ", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:CL", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:KHC", start: 2000-01-01, sector: "Consumer Staples"}
+  - {security_id: "YF:UNH", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:JNJ", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:LLY", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:MRK", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:ABBV", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:PFE", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:TMO", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:ABT", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:DHR", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:BMY", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:AMGN", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:GILD", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:MDT", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:CVS", start: 2000-01-01, sector: "Health Care"}
+  - {security_id: "YF:BRK-B", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:JPM", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:V", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:MA", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:BAC", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:WFC", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:GS", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:MS", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:C", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:AXP", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:BLK", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:SCHW", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:USB", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:COF", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:MET", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:AIG", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:PYPL", start: 2000-01-01, sector: "Financials"}
+  - {security_id: "YF:GE", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:CAT", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:HON", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:UNP", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:UPS", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:RTX", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:LMT", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:BA", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:DE", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:MMM", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:FDX", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:EMR", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:GD", start: 2000-01-01, sector: "Industrials"}
+  - {security_id: "YF:XOM", start: 2000-01-01, sector: "Energy"}
+  - {security_id: "YF:CVX", start: 2000-01-01, sector: "Energy"}
+  - {security_id: "YF:COP", start: 2000-01-01, sector: "Energy"}
+  - {security_id: "YF:SLB", start: 2000-01-01, sector: "Energy"}
+  - {security_id: "YF:EOG", start: 2000-01-01, sector: "Energy"}
+  - {security_id: "YF:OXY", start: 2000-01-01, sector: "Energy"}
+  - {security_id: "YF:NEE", start: 2000-01-01, sector: "Utilities"}
+  - {security_id: "YF:DUK", start: 2000-01-01, sector: "Utilities"}
+  - {security_id: "YF:SO", start: 2000-01-01, sector: "Utilities"}
+  - {security_id: "YF:EXC", start: 2000-01-01, sector: "Utilities"}
+  - {security_id: "YF:AMT", start: 2000-01-01, sector: "Real Estate"}
+  - {security_id: "YF:SPG", start: 2000-01-01, sector: "Real Estate"}
+  - {security_id: "YF:PLD", start: 2000-01-01, sector: "Real Estate"}
+  - {security_id: "YF:LIN", start: 2000-01-01, sector: "Materials"}
+  - {security_id: "YF:DOW", start: 2000-01-01, sector: "Materials"}
+  - {security_id: "YF:NEM", start: 2000-01-01, sector: "Materials"}

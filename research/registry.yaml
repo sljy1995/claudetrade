@@ -1,0 +1,8 @@
+# Machine-readable strategy status (CLAUDE.md, STRATEGIES.md lifecycle).
+strategies:
+  S001:
+    name: Risk-adjusted momentum with trend gate
+    family: momentum
+    status: in_development
+    idea: research/ideas/S001.md
+    created: 2026-12-09

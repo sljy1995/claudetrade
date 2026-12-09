@@ -1,0 +1,19 @@
+# Holdout boundary (RESEARCH.md §2). Fixed 2026-12-09, BEFORE any strategy development on
+# real data. Never moved. Evaluated once per frozen specification.
+#
+# Sizing: no development Sharpe exists yet, so MinTRL uses a literature prior for the first
+# family (risk-adjusted cross-sectional momentum in US large caps, annual SR ≈ 0.7;
+# Barroso & Santa-Clara 2015, Daniel & Moskowitz 2016), daily skew −0.5, kurtosis 6, 95%
+# one-sided: MinTRL = 1 + (1 − γ3·SR + (γ4−1)/4·SR²)·(z/SR)² = 1,427 trading days (5.7 y).
+# That clears the 18-month floor and spans the 2022 bear market (a high-vol regime).
+# If a strategy's development MinTRL later exceeds this length, its holdout result is
+# reported with reduced confidence; the boundary still does not move.
+data_snapshot: yahoo_us_equities@d80ed3aadbcb5aecd530d3d85d4348d5a90c00045c830fd1ca5b396af02bf086
+development:
+  start: 2000-01-03
+  end: 2021-03-04
+embargo_trading_days: 21  # max holding / label horizon of monthly-rebalanced strategies
+holdout:
+  start: 2021-04-06
+  end: 2026-12-08
+  trading_days: 1427
