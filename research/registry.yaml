@@ -1,0 +1,12 @@
+# Machine-readable strategy status (CLAUDE.md, STRATEGIES.md lifecycle).
+strategies:
+  S001:
+    name: Risk-adjusted momentum with trend gate
+    family: momentum
+    status: rejected
+    decided: 2026-12-09
+    reason: selection not significant vs exposure-matched EW (active SR 0.30 ± 0.20); PBO 0.29; SURVIVORSHIP_BIASED
+    report: research/reports/S001/0d469b1.md
+    holdout_used: false
+    idea: research/ideas/S001.md
+    created: 2026-12-09

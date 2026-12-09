@@ -47,3 +47,9 @@ class Universe:
         return cls(
             cfg["name"], df[["security_id", "start", "end"]], bool(cfg.get("point_in_time", False))
         )
+
+
+def load_sectors(path: str | Path) -> dict[str, str]:
+    """security_id → sector from a universe YAML whose members carry a ``sector`` key."""
+    cfg = yaml.safe_load(Path(path).read_text())
+    return {m["security_id"]: m["sector"] for m in cfg["members"] if "sector" in m}

@@ -81,11 +81,21 @@ def from_yfinance_history(ticker: str, hist: pd.DataFrame) -> tuple[pd.DataFrame
 def fetch(
     tickers: list[str], start: str, end: str | None = None
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    import time
+
     import yfinance as yf
 
     all_bars, all_actions, failed = [], [], []
     for t in tickers:
-        hist = yf.Ticker(t).history(start=start, end=end, auto_adjust=False, actions=True)
+        hist = pd.DataFrame()
+        for attempt in range(4):  # Yahoo rate-limits bursts; back off and retry
+            try:
+                hist = yf.Ticker(t).history(start=start, end=end, auto_adjust=False, actions=True)
+            except Exception:  # noqa: BLE001 - yfinance raises assorted errors on throttling
+                hist = pd.DataFrame()
+            if not hist.empty:
+                break
+            time.sleep(2**attempt)
         if hist.empty:
             failed.append(t)
             continue
