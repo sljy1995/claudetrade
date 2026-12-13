@@ -4,6 +4,7 @@ uv run python -m claudetrade.data.fetch yahoo --tickers AAPL MSFT --start 2005-0
 uv run python -m claudetrade.data.fetch yahoo --universe config/universes/us_large_cap_static.yaml \
     --extra SPY --start 2000-01-01
 uv run python -m claudetrade.data.fetch fred --series DGS10 CPIAUCSL UNRATE
+uv run python -m claudetrade.data.fetch fred --market --name fred_market --series DTB3 BAA10Y
 """
 
 from __future__ import annotations
@@ -31,6 +32,9 @@ def main(argv=None):
     f = sub.add_parser("fred")
     f.add_argument("--series", nargs="+", required=True)
     f.add_argument("--name", default="alfred_macro")
+    f.add_argument(
+        "--market", action="store_true", help="daily market quotes (no vintages), next-day lag"
+    )
     args = p.parse_args(argv)
 
     store = SnapshotStore(args.root)
@@ -59,9 +63,10 @@ def main(argv=None):
     else:
         from claudetrade.data.sources import fred
 
-        obs = fred.fetch(args.series)
+        obs = fred.fetch(args.series, market=args.market)
+        src = "fred_market" if args.market else "alfred"
         out["observations"] = store.write(
-            obs, "observations", args.name, {"source": "alfred", "series": sorted(args.series)}
+            obs, "observations", args.name, {"source": src, "series": sorted(args.series)}
         ).content_hash
     print(json.dumps({"name": args.name, **out}, indent=2))
 
