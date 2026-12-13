@@ -14,7 +14,10 @@ strategies:
     name: Trend-timing overlay on SPY with macro confirmation
     family: trend/regime timing
     parent: S001
-    status: in_development
+    status: rejected
+    decided: 2026-12-13
+    reason: timing not significant vs exposure-matched static (active SR 0.35 ± 0.19, active DSR 0.55); absolute DSR in excess of cash 0.926
+    report: research/reports/S002/fd581bf.md
     created: 2026-12-13
     idea: research/ideas/S002.md
     holdout_used: false

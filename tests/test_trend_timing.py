@@ -95,3 +95,23 @@ def test_macro_uses_vintage_known_at_decision():
     assert s.risk_off(eod_available_at(d[-1]), pit) is False  # first print 4.0 < mean
     assert s.last_state["price_bad"] is True
     assert s.last_state["macro_bad"] is False
+
+
+def test_macro_decision_invariant_to_truncating_future_observations():
+    """Truncation test: dropping every bar and observation published after as_of must not
+    change the decision (RESEARCH.md §1; S001 critic finding 9)."""
+    rng = np.random.default_rng(5)
+    c = 100 * np.exp(np.cumsum(rng.normal(0, 0.012, 500)))
+    b = _bars(c)
+    d = pd.DatetimeIndex(b["date"])
+    months = pd.date_range("2009-01-01", d[-1], freq="MS")
+    vals = 5 + np.cumsum(rng.normal(0, 0.2, len(months)))
+    obs = _obs("MACRO:UNRATE", months, vals, [m + pd.Timedelta(days=36) for m in months])
+    full = _pit(b, obs)
+    for i in range(210, 500, 17):
+        as_of = eod_available_at(d[i])
+        cut = _pit(b[b["available_at"] <= as_of], obs[obs["available_at"] <= as_of])
+        s1 = TrendTiming({"YF:SPY": 1.0}, macro="unrate")
+        s2 = TrendTiming({"YF:SPY": 1.0}, macro="unrate")
+        assert s1.risk_off(as_of, full) == s2.risk_off(as_of, cut)
+        assert s1.last_state == s2.last_state

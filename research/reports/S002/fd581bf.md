@@ -102,4 +102,11 @@ No paper or live strategies exist, so the marginal portfolio Sharpe is not defin
 
 ## 10. Decision
 
-**Rejected** on pre-registered kill criteria 1 (timing adds no significant risk-adjusted return over static exposure: active DSR 0.55) and 2 (PBO 0.28 at S = 16). Holdout not run and still untouched.
+**Rejected.** Primary reason: kill criterion 1. Timing adds no significant risk-adjusted return over static exposure (active DSR 0.55 at N = 14; 0.88 at N_eff = 2; PSR 0.944 even uncorrected). Secondary: kill criterion 2 via the absolute DSR measured in excess of cash, 0.926 < 0.95 (critic finding 1). The PBO failure (0.284 at S = 16) depends on the block count and on absolute rather than active ranks, so it isn't relied on. Holdout not run and still untouched.
+
+## Addendum after critic review (2026-12-13)
+
+- **Excess-of-cash Sharpe (critic Major 1).** Now that the engine accrues T-bill interest, absolute Sharpe should be in excess of cash. Selected config: Sharpe 0.65 (not 0.76), absolute DSR 0.926 (fails). Static and SPY: 0.36. The active test is unaffected (cash cancels).
+- **Wording (critic 6).** UNRATE uses the latest vintage known at each decision date (point in time), not strictly the first release.
+- **Truncation leakage test** added (`tests/test_trend_timing.py`); the critic's independent check over 255 decisions found 0 mismatches.
+- Dropping both 2002 and 2008 leaves an active Sharpe of 0.26 (z = 1.19), which supports the rejection.
