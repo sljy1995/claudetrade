@@ -76,6 +76,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | ID | Name | Family | Status | Deflated SR | DSR | PBO | Marginal ΔSR to portfolio | Last update |
 |---|---|---|---|---|---|---|---|---|
 | S001 | Risk-adjusted momentum with trend gate | momentum | rejected | 0.80 | 0.9999* | 0.29 | n/a | 2026-12-09 |
+| S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | in_development | — | — | — | — | 2026-12-13 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52.
 
@@ -208,3 +209,21 @@ Critic verdict: BLOCK (agrees with rejected).
 #### Next step
 - Fix the spin-off double count, then test the trend gate as its own timing overlay (vs EW) or a different family on a point-in-time universe.
 
+
+### S002 · Trend-timing overlay on SPY with macro confirmation
+
+**Status:** in_development · **Family:** volatility-regime and trend filters (timing) · **Created:** 2026-12-13 · **Last updated:** 2026-12-13
+**Related prior ideas:** S001 (its 200-day gate component; expected return ρ 0.7–0.85) · **Parent (if variant):** S001
+
+#### Pre-registration (frozen before testing; commit hash: PREREG)
+- **Hypothesis & economic rationale:** bear markets persist (under-reaction, vol clustering, forced de-leveraging), so a 200-day trend filter exits before the deepest drawdowns. Requiring a macro confirmation (rising unemployment or widening credit spreads) should cut whipsaws in non-recessionary sell-offs. Full text in `research/ideas/S002.md`.
+- **Expected regime:** prolonged recessionary bears (2000–02, 2008–09); loses in V-shaped corrections and chop.
+- **Universe, frequency & intended holding period:** SPY (no survivorship bias); secondary informational overlay on the EW `us_large_cap_static` universe (SURVIVORSHIP_BIASED). Monthly or weekly decisions; risk-on 100% SPY, risk-off 100% T-bills.
+- **Signal definition & decision-time information:** risk_off = (SPY TR index < 200d SMA) AND macro_bad; macro ∈ {none, UNRATE first-release > 12m mean, BAA10Y > 252d mean (next-day lag)}. Decided at the close, executed next open.
+- **Data sources & point-in-time limitations:** Yahoo (spin-off fix applied), ALFRED vintages for UNRATE, FRED market quotes for DTB3/BAA10Y with a one-business-day lag.
+- **Benchmark (exposure-matched) & cost assumptions:** static blend of SPY and T-bills at the strategy's average exposure (primary); SPY buy-and-hold. Default costs, ×1.5/×2, delay +1.
+- **Entry / exit families (RISK.md §4):** regime exit to cash / re-entry at decision dates.
+- **Selection rule for the final configuration:** highest active-return DSR (N = S001+S002 grid trials) among the 6 grid configs (macro × {M, W}), subject to neighbour-median Sharpe ≥ 70% (neighbours include SMA 150/250).
+- **Holdout boundary:** 2021-04-06 → 2026-12-08 (`research/holdout.yaml`).
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or PBO > 0.25; matched excess ≤ 0; costs ×2 DSR < 0.90 or delay +1 active SR ≤ 0; one year > 50% of active log P&L or LOYO active SR not > 0 at 90%; no config stable; EW overlay active SR < 0; DD₉₉ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; 0.7–0.85 with S001's gated configs.

@@ -10,3 +10,11 @@ strategies:
     holdout_used: false
     idea: research/ideas/S001.md
     created: 2026-12-09
+  S002:
+    name: Trend-timing overlay on SPY with macro confirmation
+    family: trend/regime timing
+    parent: S001
+    status: in_development
+    created: 2026-12-13
+    idea: research/ideas/S002.md
+    holdout_used: false
