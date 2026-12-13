@@ -73,9 +73,7 @@ def _get(params: dict) -> dict:
     return r.json()
 
 
-def fetch(
-    series_ids: list[str], api_key: str | None = None, market: bool = False
-) -> pd.DataFrame:
+def fetch(series_ids: list[str], api_key: str | None = None, market: bool = False) -> pd.DataFrame:
     """Vintage (first-release-aware) history by default; ``market=True`` for daily market
     quotes that have no meaningful vintages (see ``from_market_json``)."""
     key = api_key or os.environ.get("FRED_API_KEY")

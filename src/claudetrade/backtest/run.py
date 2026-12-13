@@ -96,8 +96,12 @@ def run_config(
     costs: CostModel,
     tag: str = "grid",
     delay: int = 0,
+    engine_kw: dict | None = None,
+    ids: list[str] | None = None,
+    snapshot: str | None = None,
 ) -> pd.Series | None:
     """CPCV OOS returns for one configuration; logs the trial either way."""
+    engine_kw = {"rebalance": "M", **(engine_kw or {})}
     extra = {"cost_mult": costs.multiplier, "delay": delay, "tag": tag}
     tid = trial_id(strategy, params, extra)
     rec = {
@@ -107,17 +111,17 @@ def run_config(
         "params": params,
         **extra,
         "commit": git_commit(),
-        "snapshot": holdout_cfg()["data_snapshot"],
+        "snapshot": snapshot or holdout_cfg()["data_snapshot"],
         "split": "development",
         "data_range": [str(dates[0].date()), str(dates[-1].date())],
         "cv": CV,
         "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     try:
-        engine = Engine(pit, costs=costs, rebalance="M")
+        engine = Engine(pit, costs=costs, **engine_kw)
         if delay:
             factory = _delayed(factory, delay)
-        paths = run_cpcv(engine, factory, dates, CPCV(**CV))
+        paths = run_cpcv(engine, factory, dates, CPCV(**CV), ids=ids)
         r = paths.median(axis=1)  # identical paths for rule-based strategies
         out_dir = ROOT / f"research/reports/{strategy}/returns"
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -159,6 +163,10 @@ def main(argv=None):
     p.add_argument("--strategy", required=True)
     p.add_argument("--split", choices=["development"], default="development")
     args = p.parse_args(argv)
+    if args.strategy == "S002":
+        from claudetrade.backtest import s002
+
+        return s002.run_grid()
     if args.strategy != "S001":
         raise SystemExit(f"Unknown strategy {args.strategy}")
     cfg = holdout_cfg()["development"]
