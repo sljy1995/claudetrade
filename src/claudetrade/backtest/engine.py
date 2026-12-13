@@ -13,7 +13,7 @@ Timeline for each trading day ``d``:
    using ``as_of = eod_available_at(d)``. They execute at the next open, never same-bar.
 
 Each day the accounting identity is checked:
-    ΔNAV = price P&L + dividends − costs.
+    ΔNAV = price P&L + dividends + cash interest − costs.
 """
 
 from __future__ import annotations
@@ -59,6 +59,9 @@ class Engine:
     initial_nav: float = 1_000_000.0
     rebalance: str | int = 1  # every N trading days, or "W"/"M" (last trading day of period)
     tol: float = 1e-6
+    # Annual cash yield by date (decimal), already lagged so the value on date d was known
+    # before d's open (e.g. the previous day's 3-month T-bill). None → cash earns nothing.
+    cash_rate: pd.Series | None = None
 
     def run(self, strategy: Strategy, start, end, ids=None) -> BacktestResult:
         bars = self.pit.bars
@@ -82,6 +85,11 @@ class Engine:
         splits = _actions(acts, "split", dates)
         divs = _actions(acts, "dividend", dates)
         rebal = _rebalance_mask(dates, self.rebalance)
+        rate = (
+            self.cash_rate.reindex(dates).ffill().fillna(0.0)
+            if self.cash_rate is not None
+            else pd.Series(0.0, index=dates)
+        )
 
         cash = self.initial_nav
         shares = pd.Series(dtype=float)
@@ -91,6 +99,10 @@ class Engine:
         prev_nav = self.initial_nav
 
         for i, d in enumerate(dates):
+            # 0. interest on the overnight cash balance (one trading day's accrual)
+            interest = cash * float(rate.loc[d]) / 252 if (i > 0 and cash > 0) else 0.0
+            cash += interest
+
             # 1. corporate actions (before the open)
             if d in splits and len(shares):
                 sp = splits[d].reindex(shares.index).fillna(1.0)
@@ -186,7 +198,7 @@ class Engine:
             # today (they are no longer in ``marks``); a name with no bar keeps its ref.
             pre_marks = c_today.reindex(pre.index).fillna(pre)
             price_pnl = float((held_before * (pre_marks - pre)).sum())
-            expected = prev_nav + price_pnl + trade_pnl + div_cash - day_costs
+            expected = prev_nav + price_pnl + trade_pnl + div_cash + interest - day_costs
             if i > 0 and abs(nav - expected) > self.tol * max(1.0, abs(prev_nav)):
                 raise AccountingError(f"{d.date()}: NAV {nav:.6f} != expected {expected:.6f}")
 
@@ -200,6 +212,7 @@ class Engine:
                     "turnover": traded_notional / prev_nav if prev_nav else 0.0,
                     "costs": day_costs,
                     "dividends": div_cash,
+                    "interest": interest,
                     "stale": int(stale.sum()),
                 }
             )

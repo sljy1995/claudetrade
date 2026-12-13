@@ -48,7 +48,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 
 | Pattern / finding | Evidence (entry IDs, key stats) | Conditions it depends on (regime, universe, costs) |
 |---|---|---|
-| A 200-day trend gate on the equal-weight index cuts max DD roughly in half | S001: all 4 gated configs DD 18–24% vs 43–50% ungated; gated EW SR 0.91 vs 0.78 | Depends on the 2000–02 and 2008 bear markets; whipsaws in fast V-shaped rebounds; not yet tested out of sample |
+| A 200-day trend gate cuts historical max DD sharply and is robust to costs, delay, SMA length and instrument | S001 (gated DD 18–24% vs 43–50%); S002 (SPY: max DD 22–34% vs 42–46% for matched static; SMA 150–250 all similar) | Rests on 2000–02 and 2008; whipsaws in V-shaped rebounds; monthly decisions beat weekly |
 
 **What has failed**
 
@@ -58,28 +58,35 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | Headline drawdown depends on the rebalance day | S001 | critic | Report metrics averaged over rebalance offsets 0–5 days |
 | PBO flips with the CSCV block count | S001 | critic | Pre-register the block count, or use the median over S ∈ {8..20} |
 | Survivorship-biased static universe | S001 | pre-registration (disclosed) | Get a point-in-time universe before relying on any result |
+| Timing edge not significant vs static exposure (active SR 0.35 ± 0.19); two bear markets can't carry significance | S002 | dev | Don't expect significance from regime timing on 20 years of one index; use it in the risk layer, or test across many markets/assets |
+| Macro confirmation (unemployment) misses exogenous shocks | S002 (COVID 2020: −34%) | dev | Pair slow macro filters with a fast price/vol trigger |
+| Absolute Sharpe inflated by cash interest when the engine accrues T-bills | S002 | critic | Measure Sharpe and DSR in excess of cash |
+| DD₉₉ ≤ DD_max kill criterion is inconsistent with α = 10% | S001, S002 | critic | Use DD₉₀ at σ* ≤ DD_max |
 
 **Scorecard by family:** ideas tried, how many reached paper or live, and the most common reason for rejection.
 
 | Family | Tried | Paper | Live | Most common rejection reason |
 |---|---|---|---|---|
 | momentum | 1 | 0 | 0 | No significant excess over equal weight (S001) |
+| trend / regime timing | 1 | 0 | 0 | No significant excess over exposure-matched static (S002) |
 
 **Open questions:** hypotheses the evidence suggests but that haven't been tested yet.
 
-- Is the trend gate a portfolio-level timing overlay worth testing on its own (vs EW, with a pre-registered rule), rather than as part of a selection strategy?
-- Does momentum selection work in a broader, point-in-time universe (mid caps, delisted names), where the factor is less crowded?
-- Known data issue: Yahoo spin-offs double-counted (split + dividend on the same ex-date). Fix before S002.
+- Answered by S002: the trend gate alone is not a significant alpha source on SPY. Could it condition the RISK.md budget (lower σ* when risk-off) instead? That touches risk rules and needs the owner.
+- Does momentum selection work in a broader, point-in-time universe (mid caps, delisted names), where the factor is less crowded? Still blocked on a PIT universe source.
+- Families not yet tried and likely uncorrelated with equity beta: low-volatility / betting-against-beta, quality/profitability (needs PIT fundamentals), short-term reversal with liquidity conditioning, sector rotation on macro sensitivities.
+- Data: spin-off double count fixed (94c487b). Remaining: TMUS 2013-05-01 fake −30% (missing cash distribution).
 
 ## Index
 
 | ID | Name | Family | Status | Deflated SR | DSR | PBO | Marginal ΔSR to portfolio | Last update |
 |---|---|---|---|---|---|---|---|---|
 | S001 | Risk-adjusted momentum with trend gate | momentum | rejected | 0.80 | 0.9999* | 0.29 | n/a | 2026-12-09 |
+| S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
 
-*DSR vs SR=0; active-return DSR vs EW is 0.52.
+*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926.
 
-**Running trial count:** total trials 10 for S001 (8 grid + 2 smoke, 1 crashed), N_eff 1 (from `research/trials.jsonl`).
+**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs). Grid trials across the S001 cluster: 14, N_eff 2 (from `research/trials.jsonl`).
 
 ---
 
@@ -208,3 +215,59 @@ Critic verdict: BLOCK (agrees with rejected).
 #### Next step
 - Fix the spin-off double count, then test the trend gate as its own timing overlay (vs EW) or a different family on a point-in-time universe.
 
+
+### S002 · Trend-timing overlay on SPY with macro confirmation
+
+**Status:** rejected · **Family:** volatility-regime and trend filters (timing) · **Created:** 2026-12-13 · **Last updated:** 2026-12-13
+**Related prior ideas:** S001 (its 200-day gate component; expected return ρ 0.7–0.85) · **Parent (if variant):** S001
+
+#### Pre-registration (frozen before testing; commit hash: 38151f4)
+- **Hypothesis & economic rationale:** bear markets persist (under-reaction, vol clustering, forced de-leveraging), so a 200-day trend filter exits before the deepest drawdowns. Requiring a macro confirmation (rising unemployment or widening credit spreads) should cut whipsaws in non-recessionary sell-offs. Full text in `research/ideas/S002.md`.
+- **Expected regime:** prolonged recessionary bears (2000–02, 2008–09); loses in V-shaped corrections and chop.
+- **Universe, frequency & intended holding period:** SPY (no survivorship bias); secondary informational overlay on the EW `us_large_cap_static` universe (SURVIVORSHIP_BIASED). Monthly or weekly decisions; risk-on 100% SPY, risk-off 100% T-bills.
+- **Signal definition & decision-time information:** risk_off = (SPY TR index < 200d SMA) AND macro_bad; macro ∈ {none, UNRATE first-release > 12m mean, BAA10Y > 252d mean (next-day lag)}. Decided at the close, executed next open.
+- **Data sources & point-in-time limitations:** Yahoo (spin-off fix applied), ALFRED vintages for UNRATE (latest vintage known at t), FRED market quotes for DTB3/BAA10Y with a one-business-day lag.
+- **Benchmark (exposure-matched) & cost assumptions:** static blend of SPY and T-bills at the strategy's average exposure (primary); SPY buy-and-hold. Default costs, ×1.5/×2, delay +1.
+- **Entry / exit families (RISK.md §4):** regime exit to cash / re-entry at decision dates.
+- **Selection rule for the final configuration:** highest active-return DSR (N = S001+S002 grid trials) among the 6 grid configs (macro × {M, W}), subject to neighbour-median Sharpe ≥ 70% (neighbours include SMA 150/250).
+- **Holdout boundary:** 2021-04-06 → 2026-12-08 (`research/holdout.yaml`).
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or PBO > 0.25; matched excess ≤ 0; costs ×2 DSR < 0.90 or delay +1 active SR ≤ 0; one year > 50% of active log P&L or LOYO active SR not > 0 at 90%; no config stable; EW overlay active SR < 0; DD₉₉ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; 0.7–0.85 with S001's gated configs.
+
+#### Development results (CPCV)
+- Trials run / cluster contribution to N_eff: 6 grid + 7 robustness/benchmark runs; N_eff 1 within S002, 2 across S001+S002. DSR uses N = 14 (S001+S002 grid trials).
+- Selected (pre-registered rule): macro = unrate, monthly. Sharpe 0.76 total / **0.65 in excess of cash**, CAGR 10.7%, vol 14.9%, max DD 33.7% (COVID 2020; the unemployment filter didn't fire). Avg exposure 83%, 17 switches in 21 years, turnover 0.8×/yr.
+- Exposure-matched static (83% SPY + T-bills): Sharpe 0.46, max DD 46%. SPY: 0.44, max DD 54%. Matched excess CAGR +4.4%/yr.
+- **Active vs static: Sharpe 0.35 ± 0.19, DSR 0.55** (0.88 at N_eff = 2; PSR 0.944 uncorrected). Absolute DSR 0.969 total / 0.926 excess of cash. PBO 0.284 at S = 16 (0.21–0.32 over S; active-series PBO 0.05).
+- Robustness: costs ×2 SR 0.75; delay +1 0.74; SMA 150/250 0.76/0.71; EW-universe overlay active SR 0.25 (same sign). Weekly decisions worse than monthly in every macro setting.
+- Concentration: 2008 = 35% of active log P&L; 2001+2002+2008 = 61%; LOYO worst z = 1.45; dropping 2002 and 2008 together z = 1.19.
+- Drawdown: σ* = 11.7%; at σ* DD₉₅ 19.9%, DD₉₉ 27.4% (kill 8 as written fails, but that criterion is mis-specified). Bootstrap DD at matched vol only 6% below static; historical max DD 27% below static.
+- Flags: none for SPY; EW overlay SURVIVORSHIP_BIASED.
+- Report: `research/reports/S002/fd581bf.md`
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+| 1 | Major | Sharpe/DSR include T-bill interest; in excess of cash Sharpe 0.65, absolute DSR 0.926 (fails). | Accepted; report addendum, decision cites it. Follow-up: make excess-of-cash the metrics convention. | Yes (S002); follow-up for code |
+| 2 | Minor | PBO failure is S-sensitive and on absolute, not active, ranks (active PBO 0.05). | Rejection rests on kill 1 and the excess-of-cash DSR, not on PBO. | Yes |
+| 3 | Minor | Kill 1 holds for every N (0.47–0.94) and for vol-matched static; only a beta-matched benchmark passes, which mechanically credits timing. | Agreed; average-exposure match kept. | Yes |
+| 4 | Minor | Exposure matching and static cash leg checked and consistent. | — | Yes |
+| 5 | Minor | No leakage: 0 mismatches over 255 truncated decisions; UNRATE lag 32–52 days. | Truncation test added to tests. | Yes |
+| 6 | Minor | "First release" wording vs latest-known vintage; PREREG placeholder. | Fixed. | Yes |
+| 7 | Minor | Code was written before the pre-registration commit; unlogged exploration can't be ruled out. | No exploratory runs were made; extra trials could only strengthen a rejection. Next time commit the pre-registration before writing code. | Yes (process) |
+| 8 | Minor | DD₉₉ kill criterion carried over despite S001 finding 12; set aside post hoc. | Recorded; S003 will use DD₉₀ at σ* ≤ DD_max, consistent with α = 10%. | Yes (process) |
+| 9 | Minor | Spin-off fix correct; edge cases near clean ratios or real >10% specials on split days. | Recorded. | Yes |
+| 10 | Minor | Concentration: 61% from three bear years; no decay trend (p = 0.98). | Disclosed; supports rejection. | Yes |
+
+Critic verdict: PASS for the rejection (no leakage; kill 1 robust).
+
+#### Holdout (one-time)
+- Not run. Holdout preserved.
+
+#### What went well / what failed
+- **Went well:** the timing rule is robust to costs, delay, SMA length and instrument (SPY and EW agree); no leakage; macro data are point in time; monthly beats weekly consistently.
+- **Failed:** the timing edge over static exposure isn't significant (active SR 0.35 ± 0.19), caught at development. Root cause: thesis right in direction but the evidence is two recessionary bear markets in 21 years, which can't support significance, and the published edge is small. The unemployment confirmation missed the exogenous COVID crash.
+- **Lesson:** judge a timing overlay against a static blend at the same average exposure, with Sharpe in excess of cash. Its drawdown benefit is real but rests on a handful of episodes, so treat it as a risk-layer tool (RISK.md budget conditioning), not an alpha source.
+
+#### Next step
+- None for S002 (rejected). Candidate use: a drawdown-conditioning input to the RISK.md budget layer, which needs the owner's view since it touches risk rules.

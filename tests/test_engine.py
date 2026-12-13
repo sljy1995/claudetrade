@@ -138,3 +138,15 @@ def test_identity_holds_when_position_fully_exited():
     pit = PITStore(bars, empty_actions(), obs)
     res = Engine(pit).run(Flip(), bars["date"].min(), bars["date"].max())
     assert (res.trades["shares"] < 0).any()
+
+
+def test_cash_earns_interest_and_identity_holds():
+    b = bars_from_closes([100.0] * 6)
+    d = pd.DatetimeIndex(sorted(b["date"].unique()))
+    rate = pd.Series(0.0504, index=d)  # 5.04%/yr → 0.02% per trading day
+    eng = Engine(pit(b), costs=ZERO_COST, cash_rate=rate)
+    res = eng.run(BuyAndHold({}), d[0], d[-1])  # all cash
+    np.testing.assert_allclose(res.returns.iloc[1:], 0.0504 / 252, rtol=1e-12)
+    # fully invested: no interest
+    res2 = Engine(pit(b), costs=ZERO_COST, cash_rate=rate).run(BuyAndHold({"A": 1.0}), d[0], d[-1])
+    assert res2.daily["interest"].iloc[2:].abs().max() < 1e-6 * res2.daily["nav"].iloc[0]

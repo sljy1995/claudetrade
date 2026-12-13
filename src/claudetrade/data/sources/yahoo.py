@@ -24,6 +24,39 @@ def security_id(ticker: str) -> str:
     return f"YF:{ticker.upper()}"
 
 
+def _is_clean_ratio(s: float, max_den: int = 10, tol: float = 1e-3) -> bool:
+    """True for ordinary split ratios such as 2, 3/2, 1/10; False for the arbitrary
+    price ratios Yahoo uses to encode spin-offs (e.g. DHR 2016-07-05: 1.319)."""
+    for x in (s, 1.0 / s):
+        for q in range(1, max_den + 1):
+            if abs(x * q - round(x * q)) <= tol * q and round(x * q) >= 1:
+                return True
+    return False
+
+
+def spinoff_double_counts(
+    close: pd.Series, splits: pd.Series, divs: pd.Series, max_yield: float = 0.10
+) -> list:
+    """Ex-dates where Yahoo encodes one spin-off twice: as a price-ratio "split" *and* as a
+    cash "dividend" equal to the spun-off shares' value. Counting both inflates that day's
+    total return by the spin-off's value (DHR/Fortive 2016: a fake +39%).
+
+    Flagged when a split and a dividend share an ex-date and either the split ratio is not
+    an ordinary ratio or the dividend exceeds ``max_yield`` of the previous close. Yahoo's
+    other spin-off encodings (split only, e.g. ABT/AbbVie 2013; dividend only, e.g.
+    MDLZ/Kraft 2012) are value-consistent and left alone.
+    """
+    out = []
+    prev = close.shift(1)
+    for d in splits.index[(splits != 1.0) & (divs.reindex(splits.index).fillna(0.0) > 0)]:
+        s = float(splits.loc[d])
+        # prev close and dividend are both on the same (split-adjusted) basis here
+        y = float(divs.loc[d]) / float(prev.loc[d]) if prev.loc[d] > 0 else np.inf
+        if not _is_clean_ratio(s) or y > max_yield:
+            out.append(d)
+    return out
+
+
 def from_yfinance_history(ticker: str, hist: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Convert one ticker's ``Ticker.history(auto_adjust=False, actions=True)`` frame into
     (bars, actions) tables with raw prices."""
@@ -63,6 +96,8 @@ def from_yfinance_history(ticker: str, hist: pd.DataFrame) -> tuple[pd.DataFrame
     for d, s in splits[splits != 1.0].items():
         actions.append((sid, d, "split", float(s)))
     divs = h.get("Dividends", pd.Series(0.0, index=h.index)).fillna(0.0)
+    for d in spinoff_double_counts(h["Close"], splits, divs):
+        divs.loc[d] = 0.0  # keep Yahoo's price-ratio "split"; the dividend double-counts
     for d, v in divs[divs > 0].items():
         actions.append((sid, d, "dividend", float(v) * float(future.loc[d])))
     act = pd.DataFrame(actions, columns=["security_id", "ex_date", "kind", "value"])

@@ -77,3 +77,48 @@ def test_yahoo_live_fetch():
     bars, actions = yahoo.fetch(["AAPL"], "2020-08-20", "2020-09-10")  # 4:1 split 2020-08-31
     assert (actions["kind"] == "split").any()
     raise_on_errors(validate_bars(bars, actions))
+
+
+def _spinoff_frame(split: float, div: float):
+    # Split-adjusted closes like DHR around the Fortive spin-off (2016-07-05).
+    idx = pd.DatetimeIndex(pd.bdate_range("2016-06-30", periods=3)).tz_localize("America/New_York")
+    c = np.array([67.88, 68.77, 71.28])
+    return pd.DataFrame(
+        {
+            "Open": c,
+            "High": c,
+            "Low": c,
+            "Close": c,
+            "Volume": [1000, 1000, 1000],
+            "Dividends": [0.0, 0.0, div],
+            "Stock Splits": [0.0, 0.0, split],
+        },
+        index=idx,
+    )
+
+
+def test_spinoff_split_plus_dividend_not_double_counted():
+    from claudetrade.data.pit import PITStore
+
+    bars, actions = yahoo.from_yfinance_history("DHR", _spinoff_frame(1.319, 24.56))
+    assert set(actions["kind"]) == {"split"}  # the dividend copy is dropped
+    pit = PITStore(bars, actions, _empty_obs())
+    r = pit.total_returns(pd.Timestamp("2030-01-01", tz="UTC"))["YF:DHR"]
+    assert r.iloc[-1] == pytest.approx(71.28 / 68.77 - 1, rel=1e-9)  # not +39%
+
+
+def test_ordinary_split_with_regular_dividend_kept():
+    bars, actions = yahoo.from_yfinance_history("XYZ", _spinoff_frame(2.0, 0.20))
+    assert sorted(actions["kind"]) == ["dividend", "split"]
+
+
+def test_clean_ratio():
+    assert yahoo._is_clean_ratio(2.0) and yahoo._is_clean_ratio(1.5)
+    assert yahoo._is_clean_ratio(0.1) and yahoo._is_clean_ratio(4 / 3)
+    assert not yahoo._is_clean_ratio(1.319) and not yahoo._is_clean_ratio(1.046)
+
+
+def _empty_obs():
+    from claudetrade.data.pit import _empty
+
+    return _empty("observations")
