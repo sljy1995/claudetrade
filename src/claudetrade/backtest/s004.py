@@ -31,8 +31,7 @@ from claudetrade.strategies.trend_timing import cash_rate_series
 SEED = 17
 SPY = "YF:SPY"
 COUNTRIES = [
-    f"YF:{t}"
-    for t in (["EWA", "EWC", "EWD", "EWG", "EWH", "EWI", "EWJ", "EWK", "EWL", "EWM", "EWN", "EWO", "EWP", "EWQ", "EWS", "EWU", "EWW"])
+    f"YF:{t}" for t in "EWA EWC EWD EWG EWH EWI EWJ EWK EWL EWM EWN EWO EWP EWQ EWS EWU EWW".split()
 ]
 MARKETS = [*COUNTRIES, SPY]
 SNAPSHOTS = {
