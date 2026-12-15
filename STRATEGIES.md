@@ -92,6 +92,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S001 | Risk-adjusted momentum with trend gate | momentum | rejected | 0.80 | 0.9999* | 0.29 | n/a | 2026-12-09 |
 | S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
 | S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | rejected | 0.12 | 0.24‡ | 0.59‡ | n/a | 2026-12-15 |
+| S004 | Trend timing across 18 country equity markets | trend/regime timing | in_development | — | — | — | — | 2026-12-15 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18.
 
@@ -338,3 +339,25 @@ Critic verdict: PASS for the rejection.
 
 #### Next step
 - None for S003 (rejected). DSR N convention fixed by the owner for S004 onward.
+
+
+### S004 · Trend timing across 18 country equity markets
+
+**Status:** in_development · **Family:** trend / regime timing · **Created:** 2026-12-15 · **Last updated:** 2026-12-15
+**Related prior ideas:** S002 (parent; same family), S001 (200-day gate) · **Parent (if variant):** S002
+
+#### Pre-registration (frozen before testing; commit hash: see `git log research/ideas/S004.md`)
+- **Hypothesis & economic rationale:** time-series momentum in national equity markets (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017). Long-only: in each market when its trend is up, T-bills when down. Breadth across 18 markets supplies the independent bear-market episodes that S002 lacked. Full text in `research/ideas/S004.md`.
+- **Expected regime:** prolonged national or global bears; loses in V-shaped rebounds and chop.
+- **Universe, frequency & intended holding period:** the 17 original iShares country ETFs (1996) + SPY, fixed set, no survivorship bias; monthly decisions; holds months to years per market.
+- **Signal definition & decision-time information:** sma (TR index > 200d SMA) or tsmom (252d return > T-bills); slots equal or inverse-vol; risk-off slots in cash. Decided at the close, executed next open.
+- **Data sources & point-in-time limitations:** Yahoo `yahoo_country_etfs` (bars f3ae8866, actions 4dc65c81); early-year illiquidity simulated by the participation cap; DTB3 from `fred_market@e55307e9`.
+- **Benchmark (exposure-matched) & cost assumptions:** same weighting fully invested, blended with T-bills at the strategy's average exposure. Default costs, ×1.5/×2, delay +1, offsets 0–5.
+- **Entry / exit families (RISK.md §4):** per-market regime exit to cash / re-entry at monthly decisions.
+- **Selection rule for the final configuration:** highest active DSR among signal ∈ {sma, tsmom} × weighting ∈ {equal, invvol}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08 (`research/holdout.yaml`).
+- **Kill criteria:** active DSR < 0.95 (N = N_eff on active returns); absolute DSR xs cash < 0.95 or active PBO > 0.25; matched excess ≤ 0; costs ×2 active DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% of active P&L or LOYO z < 1.28; fewer than 12/18 markets with positive active SR, or any leave-one-market-out active SR ≤ 0; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; total ρ with S002 ≈ 0.7–0.8, active ρ 0.4–0.6.
+
+#### Development results (CPCV)
+- Pending.

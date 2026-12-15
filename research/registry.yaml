@@ -31,3 +31,11 @@ strategies:
     created: 2026-12-15
     idea: research/ideas/S003.md
     holdout_used: false
+  S004:
+    name: Trend timing across 18 country equity markets
+    family: trend/regime timing
+    parent: S002
+    status: in_development
+    created: 2026-12-15
+    idea: research/ideas/S004.md
+    holdout_used: false
