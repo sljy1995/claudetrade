@@ -67,7 +67,7 @@ Active = strategy − (same weighting fully invested × average exposure + T-bil
 | 2000–02 / 2003–07 / 2008–09 | +1.2% / +6.2% / +9.3% | 0.16 / 1.25 / 0.42 |
 | 2010–14 / 2015–21 | −2.4% / −2.7% | −0.31 / −0.32 |
 
-Interpretation: the active gains in "up/low-vol" regimes are mostly re-entry timing after bears (2003, 2009 lag excepted); in high-vol, falling markets the strategy is out but the whipsaw costs dominate. The breadth idea did not add independent evidence, because national bear markets are mostly global (2000–02, 2008) and the country-specific ones (euro 2011–12) were choppy.
+Interpretation (revised after the critic, finding 1): the strategy averages 63% exposure but its realised beta to its fully invested benchmark is only 0.36, because it is out mostly during high-vol bears. The exposure-matched static blend therefore carries more market risk than the strategy, which makes the time-concentration and breadth results benchmark-dependent. Against a beta-matched benchmark (critic's check) the active SR is 0.36 (NW alpha 2.9%/yr, t 1.74), the top year is 2006 at 34%, LOYO z 1.27, and 14/18 markets are positive; vol-matched SR 0.20; PIT trailing-beta SR 0.34. No timing convexity (Henriksson–Merton t 0.74): the benefit is vol-timing, not market-timing skill.
 
 ## 6. Risk-model outputs
 
@@ -95,4 +95,8 @@ Interpretation: the active gains in "up/low-vol" regimes are mostly re-entry tim
 
 ## 9. Decision
 
-**Reject.** The binding, independent failures are kill 1 (active DSR 0.24), PBO 0.57, time concentration (2008 is more than all of the active P&L; LOYO z 0.14) and breadth (10 of 18 markets). Widening to 18 markets did not supply independent evidence: the edge is one global crisis, and it was negative across 2010–2021. The drawdown reduction is real (max DD 20% vs 42%) and goes into the lessons, not into an alpha claim. The holdout stays untouched.
+**Reject.** The benchmark-robust failure is significance: active DSR is 0.24 / 0.36 / 0.60 / 0.65 under exposure-, vol-, PIT-beta- and full-beta-matched benchmarks (all below 0.95), and active PBO is 0.33–0.59 at every block count. Time concentration (2008 > 100% of active P&L) and breadth (10/18) also fail as pre-registered, but those two depend on the exposure-matched benchmark, which penalises a vol-timing strategy whose beta (0.36) is far below its average exposure (0.63). Widening to 18 markets did not produce significance, and the active return was negative across 2010–2021 under the primary benchmark. The drawdown reduction is real (max DD 20% vs 42%; DD₉₀ at matched vol 14.8% vs 16.9%) and goes into the lessons. The holdout stays untouched.
+
+## 10. Critic review (pre-holdout)
+
+Verdict: REVISE (wording only); the REJECT decision is confirmed. No leakage (144 real-data truncation and future-corruption checks: 0 mismatches), N_eff construction follows the pre-registration, partial fills don't change the result, data is clean apart from one bad EWK open print and stale early prices. This section and §5/§9 were reworded per finding 1. Full table in the STRATEGIES.md entry.

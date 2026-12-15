@@ -35,7 +35,10 @@ strategies:
     name: Trend timing across 18 country equity markets
     family: trend/regime timing
     parent: S002
-    status: in_development
+    status: rejected
+    decided: 2026-12-15
+    reason: active SR 0.12 ± 0.20 vs exposure-matched static (active DSR 0.24 at N_eff 7; ≤ 0.65 under any benchmark), active PBO 0.57
+    report: research/reports/S004/a3f2b2a.md
     created: 2026-12-15
     idea: research/ideas/S004.md
     holdout_used: false

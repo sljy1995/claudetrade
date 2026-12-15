@@ -49,6 +49,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | Pattern / finding | Evidence (entry IDs, key stats) | Conditions it depends on (regime, universe, costs) |
 |---|---|---|
 | A 200-day trend gate cuts historical max DD sharply and is robust to costs, delay, SMA length and instrument | S001 (gated DD 18–24% vs 43–50%); S002 (SPY: max DD 22–34% vs 42–46% for matched static; SMA 150–250 all similar) | Rests on 2000–02 and 2008; whipsaws in V-shaped rebounds; monthly decisions beat weekly |
+| Trend timing halves historical max drawdown across many markets, not just the US | S004 (18 markets: max DD 20% vs 42% static; every single market's max DD falls, e.g. Sweden 65% → 32%) | The return cost of whipsaws eats the gain in about half the markets; benefit concentrated in 2000–09 |
 | Sector ETFs give a survivorship-free, cheap, liquid test bed for cross-sectional ideas | S003 (9 SPDRs from 1998, clean data, 22 bp/yr costs, results reproduce exactly) | Only 9 names: low power; GICS reclassifications in 2016/2018 |
 
 **What has failed**
@@ -67,14 +68,16 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | Dynamic rank adds little over its own average weights held static | S003 (active SR 0.12 vs static average weights) | dev | Report the static-average-weight benchmark for every rank-based allocation |
 | Full-sample OLS beta in the active benchmark flatters the strategy (PIT trailing beta: 0.14 vs 0.23) | S003 | critic | Report point-in-time beta active return alongside |
 | DSR N convention ambiguous: raw grid count vs N_eff (total-return N_eff collapses to 2 for all long-only trials) | S003 (abs DSR 0.70 at N = 18, 0.96 at N_eff = 2) | critic | Owner decided 2026-12-15: N_eff clustered on active returns (RESEARCH.md §3) |
-| Code committed minutes after pre-registration can't prove the order | S002, S003 | critic | Add a check that the idea file is in an earlier commit than the strategy module |
+| Code committed minutes after pre-registration can't prove the order | S002, S003, S004 | critic | Add a check that the idea file is in an earlier commit than the strategy module (still not built) |
+| Breadth across 18 markets didn't rescue trend timing: bears are mostly global, country-specific ones (euro 2011–12) were choppy; active SR 0.47 in 2000–09, −0.31 in 2010–21 | S004 | dev | Three timing tests (S001 gate, S002, S004) agree: real drawdown benefit, no significant alpha. Stop searching timing overlays for alpha |
+| Exposure-matched benchmarks penalise vol-timing strategies (S004 beta 0.36 vs exposure 0.63); concentration and breadth kills became benchmark-dependent | S004 (also affects S001/S002) | critic | Pre-register a beta-matched secondary benchmark for timing ideas and say which kills use which |
 
 **Scorecard by family:** ideas tried, how many reached paper or live, and the most common reason for rejection.
 
 | Family | Tried | Paper | Live | Most common rejection reason |
 |---|---|---|---|---|
 | momentum | 1 | 0 | 0 | No significant excess over equal weight (S001) |
-| trend / regime timing | 1 | 0 | 0 | No significant excess over exposure-matched static (S002) |
+| trend / regime timing | 2 | 0 | 0 | No significant excess over exposure-matched static (S002, S004) |
 | low-vol / betting-against-beta | 1 | 0 | 0 | Alpha insignificant and rate-driven (S003) |
 
 **Open questions:** hypotheses the evidence suggests but that haven't been tested yet.
@@ -82,7 +85,8 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 - Answered by S002: the trend gate alone is not a significant alpha source on SPY. Could it condition the RISK.md budget (lower σ* when risk-off) instead? That touches risk rules and needs the owner.
 - Does momentum selection work in a broader, point-in-time universe (mid caps, delisted names), where the factor is less crowded? Still blocked on a PIT universe source.
 - Families not yet tried and likely uncorrelated with equity beta: quality/profitability (needs PIT fundamentals), short-term reversal with liquidity conditioning, sector rotation on macro sensitivities. Low-vol/BAB tried long-only on sectors (S003, rejected); a within-sector or market-neutral version needs a PIT stock universe or shorting (RISK.md §9 says long-only).
-- Three long-only ideas have now failed on *active* return. Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
+- Could the trend signal's drawdown benefit be used in the risk layer instead (owner declined a RISK.md budget brake on 2026-12-15, so not pursued)?
+- Four long-only ideas have now failed on *active* return (S004 added breadth and still failed). Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
 - Data: spin-off double count fixed (94c487b). Remaining: TMUS 2013-05-01 fake −30% (missing cash distribution).
 
 ## Index
@@ -92,11 +96,11 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S001 | Risk-adjusted momentum with trend gate | momentum | rejected | 0.80 | 0.9999* | 0.29 | n/a | 2026-12-09 |
 | S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
 | S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | rejected | 0.12 | 0.24‡ | 0.59‡ | n/a | 2026-12-15 |
-| S004 | Trend timing across 18 country equity markets | trend/regime timing | in_development | — | — | — | — | 2026-12-15 |
+| S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
 
-*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18.
+*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks.
 
-**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. Grid trials across S001–S003: 18; N_eff on total returns 2 (all long-only trials cluster through market beta).
+**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. S004 4 grid + 46 robustness + 38 benchmark runs. Grid trials across S001–S004: 22; **N_eff on active returns 7** (the DSR N from S004 on, RESEARCH.md §3).
 
 ---
 
@@ -343,10 +347,10 @@ Critic verdict: PASS for the rejection.
 
 ### S004 · Trend timing across 18 country equity markets
 
-**Status:** in_development · **Family:** trend / regime timing · **Created:** 2026-12-15 · **Last updated:** 2026-12-15
+**Status:** rejected · **Family:** trend / regime timing · **Created:** 2026-12-15 · **Last updated:** 2026-12-15
 **Related prior ideas:** S002 (parent; same family), S001 (200-day gate) · **Parent (if variant):** S002
 
-#### Pre-registration (frozen before testing; commit hash: see `git log research/ideas/S004.md`)
+#### Pre-registration (frozen before testing; commit hash: 1d8f62c)
 - **Hypothesis & economic rationale:** time-series momentum in national equity markets (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017). Long-only: in each market when its trend is up, T-bills when down. Breadth across 18 markets supplies the independent bear-market episodes that S002 lacked. Full text in `research/ideas/S004.md`.
 - **Expected regime:** prolonged national or global bears; loses in V-shaped rebounds and chop.
 - **Universe, frequency & intended holding period:** the 17 original iShares country ETFs (1996) + SPY, fixed set, no survivorship bias; monthly decisions; holds months to years per market.
@@ -360,4 +364,38 @@ Critic verdict: PASS for the rejection.
 - **Expected correlation to existing strategies:** none in paper/live; total ρ with S002 ≈ 0.7–0.8, active ρ 0.4–0.6.
 
 #### Development results (CPCV)
-- Pending.
+- Trials run / cluster contribution to N_eff: 4 grid + 46 robustness + 38 benchmark runs. DSR N = N_eff 7 (active-return clustering of all 22 grid trials S001–S004, owner rule).
+- Selected (pre-registered rule): signal = sma, weighting = invvol (stability 0.80). CAGR 6.3%, vol 10.8%, Sharpe 0.48 xs cash (static blend 0.31), max DD 19.9% (static 42.0%), average exposure 63%, realised beta 0.36. Turnover 1.8×/yr, costs 30 bp/yr, 374 partial fills (early illiquidity).
+- Matched excess CAGR +1.4%/yr; **active SR 0.12 ± 0.20, active DSR 0.24**; absolute DSR xs cash 0.81; active PBO 0.57 (0.33–0.59 over S). Under other benchmarks (critic): vol-matched SR 0.20 (DSR 0.36), beta-matched 0.36 (DSR 0.65, NW t 1.74).
+- Robustness: costs ×2 active SR 0.09; delay +1 0.15; offsets 0.04–0.15 (mean 0.09); leave-one-market-out 0.10–0.13 (all > 0); SMA 150/250 0.17/0.09.
+- Breadth: 10/18 markets positive alone (14/18 beta-matched); max DD falls in every market.
+- Time: 2008 = 112% of active P&L; LOYO min z 0.14; active SR 0.47 (2000–09) vs −0.31 (2010–21).
+- Drawdown DD₅₀/DD₉₀/DD₉₅/DD₉₉: 8.7 / 14.8 / 17.0 / 22.2% vs static at matched vol 8.8 / 16.9 / 20.9 / 27.5%. σ* 9.3% (Kelly binding); DD₉₀ at σ* 12.8%.
+- Flags: none.
+- Report: `research/reports/S004/a3f2b2a.md`
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+| 1 | Major | Kills 5 and 6 fail only under exposure-matching; realised beta 0.36 vs exposure 0.63. Beta-matched: SR 0.36, top year 34%, LOYO z 1.27, 14/18 markets. | Report §5/§9 reworded: rejection rests on DSR (0.24–0.65 under every benchmark) and PBO. Lesson added; future timing ideas pre-register a beta-matched secondary benchmark. | Yes; benchmark convention for timing needs owner view |
+| 2 | Major | Code committed 2 min after the pre-registration; order unverifiable (repeat of S003 #2); proposed check not built. | Code was written after the commit; no S004 trial predates it; pre-registered files unchanged. Could only bias toward a pass. Check to be built before S005. | Needs owner acceptance (process) |
+| 3 | Minor | N_eff uses CAPM residuals, while RESEARCH.md §3 says "minus exposure-matched benchmark". N_eff 3–7 across thresholds; PSR 0.71 even at N = 1. | Recorded; doesn't affect the decision. Wording to align in RESEARCH.md. | Yes |
+| 4 | Minor | No leakage: 144 real-data truncation/corruption checks, 0 mismatches; T-bill hurdle PIT-correct. | — | Yes |
+| 5 | Minor | Partial fills don't distort (at $10k NAV active SR 0.09 vs 0.08). | — | Yes |
+| 6 | Minor | Data clean; one bad EWK open (2001-11-19), stale early prices in EWK/EWO, small dividend gaps. | Follow-up: bad-open filter and stale-price flag. | No (follow-up) |
+| 7 | Minor | Decay: yearly active SR slope −0.05/yr, t −1.40. | Disclosed. | Yes |
+| 8 | Minor | FF5 + HLZ and Kupiec missing (disclosed); PBO low-power with 4 configs but fails at every S. | Carried follow-ups. | No (follow-up) |
+| 9 | Minor | Trial log complete; selection and kill values match. | — | Yes |
+
+Critic verdict: REVISE (wording only), REJECT confirmed.
+
+#### Holdout (one-time)
+- Not run. Holdout preserved.
+
+#### What went well / what failed
+- **Went well:** no survivorship bias, no leakage, complete trial log; the drawdown benefit of trend timing generalises to all 18 markets.
+- **Failed:** active return over static exposure is small and insignificant under every benchmark (DSR ≤ 0.65), and negative in 2010–21. Caught at development. Root cause: national bear markets are mostly global, so 18 markets gave little independent evidence; country-specific episodes were choppy and whipsawed.
+- **Lesson:** trend timing is a drawdown tool, not an alpha source, in all three tests so far; stop spending trials on timing overlays for alpha.
+
+#### Next step
+- None for S004 (rejected).
