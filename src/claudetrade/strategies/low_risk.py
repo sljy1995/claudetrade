@@ -84,7 +84,9 @@ class LowRiskSectors:
         self.last_scores = pd.Series(dtype=float)
 
     def scores(self, as_of: pd.Timestamp, pit: PITStore) -> pd.Series:
-        need = max(self.vol_window, self.corr_window if self.measure == "beta" else 0)
+        need = max(
+            self.vol_window, self.min_history, self.corr_window if self.measure == "beta" else 0
+        )
         local = as_of.tz_convert("America/New_York").tz_localize(None).normalize()
         start = local - pd.Timedelta(days=int(need * 1.5) + 30)
         ids = list(self.ids) + ([self.market_id] if self.measure == "beta" else [])

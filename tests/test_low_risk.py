@@ -149,3 +149,13 @@ def test_beta_active_and_newey_west():
     reg = newey_west_ols(r - cash, pd.DataFrame({"m": m - cash}))
     assert abs(reg["coef"]["m"] - 0.6) < 0.02
     assert reg["t"]["alpha"] > 3
+
+
+def test_short_vol_window_still_reads_min_history():
+    """Regression: a vol window shorter than min_history must not starve the lookback
+    (S003 wmult=0.5 runs held cash because only ~150 days were read)."""
+    bars, d = _synthetic(n=900)
+    w = LowRiskSectors(IDS, measure="vol", k=2, vol_window=126, corr_window=378).target(
+        eod_available_at(d[-1]), _pit(bars)
+    )
+    assert dict(w) == {"YF:A": 0.5, "YF:B": 0.5}
