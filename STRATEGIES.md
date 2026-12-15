@@ -66,7 +66,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | Long-only low-risk tilt = bond-proxy bet: alpha insignificant (active SR 0.23 ± 0.21), a third explained by rate exposure, earned in calm falling-rate years, negative in bear markets (opposite of the BAB story) | S003 | dev | Always add a rate factor for defensive/low-vol ideas; pre-register the expected regime and check it |
 | Dynamic rank adds little over its own average weights held static | S003 (active SR 0.12 vs static average weights) | dev | Report the static-average-weight benchmark for every rank-based allocation |
 | Full-sample OLS beta in the active benchmark flatters the strategy (PIT trailing beta: 0.14 vs 0.23) | S003 | critic | Report point-in-time beta active return alongside |
-| DSR N convention ambiguous: raw grid count vs N_eff (total-return N_eff collapses to 2 for all long-only trials) | S003 (abs DSR 0.70 at N = 18, 0.96 at N_eff = 2) | critic | Needs one convention fixed before S004 (proposal: N_eff clustered on active returns) |
+| DSR N convention ambiguous: raw grid count vs N_eff (total-return N_eff collapses to 2 for all long-only trials) | S003 (abs DSR 0.70 at N = 18, 0.96 at N_eff = 2) | critic | Owner decided 2026-12-15: N_eff clustered on active returns (RESEARCH.md §3) |
 | Code committed minutes after pre-registration can't prove the order | S002, S003 | critic | Add a check that the idea file is in an earlier commit than the strategy module |
 
 **Scorecard by family:** ideas tried, how many reached paper or live, and the most common reason for rejection.
@@ -313,7 +313,7 @@ Critic verdict: PASS for the rejection (no leakage; kill 1 robust).
 #### Critic review
 | # | Severity | Finding | Response / evidence | Resolved |
 |---|---|---|---|---|
-| 1 | Major | DSR N convention: N = 18 raw vs N_eff = 2 (total returns) flips the absolute-DSR half of kill 2 (0.70 → 0.96). Total-return N_eff collapses for long-only trials. | Rejection rests on kill 1, PBO, LOYO and kill 7, which hold at any N. Convention for S004 needs the owner (proposal: N_eff on active returns). | Needs owner decision (future) |
+| 1 | Major | DSR N convention: N = 18 raw vs N_eff = 2 (total returns) flips the absolute-DSR half of kill 2 (0.70 → 0.96). Total-return N_eff collapses for long-only trials. | Rejection rests on kill 1, PBO, LOYO and kill 7, which hold at any N. Owner decided 2026-12-15: N_eff on active returns from S004 (RESEARCH.md §3). | Yes |
 | 2 | Major | Code committed ~3 min after the pre-registration; the order can't be proven from git. | The tree at c2a8ec1 has no S003 code, and the code was written after that commit; no S003 run is logged before 02:09:27. Unlogged exploration could only bias toward a pass. Process fix proposed (commit-order check). | Needs owner acceptance (process) |
 | 3 | Minor | Full-sample OLS beta flatters the active return; PIT trailing beta gives active SR 0.14. | Recorded; rejection is conservative. | Yes |
 | 4 | Minor | SPY benchmark (most favourable) and vol/k=4 still fail kills 1, 5, 7 and PBO. | Recorded: rejection robust to benchmark, N and config. | Yes |
@@ -337,4 +337,4 @@ Critic verdict: PASS for the rejection.
 - **Lesson:** for defensive / low-risk ideas, control for rate exposure and check the pre-registered regime; a low-vol tilt that lowers drawdown only by lowering vol is not alpha.
 
 #### Next step
-- None for S003 (rejected). Before S004, the owner should fix the DSR N convention (critic finding 1).
+- None for S003 (rejected). DSR N convention fixed by the owner for S004 onward.
