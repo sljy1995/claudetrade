@@ -83,6 +83,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 |---|---|---|---|---|---|---|---|---|
 | S001 | Risk-adjusted momentum with trend gate | momentum | rejected | 0.80 | 0.9999* | 0.29 | n/a | 2026-12-09 |
 | S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
+| S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | in_development | — | — | — | — | 2026-12-15 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926.
 
@@ -271,3 +272,24 @@ Critic verdict: PASS for the rejection (no leakage; kill 1 robust).
 
 #### Next step
 - None for S002 (rejected). Candidate use: a drawdown-conditioning input to the RISK.md budget layer, which needs the owner's view since it touches risk rules.
+
+### S003 · Low-risk sector allocation (betting against beta across sector ETFs)
+
+**Status:** in_development · **Family:** low-volatility / betting-against-beta · **Created:** 2026-12-15 · **Last updated:** 2026-12-15
+**Related prior ideas:** S002 (shared market beta only; total-return ρ expected 0.85–0.9, active ρ ≈ 0) · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: PREREG)
+- **Hypothesis & economic rationale:** leverage-constrained and benchmarked investors overpay for high-beta assets, so low-beta sectors earn more than CAPM implies (Black 1972; Frazzini & Pedersen 2014; Asness, Frazzini & Pedersen 2014 across industries). Full text in `research/ideas/S003.md`.
+- **Expected regime:** bear markets, high vol and steady markets; lags in beta-led rallies and fast rate rises.
+- **Universe, frequency & intended holding period:** the nine original Select Sector SPDRs (no survivorship bias); monthly decisions; fully invested, long-only; holds one to many months.
+- **Signal definition & decision-time information:** rank by 252-day vol or shrunk FP beta vs SPY (ρ from 3-day returns over 756 days); hold the k lowest equally. Decided at the close, executed next open.
+- **Data sources & point-in-time limitations:** Yahoo `yahoo_sector_etfs` (bars 71f0b3d9, actions 67d5a5bb); FRED DTB3/DGS10 market quotes.
+- **Benchmark (exposure-matched) & cost assumptions:** beta-matched blend of EW sectors + T-bills (active = CAPM alpha vs EW sectors); SPY, vol-matched and static-average-weight blends reported. Default costs, ×1.5/×2, delay +1, offsets 0–5.
+- **Entry / exit families (RISK.md §4):** rank-based entry/exit at monthly rebalance.
+- **Selection rule for the final configuration:** highest active DSR (N = S001+S002+S003 grid trials) among measure ∈ {beta, vol} × k ∈ {3, 4}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08 (`research/holdout.yaml`).
+- **Kill criteria:** active DSR < 0.95; absolute DSR (excess of cash) < 0.95 or active PBO > 0.25 (S = 16); beta-matched excess ≤ 0; costs ×2 active DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% of active P&L, LOYO z < 1.28 or any leave-one-sector-out active SR ≤ 0; no stable config; rate-adjusted alpha t < 1.65; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; total-return ρ with S002 ≈ 0.85–0.9, active ρ ≈ 0.
+
+#### Development results (CPCV)
+- Pending.

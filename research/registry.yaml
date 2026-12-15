@@ -21,3 +21,10 @@ strategies:
     created: 2026-12-13
     idea: research/ideas/S002.md
     holdout_used: false
+  S003:
+    name: Low-risk sector allocation (BAB across sector ETFs)
+    family: low-vol / betting-against-beta
+    status: in_development
+    created: 2026-12-15
+    idea: research/ideas/S003.md
+    holdout_used: false
