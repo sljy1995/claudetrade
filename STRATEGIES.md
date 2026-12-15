@@ -49,6 +49,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | Pattern / finding | Evidence (entry IDs, key stats) | Conditions it depends on (regime, universe, costs) |
 |---|---|---|
 | A 200-day trend gate cuts historical max DD sharply and is robust to costs, delay, SMA length and instrument | S001 (gated DD 18–24% vs 43–50%); S002 (SPY: max DD 22–34% vs 42–46% for matched static; SMA 150–250 all similar) | Rests on 2000–02 and 2008; whipsaws in V-shaped rebounds; monthly decisions beat weekly |
+| Sector ETFs give a survivorship-free, cheap, liquid test bed for cross-sectional ideas | S003 (9 SPDRs from 1998, clean data, 22 bp/yr costs, results reproduce exactly) | Only 9 names: low power; GICS reclassifications in 2016/2018 |
 
 **What has failed**
 
@@ -62,6 +63,11 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | Macro confirmation (unemployment) misses exogenous shocks | S002 (COVID 2020: −34%) | dev | Pair slow macro filters with a fast price/vol trigger |
 | Absolute Sharpe inflated by cash interest when the engine accrues T-bills | S002 | critic | Measure Sharpe and DSR in excess of cash |
 | DD₉₉ ≤ DD_max kill criterion is inconsistent with α = 10% | S001, S002 | critic | Use DD₉₀ at σ* ≤ DD_max |
+| Long-only low-risk tilt = bond-proxy bet: alpha insignificant (active SR 0.23 ± 0.21), a third explained by rate exposure, earned in calm falling-rate years, negative in bear markets (opposite of the BAB story) | S003 | dev | Always add a rate factor for defensive/low-vol ideas; pre-register the expected regime and check it |
+| Dynamic rank adds little over its own average weights held static | S003 (active SR 0.12 vs static average weights) | dev | Report the static-average-weight benchmark for every rank-based allocation |
+| Full-sample OLS beta in the active benchmark flatters the strategy (PIT trailing beta: 0.14 vs 0.23) | S003 | critic | Report point-in-time beta active return alongside |
+| DSR N convention ambiguous: raw grid count vs N_eff (total-return N_eff collapses to 2 for all long-only trials) | S003 (abs DSR 0.70 at N = 18, 0.96 at N_eff = 2) | critic | Needs one convention fixed before S004 (proposal: N_eff clustered on active returns) |
+| Code committed minutes after pre-registration can't prove the order | S002, S003 | critic | Add a check that the idea file is in an earlier commit than the strategy module |
 
 **Scorecard by family:** ideas tried, how many reached paper or live, and the most common reason for rejection.
 
@@ -69,12 +75,14 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 |---|---|---|---|---|
 | momentum | 1 | 0 | 0 | No significant excess over equal weight (S001) |
 | trend / regime timing | 1 | 0 | 0 | No significant excess over exposure-matched static (S002) |
+| low-vol / betting-against-beta | 1 | 0 | 0 | Alpha insignificant and rate-driven (S003) |
 
 **Open questions:** hypotheses the evidence suggests but that haven't been tested yet.
 
 - Answered by S002: the trend gate alone is not a significant alpha source on SPY. Could it condition the RISK.md budget (lower σ* when risk-off) instead? That touches risk rules and needs the owner.
 - Does momentum selection work in a broader, point-in-time universe (mid caps, delisted names), where the factor is less crowded? Still blocked on a PIT universe source.
-- Families not yet tried and likely uncorrelated with equity beta: low-volatility / betting-against-beta, quality/profitability (needs PIT fundamentals), short-term reversal with liquidity conditioning, sector rotation on macro sensitivities.
+- Families not yet tried and likely uncorrelated with equity beta: quality/profitability (needs PIT fundamentals), short-term reversal with liquidity conditioning, sector rotation on macro sensitivities. Low-vol/BAB tried long-only on sectors (S003, rejected); a within-sector or market-neutral version needs a PIT stock universe or shorting (RISK.md §9 says long-only).
+- Three long-only ideas have now failed on *active* return. Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
 - Data: spin-off double count fixed (94c487b). Remaining: TMUS 2013-05-01 fake −30% (missing cash distribution).
 
 ## Index
@@ -83,11 +91,11 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 |---|---|---|---|---|---|---|---|---|
 | S001 | Risk-adjusted momentum with trend gate | momentum | rejected | 0.80 | 0.9999* | 0.29 | n/a | 2026-12-09 |
 | S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
-| S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | in_development | — | — | — | — | 2026-12-15 |
+| S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | rejected | 0.12 | 0.24‡ | 0.59‡ | n/a | 2026-12-15 |
 
-*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926.
+*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18.
 
-**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs). Grid trials across the S001 cluster: 14, N_eff 2 (from `research/trials.jsonl`).
+**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. Grid trials across S001–S003: 18; N_eff on total returns 2 (all long-only trials cluster through market beta).
 
 ---
 
@@ -275,10 +283,10 @@ Critic verdict: PASS for the rejection (no leakage; kill 1 robust).
 
 ### S003 · Low-risk sector allocation (betting against beta across sector ETFs)
 
-**Status:** in_development · **Family:** low-volatility / betting-against-beta · **Created:** 2026-12-15 · **Last updated:** 2026-12-15
-**Related prior ideas:** S002 (shared market beta only; total-return ρ expected 0.85–0.9, active ρ ≈ 0) · **Parent (if variant):** none
+**Status:** rejected · **Family:** low-volatility / betting-against-beta · **Created:** 2026-12-15 · **Last updated:** 2026-12-15
+**Related prior ideas:** S002 (shared market beta only; measured total ρ 0.71, active ρ 0.10; max |ρ| with any S001/S002 grid trial 0.84, so trials are counted in the combined N) · **Parent (if variant):** none
 
-#### Pre-registration (frozen before testing; commit hash: PREREG)
+#### Pre-registration (frozen before testing; commit hash: c2a8ec1)
 - **Hypothesis & economic rationale:** leverage-constrained and benchmarked investors overpay for high-beta assets, so low-beta sectors earn more than CAPM implies (Black 1972; Frazzini & Pedersen 2014; Asness, Frazzini & Pedersen 2014 across industries). Full text in `research/ideas/S003.md`.
 - **Expected regime:** bear markets, high vol and steady markets; lags in beta-led rallies and fast rate rises.
 - **Universe, frequency & intended holding period:** the nine original Select Sector SPDRs (no survivorship bias); monthly decisions; fully invested, long-only; holds one to many months.
@@ -292,4 +300,41 @@ Critic verdict: PASS for the rejection (no leakage; kill 1 robust).
 - **Expected correlation to existing strategies:** none in paper/live; total-return ρ with S002 ≈ 0.85–0.9, active ρ ≈ 0.
 
 #### Development results (CPCV)
-- Pending.
+- Trials run / cluster contribution to N_eff: 4 grid + 33 robustness (incl. 2 invalid, re-run) + benchmarks. N_eff 1 (total) / 2 (active) within S003. DSR uses N = 18 (S001+S002+S003 grid).
+- Selected (pre-registered rule): measure = vol, k = 3 (vol/k=4 had the top active DSR, 0.40, but stability 0.68 < 0.70). CAGR 7.9%, vol 15.2%, Sharpe 0.48 in excess of cash (EW sectors 0.42, SPY 0.36), max DD 40.5%, β vs EW 0.72. Holds XLP 97% of months, XLV 68%, XLU 65%; median spell 5.5 months; turnover 1.6×/yr, costs 22 bp/yr.
+- Beta-matched excess CAGR +1.4%/yr; **active SR 0.23 ± 0.21, active DSR 0.24**; absolute DSR (xs cash) 0.70; deflated SR 0.12. Active PBO 0.59 at S = 16 (0.55–0.69 over S).
+- Alpha t (Newey–West): vs EW 1.08; **vs EW + 10y Treasury 0.73** (bond loading t 4.6); vs SPY 1.63; SPY + bond 1.39. MinTRL for the active edge ≈ 52 years.
+- Robustness: costs ×2 active SR 0.18; delay +1 0.22; offsets 0–5 0.16–0.27 (mean 0.23); neighbours 0.17–0.33; leave-one-sector-out 0.17–0.34 (all > 0). Active SR vs its own average weights held static 0.12.
+- Regimes: active +2.5%/yr in low vol, 0 in high vol, −2.0%/yr when the market is down 12m, −4.8%/yr in 2000–02, +4.3%/yr in 2015–21. Top year 2020 = 43% of active P&L; LOYO min z 0.71 (fails 1.28).
+- Drawdown DD₅₀/DD₉₀/DD₉₅/DD₉₉ (raw): 11.6% / 23.8% / 28.4% / 34.5% (EW at matched vol nearly identical). σ* = 3.1% (binding: Kelly on the weak edge); DD₉₀ at σ* 5.2%.
+- Flags: none (no survivorship bias).
+- Report: `research/reports/S003/b61d21a.md`
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+| 1 | Major | DSR N convention: N = 18 raw vs N_eff = 2 (total returns) flips the absolute-DSR half of kill 2 (0.70 → 0.96). Total-return N_eff collapses for long-only trials. | Rejection rests on kill 1, PBO, LOYO and kill 7, which hold at any N. Convention for S004 needs the owner (proposal: N_eff on active returns). | Needs owner decision (future) |
+| 2 | Major | Code committed ~3 min after the pre-registration; the order can't be proven from git. | The tree at c2a8ec1 has no S003 code, and the code was written after that commit; no S003 run is logged before 02:09:27. Unlogged exploration could only bias toward a pass. Process fix proposed (commit-order check). | Needs owner acceptance (process) |
+| 3 | Minor | Full-sample OLS beta flatters the active return; PIT trailing beta gives active SR 0.14. | Recorded; rejection is conservative. | Yes |
+| 4 | Minor | SPY benchmark (most favourable) and vol/k=4 still fail kills 1, 5, 7 and PBO. | Recorded: rejection robust to benchmark, N and config. | Yes |
+| 5 | Minor | "Kills 1, 2, 4, 5, 7" overstates independence; costs aren't binding. | Report decision reworded to the binding failures. | Yes |
+| 6 | Minor | Lookback fix correct; invalid trials' parquet overwritten (trial_id has no commit); no all-cash sanity flag. | Follow-up: add commit to returns path and an exposure sanity check. | No (follow-up) |
+| 7 | Minor | No leakage: truncation and future-corruption tests 0 mismatches; stored series reproduce exactly. | — | Yes |
+| 8 | Minor | Data clean over development; small dividend gaps (XLK 2000–01, XLV 2000). | Immaterial (few bp/yr). | Yes |
+| 9 | Minor | Pre-registration data check looked at holdout-period corporate actions (data only, no returns). | Window not burned; future data checks limited to development. | Yes (process) |
+| 10 | Minor | CPCV restarts leave ~2% of days in cash for both strategy and benchmark; fair. | — | Yes |
+| 11 | Minor | STRATEGIES.md hash placeholder; SPY beta-matched blend only as a regression; FF5 and Kupiec missing (disclosed). | Hash filled in. | Yes |
+| 12 | Minor | No decay (slope p = 0.89); rolling active SR rises with the falling-rate era, supporting the bond-proxy reading. | — | Yes |
+
+Critic verdict: PASS for the rejection.
+
+#### Holdout (one-time)
+- Not run. Holdout preserved.
+
+#### What went well / what failed
+- **Went well:** a survivorship-free universe; clean, reproducible data; no leakage; robust to costs, delay, rebalance day, parameters and removing any one sector.
+- **Failed:** the alpha over a beta-matched benchmark is small and insignificant (active SR 0.23 ± 0.21, DSR 0.24), about a third of it is rate exposure, and it shows up in calm falling-rate markets rather than in bear markets as the hypothesis predicted. Caught at development. Root cause: thesis too weak in this form. Long-only sector tilts capture a fraction of BAB, and the "low-risk" sectors are bond proxies.
+- **Lesson:** for defensive / low-risk ideas, control for rate exposure and check the pre-registered regime; a low-vol tilt that lowers drawdown only by lowering vol is not alpha.
+
+#### Next step
+- None for S003 (rejected). Before S004, the owner should fix the DSR N convention (critic finding 1).

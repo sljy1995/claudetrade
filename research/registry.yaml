@@ -24,7 +24,10 @@ strategies:
   S003:
     name: Low-risk sector allocation (BAB across sector ETFs)
     family: low-vol / betting-against-beta
-    status: in_development
+    status: rejected
+    decided: 2026-12-15
+    reason: active SR 0.23 ± 0.21 vs beta-matched EW sectors (active DSR 0.24), active PBO 0.59, LOYO z 0.71, rate-adjusted alpha t 0.73
+    report: research/reports/S003/b61d21a.md
     created: 2026-12-15
     idea: research/ideas/S003.md
     holdout_used: false
