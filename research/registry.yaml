@@ -61,7 +61,10 @@ strategies:
   S006:
     name: Macro-sensitivity sector rotation
     family: macro-regime sector rotation
-    status: in_development
+    status: rejected
+    decided: 2026-12-19
+    reason: every config active SR < 0 vs EW sectors (best -0.04 ± 0.21, active DSR 0.04 at N_eff 11); alpha beyond sector-momentum proxy t -0.21
+    report: research/reports/S006/2dc8128.md
     created: 2026-12-19
     idea: research/ideas/S006.md
     prereg_commit: c89175c

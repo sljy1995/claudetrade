@@ -78,7 +78,11 @@ def test_future_append_invariance(signal):
     t = d[900]
     s = MacroSensitivityRotation(IDS, trend_weeks=13, k=2, signal=signal)
     full = s.scores(eod_available_at(t), pit)
-    cut_pit = PITStore(bars[bars["date"] <= t], empty_actions(), obs[obs["effective_at"] <= t])
+    # cut by availability (not effective date) so an availability leak would show up
+    as_of = eod_available_at(t)
+    cut_pit = PITStore(
+        bars[bars["available_at"] <= as_of], empty_actions(), obs[obs["available_at"] <= as_of]
+    )
     cut = s.scores(eod_available_at(t), cut_pit)
     pd.testing.assert_series_equal(full, cut)
 
