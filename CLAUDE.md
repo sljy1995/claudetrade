@@ -81,6 +81,7 @@ uv run python -m claudetrade.data.fetch yahoo --tickers AAPL MSFT --start 2005-0
 uv run python -m claudetrade.data.fetch fred --series DGS10 CPIAUCSL                     # needs FRED_API_KEY
 uv run python -m claudetrade.backtest.run --strategy <id> --split development
 uv run python -m claudetrade.execution.run --strategy <id> --mode paper
+uv run python -m claudetrade.report.dashboard     # -> research/dashboard.html (all strategies, dev results only)
 ```
 
 ## Data sources (starting point)

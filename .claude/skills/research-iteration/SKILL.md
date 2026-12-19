@@ -57,7 +57,8 @@ Only after all rules are frozen, the critic verdict isn't `BLOCK`, and the devel
 2. Fill in **What went well / what failed**, with the root cause and one lesson.
 3. Update the STRATEGIES.md Index, the running trial count, the Portfolio summary (recompute the portfolio's deflated Sharpe with and without this strategy), and **rewrite the Lessons learned summary**.
 4. Update `research/registry.yaml`.
-5. Commit on a branch and open a PR titled `research: <id> <outcome>`.
+5. Write `research/reports/<id>/headline.json` with `claudetrade.report.headline.write_headline` (development numbers only) and save `selected_series.parquet` with strategy, benchmark and active daily returns. Then regenerate the dashboard: `uv run python -m claudetrade.report.dashboard`.
+6. Commit on a branch and open a PR titled `research: <id> <outcome>`.
 
 **Never** write `config/live_approved.yaml`, never loosen RISK.md primitives or circuit breakers, and never place a non-paper order. If a strategy meets the RISK.md §10 paper → live gates, set it to `live_candidate`, run the critic with stage `pre-live`, and **ask the owner**.
 

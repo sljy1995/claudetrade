@@ -1,0 +1,33 @@
+{
+  "strategy": "S003",
+  "report": "research/reports/S003/b61d21a.md",
+  "benchmark": "Beta-matched equal-weight sectors",
+  "chosen": {
+    "k": 3,
+    "measure": "vol"
+  },
+  "sharpe": 0.5792223406969109,
+  "cagr": 0.07925879449129503,
+  "vol": 0.15153371426832188,
+  "max_dd": 0.40531547790179867,
+  "active_sr": 0.2272004003300546,
+  "active_sr_se": 0.20636130517881526,
+  "active_dsr": 0.23640471183811895,
+  "dsr_n": 18,
+  "dsr_n_rule": "raw grid count S001-S003",
+  "pbo_active": 0.5908,
+  "pbo_total": 0.7298,
+  "sharpe_excess_cash": 0.47641271514502054,
+  "dsr_excess_cash": 0.702356653113272,
+  "turnover_ann": 1.5785641243078876,
+  "mintrl_days_active": 13221.367384124647,
+  "grid_trials": 4,
+  "series": {
+    "path": "research/reports/S003/selected_series.parquet",
+    "strategy": "strategy",
+    "benchmark": "beta_matched",
+    "active": "active",
+    "benchmark_label": null
+  },
+  "notes": []
+}

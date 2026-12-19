@@ -1,0 +1,39 @@
+{
+  "strategy": "S001",
+  "report": "research/reports/S001/0d469b1.md",
+  "benchmark": "Exposure-matched equal-weight universe",
+  "chosen": {
+    "gate": true,
+    "lookback": 126,
+    "top_q": 0.1
+  },
+  "sharpe": 1.0863616996392806,
+  "cagr": 0.1660400292856492,
+  "vol": 0.1521145632071093,
+  "max_dd": 0.20282946938145674,
+  "active_sr": 0.3,
+  "active_sr_se": 0.2,
+  "active_dsr": 0.52,
+  "dsr_n": 8,
+  "dsr_n_rule": "raw grid count",
+  "pbo_active": null,
+  "pbo_total": 0.2944,
+  "sharpe_excess_cash": null,
+  "dsr_excess_cash": null,
+  "turnover_ann": 9.226818062300032,
+  "mintrl_days_active": null,
+  "grid_trials": 8,
+  "series": {
+    "path": "research/reports/S001/selected_series.parquet",
+    "strategy": "strategy",
+    "benchmark": null,
+    "active": null,
+    "benchmark_label": "ew_universe"
+  },
+  "notes": [
+    "Active SR, SE and active DSR transcribed from the report text (not in run.json).",
+    "Plotted benchmark is EW universe buy-and-hold, not the exposure-matched one.",
+    "Sharpe includes no cash interest (engine accrued none before S002).",
+    "SURVIVORSHIP_BIASED universe."
+  ]
+}
