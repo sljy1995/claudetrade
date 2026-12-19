@@ -64,4 +64,6 @@ strategies:
     status: in_development
     created: 2026-12-19
     idea: research/ideas/S006.md
+    prereg_commit: c89175c
+    code: [src/claudetrade/strategies/macro_rotation.py, src/claudetrade/backtest/s006.py, tests/test_macro_rotation.py]
     holdout_used: false
