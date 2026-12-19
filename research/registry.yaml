@@ -30,6 +30,8 @@ strategies:
     report: research/reports/S003/b61d21a.md
     created: 2026-12-15
     idea: research/ideas/S003.md
+    prereg_commit: c2a8ec1
+    code: [src/claudetrade/strategies/low_risk.py, src/claudetrade/backtest/s003.py, tests/test_low_risk.py]
     holdout_used: false
   S004:
     name: Trend timing across 18 country equity markets
@@ -41,4 +43,30 @@ strategies:
     report: research/reports/S004/a3f2b2a.md
     created: 2026-12-15
     idea: research/ideas/S004.md
+    prereg_commit: 1d8f62c
+    code: [src/claudetrade/strategies/multi_trend.py, src/claudetrade/backtest/s004.py, tests/test_multi_trend.py]
+    holdout_used: false
+  S005:
+    name: Cross-country momentum across 18 equity markets
+    family: momentum
+    status: rejected
+    decided: 2026-12-19
+    reason: every config active SR <= 0 vs EW 18 markets (best -0.00 ± 0.20, active DSR 0.08 at N_eff 9); long-short proxy t 0.17; no stable config
+    report: research/reports/S005/2be0a95.md
+    created: 2026-12-19
+    idea: research/ideas/S005.md
+    prereg_commit: e881232
+    code: [src/claudetrade/strategies/xs_momentum.py, src/claudetrade/backtest/s005.py, tests/test_xs_momentum.py]
+    holdout_used: false
+  S006:
+    name: Macro-sensitivity sector rotation
+    family: macro-regime sector rotation
+    status: rejected
+    decided: 2026-12-19
+    reason: every config active SR < 0 vs EW sectors (best -0.04 ± 0.21, active DSR 0.04 at N_eff 11); alpha beyond sector-momentum proxy t -0.21
+    report: research/reports/S006/2dc8128.md
+    created: 2026-12-19
+    idea: research/ideas/S006.md
+    prereg_commit: c89175c
+    code: [src/claudetrade/strategies/macro_rotation.py, src/claudetrade/backtest/s006.py, tests/test_macro_rotation.py]
     holdout_used: false

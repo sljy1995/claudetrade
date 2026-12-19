@@ -68,17 +68,23 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | Dynamic rank adds little over its own average weights held static | S003 (active SR 0.12 vs static average weights) | dev | Report the static-average-weight benchmark for every rank-based allocation |
 | Full-sample OLS beta in the active benchmark flatters the strategy (PIT trailing beta: 0.14 vs 0.23) | S003 | critic | Report point-in-time beta active return alongside |
 | DSR N convention ambiguous: raw grid count vs N_eff (total-return N_eff collapses to 2 for all long-only trials) | S003 (abs DSR 0.70 at N = 18, 0.96 at N_eff = 2) | critic | Owner decided 2026-12-15: N_eff clustered on active returns (RESEARCH.md §3) |
-| Code committed minutes after pre-registration can't prove the order | S002, S003, S004 | critic | Add a check that the idea file is in an earlier commit than the strategy module (still not built) |
+| Code committed minutes after pre-registration can't prove the order | S002, S003, S004 | critic | Built 2026-12-19: `tests/test_preregistration.py` (registry `prereg_commit` + `code`); also push the pre-registration to GitHub before writing code |
 | Breadth across 18 markets didn't rescue trend timing: bears are mostly global, country-specific ones (euro 2011–12) were choppy; active SR 0.47 in 2000–09, −0.31 in 2010–21 | S004 | dev | Three timing tests (S001 gate, S002, S004) agree: real drawdown benefit, no significant alpha. Stop searching timing overlays for alpha |
+| Cross-country momentum is absent in 18 developed/EM country ETFs 2000–21: long-short t 0.17, winners and losers both ≈ EW; costs (92 bp/yr) make it negative | S005 | dev | Don't retry country/index momentum on this universe; stock-level momentum needs a PIT universe |
+| Macro-sensitivity sector rotation adds nothing: no config beats EW, alpha beyond a sector-momentum proxy t −0.21, rank IC −0.01; loses most at macro turning points (2000–02, 2008–09) | S006 | dev | Sector-level macro timing on 9 ETFs has no detectable edge; don't spend more trials here without new data (e.g. surprise indices) |
+| Sector momentum on 9 SPDRs earns nothing over EW (26-week top 4, active SR −0.00) | S006 (proxy) | dev | Industry momentum, if it exists, needs a finer industry cross-section than 9 sectors |
+| N_eff benchmark mapping lives ad hoc in each runner; a new runner can silently drop earlier strategies | S006 (critic) | critic | Move strategy→benchmark mapping into one place (registry) and fail loudly on unmapped grid trials, before S007 |
+| CPCV groups start flat, so ~94 days sit in cash at group starts; distorts absolute Sharpe/DD (CAGR 6.4% vs 5.8% continuous), not active metrics | S001–S005 (framework) | critic (S005) | Fix `cpcv_run.py` (warm-start rule-based groups or report absolute metrics from a continuous run) before a decision rests on absolute metrics |
 | Exposure-matched benchmarks penalise vol-timing strategies (S004 beta 0.36 vs exposure 0.63); concentration and breadth kills became benchmark-dependent | S004 (also affects S001/S002) | critic | Pre-register a beta-matched secondary benchmark for timing ideas and say which kills use which |
 
 **Scorecard by family:** ideas tried, how many reached paper or live, and the most common reason for rejection.
 
 | Family | Tried | Paper | Live | Most common rejection reason |
 |---|---|---|---|---|
-| momentum | 1 | 0 | 0 | No significant excess over equal weight (S001) |
+| momentum | 2 | 0 | 0 | No significant excess over equal weight (S001, S005) |
 | trend / regime timing | 2 | 0 | 0 | No significant excess over exposure-matched static (S002, S004) |
 | low-vol / betting-against-beta | 1 | 0 | 0 | Alpha insignificant and rate-driven (S003) |
+| macro-regime sector rotation | 1 | 0 | 0 | No edge over EW or over sector momentum (S006) |
 
 **Open questions:** hypotheses the evidence suggests but that haven't been tested yet.
 
@@ -86,7 +92,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 - Does momentum selection work in a broader, point-in-time universe (mid caps, delisted names), where the factor is less crowded? Still blocked on a PIT universe source.
 - Families not yet tried and likely uncorrelated with equity beta: quality/profitability (needs PIT fundamentals), short-term reversal with liquidity conditioning, sector rotation on macro sensitivities. Low-vol/BAB tried long-only on sectors (S003, rejected); a within-sector or market-neutral version needs a PIT stock universe or shorting (RISK.md §9 says long-only).
 - Could the trend signal's drawdown benefit be used in the risk layer instead (owner declined a RISK.md budget brake on 2026-12-15, so not pursued)?
-- Four long-only ideas have now failed on *active* return (S004 added breadth and still failed). Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
+- Five long-only ideas have now failed on *active* return. On free, survivorship-free ETF data the momentum, low-risk and trend families are now rejected. Macro-sensitivity sector rotation has now been tried too (S006, rejected); what remains on ETFs is short-term reversal, a weak prior. The stronger families (quality/profitability, PEAD/earnings revisions, single-stock reversal) need point-in-time stock data (fundamentals, earnings dates, delisted names). That is the binding constraint, and it needs the owner's decision on a paid PIT source (Norgate, Sharadar or similar). Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
 - Data: spin-off double count fixed (94c487b). Remaining: TMUS 2013-05-01 fake −30% (missing cash distribution).
 
 ## Index
@@ -97,10 +103,12 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
 | S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | rejected | 0.12 | 0.24‡ | 0.59‡ | n/a | 2026-12-15 |
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
+| S005 | Cross-country momentum across 18 equity markets | momentum | rejected | 0.03 | 0.08¶ | 0.25¶ | n/a | 2026-12-19 |
+| S006 | Macro-sensitivity sector rotation | macro-regime sector rotation | rejected | 0.09 | 0.04¶ | 0.46¶ | n/a | 2026-12-19 |
 
-*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks.
+*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW (S005: 18 markets, N_eff 9; S006: 9 sectors, N_eff 11); every config's active SR ≤ 0, so PBO is uninformative.
 
-**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. S004 4 grid + 46 robustness + 38 benchmark runs. Grid trials across S001–S004: 22; **N_eff on active returns 7** (the DSR N from S004 on, RESEARCH.md §3).
+**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. S004 4 grid + 46 robustness + 38 benchmark runs. Grid trials across S001–S004: 22; **N_eff on active returns 7** (the DSR N from S004 on, RESEARCH.md §3). S005 4 grid + 38 robustness + 19 benchmark runs; grid trials S001–S005: 26, N_eff 9. S006 4 grid + 33 robustness + 11 benchmark runs; grid trials S001–S006: 30, **N_eff 11**.
 
 ---
 
@@ -399,3 +407,115 @@ Critic verdict: REVISE (wording only), REJECT confirmed.
 
 #### Next step
 - None for S004 (rejected).
+
+
+### S005 · Cross-country momentum across 18 equity markets
+
+**Status:** rejected · **Family:** momentum (cross-sectional, country level) · **Created:** 2026-12-19 · **Last updated:** 2026-12-19
+**Related prior ideas:** S001 (stock momentum, rejected), S004 (same universe, timing) · **Parent (if variant):** none (max active ρ with any earlier grid trial 0.36)
+
+#### Pre-registration (frozen before testing; commit hash: e881232, pushed to GitHub 01:37:34Z before code)
+- **Hypothesis & economic rationale:** national indices with high 6–12 month returns keep outperforming (Richards 1997; Chan, Hameed & Tong 2000; Asness, Moskowitz & Pedersen 2013): slow cross-border flows, home bias, slow country allocation decisions. Full text in `research/ideas/S005.md`.
+- **Expected regime:** trending, dispersed global markets; fails at sharp reversals (2009) and low dispersion.
+- **Universe, frequency & intended holding period:** the S004 universe (17 original iShares country ETFs + SPY, survivorship-free); monthly; fully invested; holds 2–6 months.
+- **Signal definition & decision-time information:** total return t−L → t−21; hold top n equally. Decided at the close, executed next open.
+- **Data sources & point-in-time limitations:** `yahoo_country_etfs` (bars f3ae8866, actions 4dc65c81); early illiquidity in EWK/EWO; no FX hedge.
+- **Benchmark (exposure-matched) & cost assumptions:** EW all 18 markets, fully invested (primary); PIT trailing-beta and full-sample-beta CAPM residuals (secondary). Default costs, ×1.5/×2, delay +1, offsets 0–5.
+- **Entry / exit families (RISK.md §4):** rank-based entry/exit at monthly rebalance.
+- **Selection rule for the final configuration:** highest active DSR among L ∈ {126, 252} × n ∈ {4, 6}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08 (`research/holdout.yaml`).
+- **Kill criteria:** active DSR < 0.95 (N = N_eff on active returns); absolute DSR xs cash < 0.95 or active PBO > 0.25; excess CAGR vs EW ≤ 0; costs ×2 active DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; any leave-one-market-out active SR ≤ 0; PIT-beta residual SR ≤ 0; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; total ρ with S004 0.7–0.8, active ρ 0.2–0.4.
+
+#### Development results (CPCV)
+- Trials run / cluster contribution to N_eff: 4 grid + 38 robustness + 19 benchmark runs; DSR N = N_eff 9 (26 grid trials S001–S005).
+- All four grid configs have active SR ≤ 0 vs EW (−0.31 to −0.00, SE ≈ 0.20); all 12 neighbour runs negative too. No stable config (kill 8); fallback to the top active DSR: 12-1, top 4.
+- Selected: CAGR 6.3% vs EW 6.1%, Sharpe xs cash 0.33 vs 0.32, max DD 61.5% vs 60.9%. **Active SR −0.00 ± 0.20, active DSR 0.08**; absolute DSR xs cash 0.56; active PBO 0.248.
+- Factor proxy: long-short top 4 − bottom 4 +0.4%/yr, t 0.17 (254 months), reproduced independently by the critic. Gross of costs the active return is +0.6%/yr (SR 0.08); turnover 4.8×/yr and costs 92 bp/yr make it slightly negative.
+- Robustness: costs ×2 −0.13; delay +1 −0.09; offsets mean −0.08; leave-one-market-out −0.08 to +0.04; LOYO min z −0.39. Beta 0.88; beta-adjusted alpha 0.7%/yr (t 0.53); PIT-beta residual SR 0.21.
+- Drawdown DD₅₀/DD₉₀/DD₉₅/DD₉₉ 16.0 / 30.6 / 36.3 / 47.0%; σ* ≈ 0 (Kelly on a zero edge).
+- Flags: none.
+- Report: `research/reports/S005/2be0a95.md`
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+| 1 | Major | The new pre-registration test proves commit order and trial times, not that code was written after the push (code committed 2 min after the 01:37:34Z push); test only checked the idea file's first add; `code` list missed tests. | Test now also checks the idea file is unchanged up to the first trial's commit, and `code` includes the test files. Writing time can't be proven from git; for a reject this can only bias toward a pass. | Needs owner acceptance (process) |
+| 2 | Major | Macro-sensitivity sector rotation adds nothing: no config beats EW, alpha beyond a sector-momentum proxy t −0.21, rank IC −0.01; loses most at macro turning points (2000–02, 2008–09) | S006 | dev | Sector-level macro timing on 9 ETFs has no detectable edge; don't spend more trials here without new data (e.g. surprise indices) |
+| Sector momentum on 9 SPDRs earns nothing over EW (26-week top 4, active SR −0.00) | S006 (proxy) | dev | Industry momentum, if it exists, needs a finer industry cross-section than 9 sectors |
+| N_eff benchmark mapping lives ad hoc in each runner; a new runner can silently drop earlier strategies | S006 (critic) | critic | Move strategy→benchmark mapping into one place (registry) and fail loudly on unmapped grid trials, before S007 |
+| CPCV groups start flat (~94 days in cash at 9 boundaries); distorts absolute metrics (CAGR 6.4% vs 5.8% continuous), barely active ones (−0.005 vs −0.026). Framework-wide. | Recorded in lessons; fix `cpcv_run.py` before a decision rests on absolute metrics. No decision in S001–S005 flips (all rest on active metrics). | No (follow-up) |
+| 3 | Minor | No leakage; skip-month window correct; docstring wording loose. | Docstring fixed. | Yes |
+| 4 | Minor | Null is not a bug: independent spread reproduction exact; sort direction right; holdings turn over 20–36% a month. | — | Yes |
+| 5 | Minor | Costs turn a +0.6%/yr gross edge (SR 0.08) negative; cost level plausible. | Gross result added to the entry. | Yes |
+| 6 | Minor | Report misworded the beta-adjusted residual. | Reworded: small insignificant alpha (t 0.53). | Yes |
+| 7 | Minor | N_eff construction sound (26 trials, full sample); at N = 1 best PSR 0.49. | — | Yes |
+| 8 | Minor | Neighbour set skipped n = 5; fallback rule not pre-registered. | Neither changes kill 8; future pre-registrations list neighbours explicitly. | Yes (process) |
+| 9 | Minor | Not driven by the 2009 crash (ex-2008–09 active SR 0.08). | — | Yes |
+
+Critic verdict: REVISE (process/framework); REJECT upheld.
+
+#### Holdout (one-time)
+- Not run. Holdout preserved.
+
+#### What went well / what failed
+- **Went well:** the pre-registration was pushed before code; the null was reproduced independently; no leakage; universe survivorship-free.
+- **Failed:** no country momentum at all in 2000–21 for these 18 markets (long-short t 0.17), caught at development. Root cause: thesis wrong for this universe and period (consistent with post-2000 weakness of index momentum in the literature), and high turnover in thin early-year ETFs.
+- **Lesson:** free ETF data has now been used up for the momentum, low-risk and trend families; the next useful idea needs point-in-time stock data.
+
+#### Next step
+- None for S005 (rejected). Owner decision needed on a PIT stock data source before S006.
+
+
+### S006 · Macro-sensitivity sector rotation
+
+**Status:** rejected · **Family:** macro-regime sector rotation · **Created:** 2026-12-19 · **Last updated:** 2026-12-19
+**Related prior ideas:** S003 (same sector ETFs); sector momentum (pre-registered confound proxy) · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: c89175c, pushed 12:12:53Z before code)
+- **Hypothesis & economic rationale:** macro factor trends (10y yield, Baa spread, oil) persist, and sectors with measured sensitivity to a trending factor outperform; investors price sectors on narratives, not factor exposure (Moskowitz, Ooi & Pedersen 2012; Hong, Torous & Valkanov 2007). Full text in `research/ideas/S006.md`.
+- **Expected regime:** sustained macro trends (2003–08 oil, 2008 credit, 2014–15 oil, 2020–21 reflation); fails at factor turning points.
+- **Universe, frequency & intended holding period:** nine Select Sector SPDRs; monthly; fully invested; top k equally weighted.
+- **Signal definition & decision-time information:** trailing 156-week OLS of sector-minus-EW weekly returns on weekly Δy10, Δspread, Δlog oil; score = Σ β × mean factor change over the last M weeks; hold top k. Macro quotes known one business day later.
+- **Data sources & point-in-time limitations:** `yahoo_sector_etfs` (71f0b3d9/67d5a5bb); `fred_market_s006@bd3b8f38` (market quotes, not revised); WTI floored at $1.
+- **Benchmark (exposure-matched) & cost assumptions:** EW 9 sectors (primary); sector momentum top k over M weeks (confound proxy); PIT-beta residual. Default costs, ×1.5/×2, delay +1, offsets 0–5.
+- **Entry / exit families (RISK.md §4):** rank-based at monthly rebalance.
+- **Selection rule for the final configuration:** highest active DSR over M ∈ {13, 26} × k ∈ {3, 4}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08.
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or active PBO > 0.25; excess CAGR ≤ 0; costs ×2 DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; any leave-one-sector-out active SR ≤ 0; alpha beyond the momentum proxy t < 1.65; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; active ρ with S003 ≈ 0, with the momentum proxy 0.4–0.6.
+
+#### Development results (CPCV)
+- Trials run / cluster contribution to N_eff: 4 grid + 33 robustness + 11 benchmark runs (incl. the momentum proxy); DSR N = N_eff 11 (30 grid trials S001–S006). Pre-run clarification in the code commit: sensitivity window expands 52 → 156 weeks in 2000–01.
+- All four configs have active SR < 0 vs EW (−0.26 to −0.04, SE ≈ 0.21); 15 of 16 neighbour runs ≤ 0. No stable config (kill 8); reported config M = 26, k = 4.
+- Selected: CAGR 7.7% vs EW 7.9%; Sharpe xs cash 0.41 vs 0.42; max DD 47.1% vs 52.1%. **Active SR −0.04 ± 0.21, active DSR 0.04**; absolute DSR 0.67; active PBO 0.46.
+- Momentum confound: active ρ with the sector-momentum proxy 0.50; alpha beyond it −0.2%/yr (t −0.21); the proxy's own active SR −0.00.
+- Robustness: costs ×2 −0.13; delay +1 +0.01; offsets mean −0.08; leave-one-sector-out −0.04 to +0.13; LOYO min z −0.65. Market down 12m −5.4%/yr active.
+- Drawdown DD₅₀/DD₉₀/DD₉₅/DD₉₉ 14.4 / 26.8 / 31.6 / 40.6%; σ* 1.7%.
+- Flags: none.
+- Report: `research/reports/S006/2dc8128.md`
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+| 1 | Minor | Expanding 52→156-week window not in the pre-registration; set before any run and disclosed; from 2002 active SR +0.05. | Acceptable per critic; warm-up rules go in future pre-registrations. | Yes |
+| 2 | Minor | EIA WTI spot is published weekly; one-day lag optimistic. A one-week lag leaves picks nearly unchanged (3.74 of 4 overlap). | Use futures settles or ≥ 1-week lag for EIA series in any live macro strategy. | Yes |
+| 3 | Minor | On Fridays the last week's factor change runs only to Thursday. | Negligible (1 of 156 weeks). | Yes |
+| 4 | Minor | N_eff mapping for S004/S005 is ad hoc in `s006.py`; S007 could silently undercount. | Lesson logged; centralise before S007. | No (follow-up) |
+| 5 | Minor | Invariance test cut by effective date, so it couldn't catch an availability leak. | Test now cuts by `available_at`. | Yes |
+| 6 | Minor | FF5 + momentum alpha not reported. | Not needed for a reject. | Yes |
+| 7 | Minor | 2020 oil weeks are high-leverage points for OLS betas. | Note for any revisit (robust/shrunk regression as a new trial). | Yes |
+| 8 | Minor | Code committed 2 min after the pre-registration push; unlogged scratch runs can't be ruled out. | Rule met; can only bias toward a pass. | Yes (process) |
+
+Critic verdict: PASS (REJECT stands). Independent rebuild matches scores to 1e-17, sign checks right, reversed signal no better.
+
+#### Holdout (one-time)
+- Not run. Holdout preserved.
+
+#### What went well / what failed
+- **Went well:** clean PIT macro pipeline (one-day lag, completed weeks), independent reproduction, explicit momentum-confound test.
+- **Failed:** no detectable edge (rank IC −0.01); the signal chases sectors into bear markets at macro turning points. Caught at development. Root cause: thesis too weak at the 9-sector level; noisy OLS sensitivities.
+- **Lesson:** sector-level macro and momentum rotation on 9 SPDRs has no edge over equal weight in 2000–21.
+
+#### Next step
+- None for S006 (rejected).
