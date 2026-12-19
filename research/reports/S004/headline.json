@@ -1,0 +1,33 @@
+{
+  "strategy": "S004",
+  "report": "research/reports/S004/a3f2b2a.md",
+  "benchmark": "Exposure-matched static country basket + T-bills",
+  "chosen": {
+    "signal": "sma",
+    "weighting": "invvol"
+  },
+  "sharpe": 0.6200685006015906,
+  "cagr": 0.06327459056369578,
+  "vol": 0.10846708011020297,
+  "max_dd": 0.1994740615005619,
+  "active_sr": 0.11979410351625996,
+  "active_sr_se": 0.19676009086462784,
+  "active_dsr": 0.23895088389296354,
+  "dsr_n": 7,
+  "dsr_n_rule": "N_eff on active returns of all grid trials, rho > 0.7",
+  "pbo_active": 0.573,
+  "pbo_total": 0.4716,
+  "sharpe_excess_cash": 0.47652147809012874,
+  "dsr_excess_cash": 0.8140304424901301,
+  "turnover_ann": 1.7941846126059031,
+  "mintrl_days_active": 47493.13603421704,
+  "grid_trials": 4,
+  "series": {
+    "path": "research/reports/S004/selected_series.parquet",
+    "strategy": "strategy",
+    "benchmark": "static",
+    "active": "active",
+    "benchmark_label": null
+  },
+  "notes": []
+}

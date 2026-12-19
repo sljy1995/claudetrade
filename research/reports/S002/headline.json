@@ -1,0 +1,35 @@
+{
+  "strategy": "S002",
+  "report": "research/reports/S002/fd581bf.md",
+  "benchmark": "Exposure-matched static SPY + T-bills",
+  "chosen": {
+    "freq": "M",
+    "macro": "unrate"
+  },
+  "sharpe": 0.7558997239150574,
+  "cagr": 0.10696288250455588,
+  "vol": 0.14924285017607936,
+  "max_dd": 0.33689187750103633,
+  "active_sr": 0.35001895737774263,
+  "active_sr_se": 0.19,
+  "active_dsr": 0.5490687766982061,
+  "dsr_n": 14,
+  "dsr_n_rule": "raw grid count S001+S002",
+  "pbo_active": 0.051,
+  "pbo_total": 0.2836,
+  "sharpe_excess_cash": 0.65,
+  "dsr_excess_cash": 0.926,
+  "turnover_ann": 0.8181327851490537,
+  "mintrl_days_active": 5701.243168345231,
+  "grid_trials": 6,
+  "series": {
+    "path": "research/reports/S002/selected_series.parquet",
+    "strategy": "strategy",
+    "benchmark": "static",
+    "active": "active",
+    "benchmark_label": null
+  },
+  "notes": [
+    "Active SR SE and excess-of-cash Sharpe/DSR transcribed from the report addendum."
+  ]
+}
