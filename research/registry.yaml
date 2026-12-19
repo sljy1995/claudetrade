@@ -30,6 +30,8 @@ strategies:
     report: research/reports/S003/b61d21a.md
     created: 2026-12-15
     idea: research/ideas/S003.md
+    prereg_commit: c2a8ec1
+    code: [src/claudetrade/strategies/low_risk.py, src/claudetrade/backtest/s003.py]
     holdout_used: false
   S004:
     name: Trend timing across 18 country equity markets
@@ -41,4 +43,6 @@ strategies:
     report: research/reports/S004/a3f2b2a.md
     created: 2026-12-15
     idea: research/ideas/S004.md
+    prereg_commit: 1d8f62c
+    code: [src/claudetrade/strategies/multi_trend.py, src/claudetrade/backtest/s004.py]
     holdout_used: false
