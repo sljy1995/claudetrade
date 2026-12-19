@@ -1,0 +1,33 @@
+{
+  "strategy": "S005",
+  "report": "research/reports/S005/2be0a95.md",
+  "benchmark": "Equal-weight 18 country markets",
+  "chosen": {
+    "lookback": 252,
+    "n": 4
+  },
+  "sharpe": 0.4122134690486415,
+  "cagr": 0.06358134320337894,
+  "vol": 0.19665009859894836,
+  "max_dd": 0.615164315115615,
+  "active_sr": -0.004861607505248062,
+  "active_sr_se": 0.19555303365304916,
+  "active_dsr": 0.0800054477068784,
+  "dsr_n": 9,
+  "dsr_n_rule": "N_eff on active returns of all grid trials, rho > 0.7",
+  "pbo_active": 0.2484,
+  "pbo_total": null,
+  "sharpe_excess_cash": 0.33301842857258224,
+  "dsr_excess_cash": 0.5587863508136964,
+  "turnover_ann": 4.766958075042159,
+  "mintrl_days_active": null,
+  "grid_trials": 4,
+  "series": {
+    "path": "research/reports/S005/selected_series.parquet",
+    "strategy": "strategy",
+    "benchmark": "ew",
+    "active": "active",
+    "benchmark_label": null
+  },
+  "notes": []
+}

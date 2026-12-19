@@ -1,0 +1,33 @@
+{
+  "strategy": "S006",
+  "report": "research/reports/S006/2dc8128.md",
+  "benchmark": "Equal-weight sectors",
+  "chosen": {
+    "M": 26,
+    "k": 4
+  },
+  "sharpe": 0.49664167491300626,
+  "cagr": 0.07749771550243367,
+  "vol": 0.18470580782580093,
+  "max_dd": 0.4715070990909582,
+  "active_sr": -0.03818142425043524,
+  "active_sr_se": 0.21334762272357694,
+  "active_dsr": 0.04002640628180925,
+  "dsr_n": 11,
+  "dsr_n_rule": "N_eff on active returns of all grid trials, rho > 0.7",
+  "pbo_active": 0.4604,
+  "pbo_total": null,
+  "sharpe_excess_cash": 0.4122811110298854,
+  "dsr_excess_cash": 0.6670354296967058,
+  "turnover_ann": 4.723589815641263,
+  "mintrl_days_active": null,
+  "grid_trials": 4,
+  "series": {
+    "path": "research/reports/S006/selected_series.parquet",
+    "strategy": "strategy",
+    "benchmark": "ew",
+    "active": "active",
+    "benchmark_label": null
+  },
+  "notes": []
+}
