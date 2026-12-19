@@ -58,6 +58,9 @@ class Engine:
     adv_window: int = 20
     initial_nav: float = 1_000_000.0
     rebalance: str | int = 1  # every N trading days, or "W"/"M" (last trading day of period)
+    # Decide this many trading days *before* each scheduled rebalance day (rebalance-day
+    # luck check, STRATEGIES.md lessons). 0 = on the scheduled day.
+    rebalance_offset: int = 0
     tol: float = 1e-6
     # Annual cash yield by date (decimal), already lagged so the value on date d was known
     # before d's open (e.g. the previous day's 3-month T-bill). None → cash earns nothing.
@@ -84,7 +87,7 @@ class Engine:
         acts = self.pit.actions
         splits = _actions(acts, "split", dates)
         divs = _actions(acts, "dividend", dates)
-        rebal = _rebalance_mask(dates, self.rebalance)
+        rebal = _rebalance_mask(dates, self.rebalance, self.rebalance_offset)
         rate = (
             self.cash_rate.reindex(dates).ffill().fillna(0.0)
             if self.cash_rate is not None
@@ -257,9 +260,15 @@ def _actions(acts: pd.DataFrame, kind: str, dates: pd.DatetimeIndex) -> dict:
     return out
 
 
-def _rebalance_mask(dates: pd.DatetimeIndex, rule) -> np.ndarray:
+def _rebalance_mask(dates: pd.DatetimeIndex, rule, offset: int = 0) -> np.ndarray:
     if isinstance(rule, int):
-        return np.arange(len(dates)) % rule == 0
-    period = dates.to_period(rule)
-    s = pd.Series(period, index=dates)
-    return (s != s.shift(-1)).to_numpy()
+        mask = np.arange(len(dates)) % rule == 0
+    else:
+        period = dates.to_period(rule)
+        s = pd.Series(period, index=dates)
+        mask = (s != s.shift(-1)).to_numpy()
+    if offset:
+        # day i decides if day i + offset is a scheduled rebalance day (calendar-based,
+        # independent of where the simulated window ends)
+        mask = np.concatenate([mask[offset:], np.zeros(offset, dtype=bool)])
+    return mask

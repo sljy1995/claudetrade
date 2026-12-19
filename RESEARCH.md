@@ -47,6 +47,7 @@ The split isn't a fixed percentage. It's sized so each stage has the statistical
   - data range, the out-of-sample return series path, and the metrics
 - **Effective number of trials (N_eff).** Cluster the trial return series (hierarchical clustering on correlation). N_eff is the number of clusters, so near-duplicate variants don't count as independent tests.
 - **Deflated Sharpe Ratio (DSR).** Compute the probability that the true Sharpe is > 0, after correcting for N_eff, the variance of Sharpe across trials, sample length, skew and kurtosis.
+  - **N convention (owner decision, 2026-12-15).** The N in the DSR is N_eff from clustering the **active** return series (strategy minus its exposure-matched benchmark) of every grid trial logged so far, across all strategies, at ρ > 0.7. For clustering, each trial's active return is its CAPM residual (net of cash) against its strategy's pre-registered market, so trials from different strategies are comparable. Clustering on total returns is not used, because long-only trials all cluster together through market beta.
 - **Probability of Backtest Overfitting (PBO).** Use Combinatorially Symmetric Cross-Validation over the trial set for that hypothesis. PBO is the probability that the in-sample-best configuration ranks below median out-of-sample.
 - **Factor-adjusted alpha.** Regress returns on Fama–French 5 + momentum + the market. Report the alpha t-statistic with Newey–West errors, and apply the **Harvey–Liu–Zhu** multiple-testing hurdle (Holm or BHY adjustment for N_eff).
 

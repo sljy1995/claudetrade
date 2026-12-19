@@ -167,6 +167,22 @@ def main(argv=None):
         from claudetrade.backtest import s002
 
         return s002.run_grid()
+    if args.strategy == "S003":
+        from claudetrade.backtest import s003
+
+        return s003.run_grid()
+    if args.strategy == "S004":
+        from claudetrade.backtest import s004
+
+        return s004.run_grid()
+    if args.strategy == "S005":
+        from claudetrade.backtest import s005
+
+        return s005.run_grid()
+    if args.strategy == "S006":
+        from claudetrade.backtest import s006
+
+        return s006.run_grid()
     if args.strategy != "S001":
         raise SystemExit(f"Unknown strategy {args.strategy}")
     cfg = holdout_cfg()["development"]
