@@ -97,6 +97,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
 | S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | rejected | 0.12 | 0.24‡ | 0.59‡ | n/a | 2026-12-15 |
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
+| S005 | Cross-country momentum across 18 equity markets | momentum | in_development | — | — | — | — | 2026-12-19 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks.
 
@@ -399,3 +400,25 @@ Critic verdict: REVISE (wording only), REJECT confirmed.
 
 #### Next step
 - None for S004 (rejected).
+
+
+### S005 · Cross-country momentum across 18 equity markets
+
+**Status:** in_development · **Family:** momentum (cross-sectional, country level) · **Created:** 2026-12-19 · **Last updated:** 2026-12-19
+**Related prior ideas:** S001 (stock momentum, rejected), S004 (same universe, timing) · **Parent (if variant):** none, unless active ρ > 0.7 with an S001/S004 trial
+
+#### Pre-registration (frozen before testing; commit hash: see `prereg_commit` in `research/registry.yaml`)
+- **Hypothesis & economic rationale:** national indices with high 6–12 month returns keep outperforming (Richards 1997; Chan, Hameed & Tong 2000; Asness, Moskowitz & Pedersen 2013): slow cross-border flows, home bias, slow country allocation decisions. Full text in `research/ideas/S005.md`.
+- **Expected regime:** trending, dispersed global markets; fails at sharp reversals (2009) and low dispersion.
+- **Universe, frequency & intended holding period:** the S004 universe (17 original iShares country ETFs + SPY, survivorship-free); monthly; fully invested; holds 2–6 months.
+- **Signal definition & decision-time information:** total return t−L → t−21; hold top n equally. Decided at the close, executed next open.
+- **Data sources & point-in-time limitations:** `yahoo_country_etfs` (bars f3ae8866, actions 4dc65c81); early illiquidity in EWK/EWO; no FX hedge.
+- **Benchmark (exposure-matched) & cost assumptions:** EW all 18 markets, fully invested (primary); PIT trailing-beta and full-sample-beta CAPM residuals (secondary). Default costs, ×1.5/×2, delay +1, offsets 0–5.
+- **Entry / exit families (RISK.md §4):** rank-based entry/exit at monthly rebalance.
+- **Selection rule for the final configuration:** highest active DSR among L ∈ {126, 252} × n ∈ {4, 6}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08 (`research/holdout.yaml`).
+- **Kill criteria:** active DSR < 0.95 (N = N_eff on active returns); absolute DSR xs cash < 0.95 or active PBO > 0.25; excess CAGR vs EW ≤ 0; costs ×2 active DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; any leave-one-market-out active SR ≤ 0; PIT-beta residual SR ≤ 0; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; total ρ with S004 0.7–0.8, active ρ 0.2–0.4.
+
+#### Development results (CPCV)
+- Pending.

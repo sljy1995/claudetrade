@@ -46,3 +46,10 @@ strategies:
     prereg_commit: 1d8f62c
     code: [src/claudetrade/strategies/multi_trend.py, src/claudetrade/backtest/s004.py]
     holdout_used: false
+  S005:
+    name: Cross-country momentum across 18 equity markets
+    family: momentum
+    status: in_development
+    created: 2026-12-19
+    idea: research/ideas/S005.md
+    holdout_used: false
