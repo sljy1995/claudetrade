@@ -70,13 +70,15 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | DSR N convention ambiguous: raw grid count vs N_eff (total-return N_eff collapses to 2 for all long-only trials) | S003 (abs DSR 0.70 at N = 18, 0.96 at N_eff = 2) | critic | Owner decided 2026-12-15: N_eff clustered on active returns (RESEARCH.md §3) |
 | Code committed minutes after pre-registration can't prove the order | S002, S003, S004 | critic | Built 2026-12-19: `tests/test_preregistration.py` (registry `prereg_commit` + `code`); also push the pre-registration to GitHub before writing code |
 | Breadth across 18 markets didn't rescue trend timing: bears are mostly global, country-specific ones (euro 2011–12) were choppy; active SR 0.47 in 2000–09, −0.31 in 2010–21 | S004 | dev | Three timing tests (S001 gate, S002, S004) agree: real drawdown benefit, no significant alpha. Stop searching timing overlays for alpha |
+| Cross-country momentum is absent in 18 developed/EM country ETFs 2000–21: long-short t 0.17, winners and losers both ≈ EW; costs (92 bp/yr) make it negative | S005 | dev | Don't retry country/index momentum on this universe; stock-level momentum needs a PIT universe |
+| CPCV groups start flat, so ~94 days sit in cash at group starts; distorts absolute Sharpe/DD (CAGR 6.4% vs 5.8% continuous), not active metrics | S001–S005 (framework) | critic (S005) | Fix `cpcv_run.py` (warm-start rule-based groups or report absolute metrics from a continuous run) before a decision rests on absolute metrics |
 | Exposure-matched benchmarks penalise vol-timing strategies (S004 beta 0.36 vs exposure 0.63); concentration and breadth kills became benchmark-dependent | S004 (also affects S001/S002) | critic | Pre-register a beta-matched secondary benchmark for timing ideas and say which kills use which |
 
 **Scorecard by family:** ideas tried, how many reached paper or live, and the most common reason for rejection.
 
 | Family | Tried | Paper | Live | Most common rejection reason |
 |---|---|---|---|---|
-| momentum | 1 | 0 | 0 | No significant excess over equal weight (S001) |
+| momentum | 2 | 0 | 0 | No significant excess over equal weight (S001, S005) |
 | trend / regime timing | 2 | 0 | 0 | No significant excess over exposure-matched static (S002, S004) |
 | low-vol / betting-against-beta | 1 | 0 | 0 | Alpha insignificant and rate-driven (S003) |
 
@@ -86,7 +88,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 - Does momentum selection work in a broader, point-in-time universe (mid caps, delisted names), where the factor is less crowded? Still blocked on a PIT universe source.
 - Families not yet tried and likely uncorrelated with equity beta: quality/profitability (needs PIT fundamentals), short-term reversal with liquidity conditioning, sector rotation on macro sensitivities. Low-vol/BAB tried long-only on sectors (S003, rejected); a within-sector or market-neutral version needs a PIT stock universe or shorting (RISK.md §9 says long-only).
 - Could the trend signal's drawdown benefit be used in the risk layer instead (owner declined a RISK.md budget brake on 2026-12-15, so not pursued)?
-- Four long-only ideas have now failed on *active* return (S004 added breadth and still failed). Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
+- Five long-only ideas have now failed on *active* return. On free, survivorship-free ETF data the momentum, low-risk and trend families are now rejected. What remains on ETFs is macro-sensitivity sector rotation and short-term reversal, both weak priors. The stronger families (quality/profitability, PEAD/earnings revisions, single-stock reversal) need point-in-time stock data (fundamentals, earnings dates, delisted names). That is the binding constraint, and it needs the owner's decision on a paid PIT source (Norgate, Sharadar or similar). Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
 - Data: spin-off double count fixed (94c487b). Remaining: TMUS 2013-05-01 fake −30% (missing cash distribution).
 
 ## Index
@@ -97,11 +99,11 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S002 | Trend-timing overlay on SPY with macro confirmation | trend/regime timing | rejected | 0.41 | 0.55† | 0.28 | n/a | 2026-12-13 |
 | S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | rejected | 0.12 | 0.24‡ | 0.59‡ | n/a | 2026-12-15 |
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
-| S005 | Cross-country momentum across 18 equity markets | momentum | in_development | — | — | — | — | 2026-12-19 |
+| S005 | Cross-country momentum across 18 equity markets | momentum | rejected | 0.03 | 0.08¶ | 0.25¶ | n/a | 2026-12-19 |
 
-*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks.
+*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW 18 markets, N_eff 9; every config's active SR ≤ 0, so PBO is uninformative.
 
-**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. S004 4 grid + 46 robustness + 38 benchmark runs. Grid trials across S001–S004: 22; **N_eff on active returns 7** (the DSR N from S004 on, RESEARCH.md §3).
+**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. S004 4 grid + 46 robustness + 38 benchmark runs. Grid trials across S001–S004: 22; **N_eff on active returns 7** (the DSR N from S004 on, RESEARCH.md §3). S005 4 grid + 38 robustness + 19 benchmark runs; grid trials S001–S005: 26, N_eff 9.
 
 ---
 
@@ -404,10 +406,10 @@ Critic verdict: REVISE (wording only), REJECT confirmed.
 
 ### S005 · Cross-country momentum across 18 equity markets
 
-**Status:** in_development · **Family:** momentum (cross-sectional, country level) · **Created:** 2026-12-19 · **Last updated:** 2026-12-19
-**Related prior ideas:** S001 (stock momentum, rejected), S004 (same universe, timing) · **Parent (if variant):** none, unless active ρ > 0.7 with an S001/S004 trial
+**Status:** rejected · **Family:** momentum (cross-sectional, country level) · **Created:** 2026-12-19 · **Last updated:** 2026-12-19
+**Related prior ideas:** S001 (stock momentum, rejected), S004 (same universe, timing) · **Parent (if variant):** none (max active ρ with any earlier grid trial 0.36)
 
-#### Pre-registration (frozen before testing; commit hash: see `prereg_commit` in `research/registry.yaml`)
+#### Pre-registration (frozen before testing; commit hash: e881232, pushed to GitHub 01:37:34Z before code)
 - **Hypothesis & economic rationale:** national indices with high 6–12 month returns keep outperforming (Richards 1997; Chan, Hameed & Tong 2000; Asness, Moskowitz & Pedersen 2013): slow cross-border flows, home bias, slow country allocation decisions. Full text in `research/ideas/S005.md`.
 - **Expected regime:** trending, dispersed global markets; fails at sharp reversals (2009) and low dispersion.
 - **Universe, frequency & intended holding period:** the S004 universe (17 original iShares country ETFs + SPY, survivorship-free); monthly; fully invested; holds 2–6 months.
@@ -421,4 +423,37 @@ Critic verdict: REVISE (wording only), REJECT confirmed.
 - **Expected correlation to existing strategies:** none in paper/live; total ρ with S004 0.7–0.8, active ρ 0.2–0.4.
 
 #### Development results (CPCV)
-- Pending.
+- Trials run / cluster contribution to N_eff: 4 grid + 38 robustness + 19 benchmark runs; DSR N = N_eff 9 (26 grid trials S001–S005).
+- All four grid configs have active SR ≤ 0 vs EW (−0.31 to −0.00, SE ≈ 0.20); all 12 neighbour runs negative too. No stable config (kill 8); fallback to the top active DSR: 12-1, top 4.
+- Selected: CAGR 6.3% vs EW 6.1%, Sharpe xs cash 0.33 vs 0.32, max DD 61.5% vs 60.9%. **Active SR −0.00 ± 0.20, active DSR 0.08**; absolute DSR xs cash 0.56; active PBO 0.248.
+- Factor proxy: long-short top 4 − bottom 4 +0.4%/yr, t 0.17 (254 months), reproduced independently by the critic. Gross of costs the active return is +0.6%/yr (SR 0.08); turnover 4.8×/yr and costs 92 bp/yr make it slightly negative.
+- Robustness: costs ×2 −0.13; delay +1 −0.09; offsets mean −0.08; leave-one-market-out −0.08 to +0.04; LOYO min z −0.39. Beta 0.88; beta-adjusted alpha 0.7%/yr (t 0.53); PIT-beta residual SR 0.21.
+- Drawdown DD₅₀/DD₉₀/DD₉₅/DD₉₉ 16.0 / 30.6 / 36.3 / 47.0%; σ* ≈ 0 (Kelly on a zero edge).
+- Flags: none.
+- Report: `research/reports/S005/2be0a95.md`
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+| 1 | Major | The new pre-registration test proves commit order and trial times, not that code was written after the push (code committed 2 min after the 01:37:34Z push); test only checked the idea file's first add; `code` list missed tests. | Test now also checks the idea file is unchanged up to the first trial's commit, and `code` includes the test files. Writing time can't be proven from git; for a reject this can only bias toward a pass. | Needs owner acceptance (process) |
+| 2 | Major | CPCV groups start flat (~94 days in cash at 9 boundaries); distorts absolute metrics (CAGR 6.4% vs 5.8% continuous), barely active ones (−0.005 vs −0.026). Framework-wide. | Recorded in lessons; fix `cpcv_run.py` before a decision rests on absolute metrics. No decision in S001–S005 flips (all rest on active metrics). | No (follow-up) |
+| 3 | Minor | No leakage; skip-month window correct; docstring wording loose. | Docstring fixed. | Yes |
+| 4 | Minor | Null is not a bug: independent spread reproduction exact; sort direction right; holdings turn over 20–36% a month. | — | Yes |
+| 5 | Minor | Costs turn a +0.6%/yr gross edge (SR 0.08) negative; cost level plausible. | Gross result added to the entry. | Yes |
+| 6 | Minor | Report misworded the beta-adjusted residual. | Reworded: small insignificant alpha (t 0.53). | Yes |
+| 7 | Minor | N_eff construction sound (26 trials, full sample); at N = 1 best PSR 0.49. | — | Yes |
+| 8 | Minor | Neighbour set skipped n = 5; fallback rule not pre-registered. | Neither changes kill 8; future pre-registrations list neighbours explicitly. | Yes (process) |
+| 9 | Minor | Not driven by the 2009 crash (ex-2008–09 active SR 0.08). | — | Yes |
+
+Critic verdict: REVISE (process/framework); REJECT upheld.
+
+#### Holdout (one-time)
+- Not run. Holdout preserved.
+
+#### What went well / what failed
+- **Went well:** the pre-registration was pushed before code; the null was reproduced independently; no leakage; universe survivorship-free.
+- **Failed:** no country momentum at all in 2000–21 for these 18 markets (long-short t 0.17), caught at development. Root cause: thesis wrong for this universe and period (consistent with post-2000 weakness of index momentum in the literature), and high turnover in thin early-year ETFs.
+- **Lesson:** free ETF data has now been used up for the momentum, low-risk and trend families; the next useful idea needs point-in-time stock data.
+
+#### Next step
+- None for S005 (rejected). Owner decision needed on a PIT stock data source before S006.

@@ -31,7 +31,7 @@ strategies:
     created: 2026-12-15
     idea: research/ideas/S003.md
     prereg_commit: c2a8ec1
-    code: [src/claudetrade/strategies/low_risk.py, src/claudetrade/backtest/s003.py]
+    code: [src/claudetrade/strategies/low_risk.py, src/claudetrade/backtest/s003.py, tests/test_low_risk.py]
     holdout_used: false
   S004:
     name: Trend timing across 18 country equity markets
@@ -44,14 +44,17 @@ strategies:
     created: 2026-12-15
     idea: research/ideas/S004.md
     prereg_commit: 1d8f62c
-    code: [src/claudetrade/strategies/multi_trend.py, src/claudetrade/backtest/s004.py]
+    code: [src/claudetrade/strategies/multi_trend.py, src/claudetrade/backtest/s004.py, tests/test_multi_trend.py]
     holdout_used: false
   S005:
     name: Cross-country momentum across 18 equity markets
     family: momentum
-    status: in_development
+    status: rejected
+    decided: 2026-12-19
+    reason: every config active SR <= 0 vs EW 18 markets (best -0.00 ± 0.20, active DSR 0.08 at N_eff 9); long-short proxy t 0.17; no stable config
+    report: research/reports/S005/2be0a95.md
     created: 2026-12-19
     idea: research/ideas/S005.md
     prereg_commit: e881232
-    code: [src/claudetrade/strategies/xs_momentum.py, src/claudetrade/backtest/s005.py]
+    code: [src/claudetrade/strategies/xs_momentum.py, src/claudetrade/backtest/s005.py, tests/test_xs_momentum.py]
     holdout_used: false

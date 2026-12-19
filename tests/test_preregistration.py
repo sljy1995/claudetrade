@@ -2,8 +2,9 @@
 before its code, and no trial of the strategy ran before the pre-registration commit.
 
 Uses ``prereg_commit`` and ``code`` from ``research/registry.yaml``. Skipped outside a git
-checkout. Git can only show commit order; the pre-registration commit should also be
-pushed before code is written, so GitHub's push time is independent evidence.
+checkout. Git can only show commit order and self-reported run times; it cannot prove when code
+was written in the working tree. The pre-registration is also pushed before code is
+committed, so GitHub's push time is independent evidence of the commit order.
 """
 
 import json
@@ -48,6 +49,19 @@ def test_prereg_commit_precedes_code(sid, entry):
         assert first != pre, f"{sid}: {path} was committed with the pre-registration"
         anc = subprocess.run(["git", "merge-base", "--is-ancestor", pre, first], cwd=ROOT)
         assert anc.returncode == 0, f"{sid}: {path} first committed before the pre-registration"
+
+
+@pytest.mark.skipif(not _has_git(), reason="needs a git checkout")
+@pytest.mark.parametrize("sid,entry", _entries())
+def test_idea_unchanged_until_first_trial(sid, entry):
+    """The pre-registered idea file must not change between its commit and the commit of
+    the strategy's first logged trial (S005 critic finding 1)."""
+    rows = [json.loads(x) for x in (ROOT / "research/trials.jsonl").read_text().splitlines() if x]
+    runs = sorted((r["run_at"], r["commit"]) for r in rows if r["strategy"] == sid)
+    assert runs, f"{sid}: no trials logged"
+    first_commit = runs[0][1].removesuffix("-dirty")
+    diff = _git("diff", entry["prereg_commit"], first_commit, "--", entry["idea"])
+    assert diff == "", f"{sid}: idea file changed before the first trial"
 
 
 @pytest.mark.skipif(not _has_git(), reason="needs a git checkout")

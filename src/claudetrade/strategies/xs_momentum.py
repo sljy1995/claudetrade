@@ -16,7 +16,8 @@ from claudetrade.data.pit import PITStore
 
 
 def momentum_scores(r: pd.DataFrame, lookback: int, skip: int) -> pd.Series:
-    """Total return over rows [-lookback-1, -skip-1] of each column (needs lookback+1 rows)."""
+    """Total return of daily returns r_{t-lookback+1} .. r_{t-skip} for each column, i.e.
+    P[t-skip] / P[t-lookback] - 1 (needs lookback + 1 rows)."""
     out = {}
     for c in r.columns:
         x = r[c].dropna()
