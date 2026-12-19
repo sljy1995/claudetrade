@@ -58,3 +58,10 @@ strategies:
     prereg_commit: e881232
     code: [src/claudetrade/strategies/xs_momentum.py, src/claudetrade/backtest/s005.py, tests/test_xs_momentum.py]
     holdout_used: false
+  S006:
+    name: Macro-sensitivity sector rotation
+    family: macro-regime sector rotation
+    status: in_development
+    created: 2026-12-19
+    idea: research/ideas/S006.md
+    holdout_used: false

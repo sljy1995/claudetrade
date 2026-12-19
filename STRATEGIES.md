@@ -100,6 +100,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S003 | Low-risk sector allocation (BAB across sector ETFs) | low-vol / BAB | rejected | 0.12 | 0.24‡ | 0.59‡ | n/a | 2026-12-15 |
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
 | S005 | Cross-country momentum across 18 equity markets | momentum | rejected | 0.03 | 0.08¶ | 0.25¶ | n/a | 2026-12-19 |
+| S006 | Macro-sensitivity sector rotation | macro-regime sector rotation | in_development | — | — | — | — | 2026-12-19 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW 18 markets, N_eff 9; every config's active SR ≤ 0, so PBO is uninformative.
 
@@ -457,3 +458,25 @@ Critic verdict: REVISE (process/framework); REJECT upheld.
 
 #### Next step
 - None for S005 (rejected). Owner decision needed on a PIT stock data source before S006.
+
+
+### S006 · Macro-sensitivity sector rotation
+
+**Status:** in_development · **Family:** macro-regime sector rotation · **Created:** 2026-12-19 · **Last updated:** 2026-12-19
+**Related prior ideas:** S003 (same sector ETFs); sector momentum (pre-registered confound proxy) · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: see `prereg_commit` in `research/registry.yaml`)
+- **Hypothesis & economic rationale:** macro factor trends (10y yield, Baa spread, oil) persist, and sectors with measured sensitivity to a trending factor outperform; investors price sectors on narratives, not factor exposure (Moskowitz, Ooi & Pedersen 2012; Hong, Torous & Valkanov 2007). Full text in `research/ideas/S006.md`.
+- **Expected regime:** sustained macro trends (2003–08 oil, 2008 credit, 2014–15 oil, 2020–21 reflation); fails at factor turning points.
+- **Universe, frequency & intended holding period:** nine Select Sector SPDRs; monthly; fully invested; top k equally weighted.
+- **Signal definition & decision-time information:** trailing 156-week OLS of sector-minus-EW weekly returns on weekly Δy10, Δspread, Δlog oil; score = Σ β × mean factor change over the last M weeks; hold top k. Macro quotes known one business day later.
+- **Data sources & point-in-time limitations:** `yahoo_sector_etfs` (71f0b3d9/67d5a5bb); `fred_market_s006@bd3b8f38` (market quotes, not revised); WTI floored at $1.
+- **Benchmark (exposure-matched) & cost assumptions:** EW 9 sectors (primary); sector momentum top k over M weeks (confound proxy); PIT-beta residual. Default costs, ×1.5/×2, delay +1, offsets 0–5.
+- **Entry / exit families (RISK.md §4):** rank-based at monthly rebalance.
+- **Selection rule for the final configuration:** highest active DSR over M ∈ {13, 26} × k ∈ {3, 4}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08.
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or active PBO > 0.25; excess CAGR ≤ 0; costs ×2 DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; any leave-one-sector-out active SR ≤ 0; alpha beyond the momentum proxy t < 1.65; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; active ρ with S003 ≈ 0, with the momentum proxy 0.4–0.6.
+
+#### Development results (CPCV)
+- Pending.
