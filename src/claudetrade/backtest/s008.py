@@ -355,13 +355,15 @@ def report():
         wk = pd.DataFrame(
             {
                 "s008": r.groupby(r.index.to_period("W-FRI")).sum(),
+                "s008_active": a.groupby(a.index.to_period("W-FRI")).sum(),
+                "spy": s2["spy"].groupby(s2.index.to_period("W-FRI")).sum(),
                 "s002": s2["strategy"].groupby(s2.index.to_period("W-FRI")).sum(),
-                "s002_bench": s2["benchmark"].groupby(s2.index.to_period("W-FRI")).sum()
-                if "benchmark" in s2
-                else np.nan,
             }
-        ).dropna(axis=0, how="any")
+        ).dropna()
+        corr["weekly_total_vs_SPY"] = float(wk["s008"].corr(wk["spy"]))
         corr["weekly_total_vs_S002"] = float(wk["s008"].corr(wk["s002"]))
+        corr["weekly_active_vs_SPY"] = float(wk["s008_active"].corr(wk["spy"]))
+        corr["weeks"] = len(wk)
 
     # drawdowns and budget
     from claudetrade.portfolio.dynamic_budget import (
@@ -370,7 +372,8 @@ def report():
         target_budget,
     )
 
-    owner = OwnerPrimitives()
+    # same owner primitives (DD_max 15%, α 10%, H = 12 months); H in bars is 365 here
+    owner = OwnerPrimitives(horizon=P)
     defl_sr = M.deflated_sharpe_estimate(float(sr_x[chosen]), n_eff, var_x)
     budget = target_budget(r, owner, deflated_sr_ann=max(defl_sr, 0.0), periods=P, seed=SEED)
     vol_r = M.volatility(r, P)
