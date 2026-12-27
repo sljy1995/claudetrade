@@ -73,7 +73,11 @@ strategies:
   S007:
     name: Short-term reversal across 26 sector and country ETFs
     family: short-term reversal
-    status: in_development
+    status: paused
+    decided: 2026-12-27
+    reason: owner redirected research to crypto before any development trial ran; resumable as pre-registered (no trials logged, holdout untouched)
     created: 2026-12-27
     idea: research/ideas/S007.md
+    prereg_commit: 732b03d
+    code: [src/claudetrade/strategies/reversal.py, src/claudetrade/backtest/s007.py, tests/test_reversal.py]
     holdout_used: false

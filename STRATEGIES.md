@@ -105,7 +105,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
 | S005 | Cross-country momentum across 18 equity markets | momentum | rejected | 0.03 | 0.08¶ | 0.25¶ | n/a | 2026-12-19 |
 | S006 | Macro-sensitivity sector rotation | macro-regime sector rotation | rejected | 0.09 | 0.04¶ | 0.46¶ | n/a | 2026-12-19 |
-| S007 | Short-term reversal across 26 sector and country ETFs | short-term reversal | in_development | — | — | — | — | 2026-12-27 |
+| S007 | Short-term reversal across 26 sector and country ETFs | short-term reversal | paused | — | — | — | — | 2026-12-27 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW (S005: 18 markets, N_eff 9; S006: 9 sectors, N_eff 11); every config's active SR ≤ 0, so PBO is uninformative.
 
@@ -524,7 +524,7 @@ Critic verdict: PASS (REJECT stands). Independent rebuild matches scores to 1e-1
 
 ### S007 · Short-term reversal across 26 sector and country ETFs
 
-**Status:** in_development · **Family:** short-term reversal · **Created:** 2026-12-27 · **Last updated:** 2026-12-27
+**Status:** paused · **Family:** short-term reversal · **Created:** 2026-12-27 · **Last updated:** 2026-12-27
 **Related prior ideas:** S005 (country momentum, opposite direction, longer horizon); S006 momentum proxy · **Parent (if variant):** none
 
 #### Pre-registration (frozen before testing; commit hash: see `prereg_commit` in `research/registry.yaml`)
@@ -541,4 +541,7 @@ Critic verdict: PASS (REJECT stands). Independent rebuild matches scores to 1e-1
 - **Expected correlation to existing strategies:** none in paper/live; active ρ with S005 ≈ −0.1 to −0.3.
 
 #### Development results (CPCV)
-- Pending.
+- None run. Paused 2026-12-27 when the owner redirected research to crypto. The strategy (`strategies/reversal.py`, unit and leakage tests) and the grid/report runner (`backtest/s007.py`) are built; no development trial was logged and nothing was looked at beyond a 400-day engine smoke run that wasn't scored. The holdout is untouched.
+
+#### Next step
+- To resume: `uv run python -m claudetrade.backtest.run --strategy S007 --split development`, then `uv run python -m claudetrade.backtest.s007 report`, critic, decide. The pre-registration stands unchanged.

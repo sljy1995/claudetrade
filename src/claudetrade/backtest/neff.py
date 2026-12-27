@@ -22,6 +22,7 @@ BENCHMARKS = {
     "S004": lambda p: ("BENCH_S004_all_on", {"signal": "all_on", "weighting": p["weighting"]}),
     "S005": lambda p: ("BENCH_EW_countries", {"freq": "M"}),
     "S006": lambda p: ("BENCH_EW_sectors_S006", {"freq": "M"}),
+    "S007": lambda p: ("BENCH_EW_26etfs", {"freq": "M"}),
 }
 
 

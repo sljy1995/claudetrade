@@ -58,6 +58,8 @@ def test_idea_unchanged_until_first_trial(sid, entry):
     the strategy's first logged trial (S005 critic finding 1)."""
     rows = [json.loads(x) for x in (ROOT / "research/trials.jsonl").read_text().splitlines() if x]
     runs = sorted((r["run_at"], r["commit"]) for r in rows if r["strategy"] == sid)
+    if not runs and entry.get("status") == "paused":
+        pytest.skip(f"{sid} paused before any trial")
     assert runs, f"{sid}: no trials logged"
     first_commit = runs[0][1].removesuffix("-dirty")
     diff = _git("diff", entry["prereg_commit"], first_commit, "--", entry["idea"])
@@ -70,5 +72,7 @@ def test_no_trial_before_prereg(sid, entry):
     t_pre = datetime.fromisoformat(_git("show", "-s", "--format=%cI", entry["prereg_commit"]))
     rows = [json.loads(x) for x in (ROOT / "research/trials.jsonl").read_text().splitlines() if x]
     runs = [datetime.fromisoformat(r["run_at"]) for r in rows if r["strategy"] == sid]
+    if not runs and entry.get("status") == "paused":
+        pytest.skip(f"{sid} paused before any trial")
     assert runs, f"{sid}: no trials logged"
     assert min(runs) > t_pre, f"{sid}: a trial ran before the pre-registration commit"
