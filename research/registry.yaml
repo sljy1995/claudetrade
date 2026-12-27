@@ -74,7 +74,10 @@ strategies:
     name: Short-horizon trend timing in bitcoin and ether
     family: trend/regime timing
     sleeve: crypto
-    status: in_development
+    status: rejected
+    decided: 2026-12-27
+    reason: active SR 0.83 ± 0.32 vs exposure-matched static (best result so far) but active DSR 0.72 at N_eff 14; active PBO 0.60; costs x2 active DSR 0.59
+    report: research/reports/S008/4bd0bf0.md
     created: 2026-12-27
     idea: research/ideas/S008.md
     holdout_file: research/holdout_crypto.yaml

@@ -4,7 +4,7 @@
 - **Split:** crypto development 2014-09-17 → 2024-02-27 only (`research/holdout_crypto.yaml`). The holdout (2024-03-20 → 2026-12-25) was not read.
 - **Calendar:** 365 days per year for annualisation and cash. Decisions on Sundays see bars through Saturday and execute Monday 00:00 UTC (≥ 25 h stale).
 - **CPCV:** N=10, k=2, purge 21, embargo 21 (days). The rule has no fitted parameters.
-- **Pre-registration:** `research/ideas/S008.md`, commit `cbdba9a`, pushed before any code (`74c21d4`). One report-only fix before the final run (`4bd0bf0`): the RISK.md §1 horizon H = 12 months is 365 bars on this calendar (it had defaulted to 252). `tests/test_preregistration.py` passes.
+- **Pre-registration:** `research/ideas/S008.md`, commit `cbdba9a`, pushed before any code (`74c21d4`). A full report run at `74c21d4` was seen before a report-only fix (`4bd0bf0`): the RISK.md §1 horizon H = 12 months is 365 bars on this calendar (it had defaulted to 252), and the SPY correlation was added. The fix changes only σ* and kill 8; selection and kills 1–7 are identical in both runs. The 17 robustness trials of the first run stay logged (re-logged at `4bd0bf0`). `tests/test_preregistration.py` passes.
 - **Costs:** IBKR crypto (Paxos) 18 bp commission + 5 bp half-spread + square-root impact.
 - **Flags:** none. Universe mildly ex post (two largest coins), disclosed in the idea file.
 
@@ -20,8 +20,8 @@ Active = strategy − exposure-matched static (e × equal-slot buy-and-hold + (1
 | 56 | 0.59 | 1.21 | 0.70 ± 0.34 | 0.57 | 0.984 | 0.96 |
 
 - Selected by the pre-registered rule: **L = 28** (highest active DSR; neighbours L = 14 and 56 give median active SR 0.66, ratio 0.80 ≥ 0.70, stable).
-- N for DSR: **N_eff = 14** from weekly CAPM-residual active returns of all 34 grid trials S001–S006 and S008 (ρ > 0.7; 9 at 0.5, 22 at 0.9; daily-intersection value 15). Weekly overlap with the equity trials: 338 weeks. Max |weekly active ρ| of S008 L = 28 with any earlier trial: 0.08.
-- The four configs' active returns are highly correlated, so PBO is about the ordering of near-equivalent configs: active PBO 0.60 at S = 16 (0.60–0.70 for S ∈ {8..20}).
+- N for DSR: **N_eff = 14** from weekly CAPM-residual active returns of all 34 grid trials S001–S006 and S008 (ρ > 0.7; 9 at 0.5, 22 at 0.9; daily-intersection value 15). Clustering uses only weeks every trial covers, so adding S008 shrinks the window from 1,105 to 338 weeks (2014-09 → 2021-03); prior-only weekly N_eff is 12. Max |weekly active ρ| of S008 L = 28 with any earlier trial: 0.08.
+- The four configs' active returns are only moderately correlated (CAPM residuals ρ 0.24–0.65), which is why S008 adds about three clusters to N_eff, and the PBO reflects real instability in the ranking: active PBO 0.60 at S = 16 (0.60–0.70 for S ∈ {8..20}).
 
 ## 2. Selected configuration (L = 28)
 
@@ -43,6 +43,7 @@ Active = strategy − exposure-matched static (e × equal-slot buy-and-hold + (1
 - Variants (own matched static): inverse-vol slots 0.86; daily decisions 0.85.
 - **Each coin alone:** BTC 0.77 ± 0.33 (from 2014-12-16; max DD 73% vs 85% buy-and-hold); ETH 0.53 ± 0.40 (from 2018-02-07; 74% vs 92%).
 - **Time concentration:** active log P&L by year: 2014 +0.00, 2015 +0.28, 2016 +0.09, 2017 +0.70, 2018 +0.16, 2019 -0.09, 2020 +0.40, 2021 +0.59, 2022 +0.20, 2023 -0.16, 2024 -0.07. Top year 2017 = 33% of the total; 8 of 11 years positive. Leave-one-year-out min z 2.00 (dropping 2017).
+- **Day concentration (critic):** the 20 best days carry 73% of cumulative active log P&L (top 10: 43%); the year-based kill 5 can't see this.
 - **Decay:** the three negative years are 2019, 2023 and 2024 (Jan–Feb); 2023-24 active SR −0.92. The Liu–Tsyvinski results were public from 2018. Ten years can't separate decay from noise, but the recent sign is adverse.
 
 | regime | days | hold SR xs | S008 SR xs | active /yr | active SR |
