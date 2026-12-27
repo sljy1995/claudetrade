@@ -13,6 +13,7 @@ This is a Python research and trading system. Claude develops, validates and run
 5. **Validation.** Backtest every strategy with strict train / validation / test splits over time.
 6. **Self-critique.** Keep generating new alpha ideas, try to break your own results, and retire what doesn't hold up.
 7. **Execution.** Connect to Interactive Brokers. Paper trade first, and trade live automatically only after the gates below are passed.
+8. **Crypto sleeve** (owner decision, 2026-12-27). Crypto strategies are researched as a separate sleeve that adds independent bets to the portfolio. Only instruments IBKR can trade count (spot BTC/ETH and other listed coins via Paxos/Zero Hash, CME and Coinbase Derivatives futures). They follow the same RESEARCH.md protocol and RISK.md rules, with their own holdout in `research/holdout_crypto.yaml`, a 365-day calendar and UTC daily bars. Cross-venue premiums (for example Korea's "kimchi premium") can't be arbitraged from IBKR and are usable only as signals. Before any crypto strategy reaches paper, RISK.md needs an owner-approved crypto addendum (24/7 marks, gap risk, custody).
 
 The repo started empty on 2026-11-25, so the layout and commands below are the **intended** design. Build to them, and update this file when reality differs.
 

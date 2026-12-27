@@ -70,3 +70,12 @@ strategies:
     prereg_commit: c89175c
     code: [src/claudetrade/strategies/macro_rotation.py, src/claudetrade/backtest/s006.py, tests/test_macro_rotation.py]
     holdout_used: false
+  S008:
+    name: Short-horizon trend timing in bitcoin and ether
+    family: trend/regime timing
+    sleeve: crypto
+    status: in_development
+    created: 2026-12-27
+    idea: research/ideas/S008.md
+    holdout_file: research/holdout_crypto.yaml
+    holdout_used: false

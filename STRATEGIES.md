@@ -105,6 +105,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
 | S005 | Cross-country momentum across 18 equity markets | momentum | rejected | 0.03 | 0.08¶ | 0.25¶ | n/a | 2026-12-19 |
 | S006 | Macro-sensitivity sector rotation | macro-regime sector rotation | rejected | 0.09 | 0.04¶ | 0.46¶ | n/a | 2026-12-19 |
+| S008 | Short-horizon trend timing in bitcoin and ether (crypto sleeve) | trend/regime timing | in_development | — | — | — | — | 2026-12-27 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW (S005: 18 markets, N_eff 9; S006: 9 sectors, N_eff 11); every config's active SR ≤ 0, so PBO is uninformative.
 
@@ -519,3 +520,23 @@ Critic verdict: PASS (REJECT stands). Independent rebuild matches scores to 1e-1
 
 #### Next step
 - None for S006 (rejected).
+
+---
+
+### S008 · Short-horizon trend timing in bitcoin and ether
+
+**Status:** in_development · **Family:** trend / regime timing (crypto sleeve) · **Created:** 2026-12-27 · **Last updated:** 2026-12-27
+**Related prior ideas:** S002, S004 (equity-index trend timing, rejected; reasons this differs are in the idea file) · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: see registry `prereg_commit`)
+- **Hypothesis & economic rationale:** BTC/ETH returns are positively autocorrelated at 1–8 week horizons (Liu & Tsyvinski 2021; Liu, Tsyvinski & Wu 2022) because attention-driven retail flows chase returns and information diffuses slowly; holding each coin only while its trailing L-day return beats cash should beat an exposure-matched static blend. Full text in `research/ideas/S008.md`.
+- **Expected regime:** sustained crypto trends (2017, 2018, 2020–21, 2022); fails in chop (2019 H2, 2023 H1) and V-reversals (March 2020).
+- **Universe, frequency & intended holding period:** BTC (2014-09-17) and ETH (eligible 2018-02-07), equal slots, weekly Sunday decisions, executing Monday 00:00 UTC; long/cash.
+- **Signal definition & decision-time information:** on if the L-day total return beats compounded T-bills over the same days; UTC daily bars available at D+1 00:15 UTC; decisions see bars through D−1 (≥ 25 h stale at execution).
+- **Data sources & point-in-time limitations:** Yahoo aggregate prices (not one venue); new snapshot `yahoo_crypto` pinned in the code commit; DTB3 one-business-day lag.
+- **Benchmark (exposure-matched) & cost assumptions:** exposure-matched static (all kills); equal-slot buy-and-hold (N_eff market); beta-matched static reported. IBKR/Paxos 18 bp commission + 5 bp half-spread + impact; ×1.5/×2.
+- **Entry / exit families (RISK.md §4):** trend-state entry/exit at weekly decisions.
+- **Selection rule for the final configuration:** highest active DSR over L ∈ {7, 14, 28, 56}, subject to neighbour-median (L ×0.5, ×2) active Sharpe ≥ 70%; ties to 28, 14, 56, 7.
+- **Holdout boundary:** 2024-03-20 → 2026-12-25 (`research/holdout_crypto.yaml`; development 2014-09-17 → 2024-02-27).
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or active PBO > 0.25; matched excess CAGR ≤ 0; costs ×2 DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; either coin alone active SR ≤ 0; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; active ρ with S002/S004 ≈ 0.
