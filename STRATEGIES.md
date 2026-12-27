@@ -50,6 +50,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 |---|---|---|
 | A 200-day trend gate cuts historical max DD sharply and is robust to costs, delay, SMA length and instrument | S001 (gated DD 18–24% vs 43–50%); S002 (SPY: max DD 22–34% vs 42–46% for matched static; SMA 150–250 all similar) | Rests on 2000–02 and 2008; whipsaws in V-shaped rebounds; monthly decisions beat weekly |
 | Trend timing halves historical max drawdown across many markets, not just the US | S004 (18 markets: max DD 20% vs 42% static; every single market's max DD falls, e.g. Sweden 65% → 32%) | The return cost of whipsaws eats the gain in about half the markets; benefit concentrated in 2000–09 |
+| Short-horizon (28-day) trend timing on BTC/ETH beats its exposure-matched static by 28%/yr (active SR 0.83 ± 0.32), in both coins, 8 of 11 years, bull and bear years | S008 (dev 2014–24; independent rebuild ρ 0.996) | Weekly decisions, ≥ 25 h stale signal; costs 4%/yr; weak in chop (2019, 2023–24); not significant after deflation |
 | Sector ETFs give a survivorship-free, cheap, liquid test bed for cross-sectional ideas | S003 (9 SPDRs from 1998, clean data, 22 bp/yr costs, results reproduce exactly) | Only 9 names: low power; GICS reclassifications in 2016/2018 |
 
 **What has failed**
@@ -77,12 +78,15 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | CPCV groups start flat, so ~94 days sit in cash at group starts; distorts absolute Sharpe/DD (CAGR 6.4% vs 5.8% continuous), not active metrics | S001–S005 (framework) | critic (S005) | Fix `cpcv_run.py` (warm-start rule-based groups or report absolute metrics from a continuous run) before a decision rests on absolute metrics |
 | Exposure-matched benchmarks penalise vol-timing strategies (S004 beta 0.36 vs exposure 0.63); concentration and breadth kills became benchmark-dependent | S004 (also affects S001/S002) | critic | Pre-register a beta-matched secondary benchmark for timing ideas and say which kills use which |
 
+| Two-coin, ten-year crypto trend test is under-powered: active SR 0.83 gives active DSR 0.72 at N_eff 14 (0.935 even at N 4); PBO 0.60; 404 bp/yr costs | S008 | dev | Add breadth (more coins) and cut turnover (no-trade band, futures) before re-testing; add a day-level P&L concentration test (20 best days = 73%) |
+| Kill "DD₉₀ at σ* ≤ 15%" is degenerate: σ_DD is solved so DD₉₀ ≈ DD_max | S008 (critic) | critic | Replace in future pre-registrations (DD₉₉ at σ*, or a σ* floor) |
+
 **Scorecard by family:** ideas tried, how many reached paper or live, and the most common reason for rejection.
 
 | Family | Tried | Paper | Live | Most common rejection reason |
 |---|---|---|---|---|
 | momentum | 2 | 0 | 0 | No significant excess over equal weight (S001, S005) |
-| trend / regime timing | 2 | 0 | 0 | No significant excess over exposure-matched static (S002, S004) |
+| trend / regime timing | 3 | 0 | 0 | No significant excess over exposure-matched static after deflation (S002, S004; S008 crypto came closest, active DSR 0.72) |
 | low-vol / betting-against-beta | 1 | 0 | 0 | Alpha insignificant and rate-driven (S003) |
 | macro-regime sector rotation | 1 | 0 | 0 | No edge over EW or over sector momentum (S006) |
 
@@ -93,6 +97,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 - Families not yet tried and likely uncorrelated with equity beta: quality/profitability (needs PIT fundamentals), short-term reversal with liquidity conditioning, sector rotation on macro sensitivities. Low-vol/BAB tried long-only on sectors (S003, rejected); a within-sector or market-neutral version needs a PIT stock universe or shorting (RISK.md §9 says long-only).
 - Could the trend signal's drawdown benefit be used in the risk layer instead (owner declined a RISK.md budget brake on 2026-12-15, so not pursued)?
 - Five long-only ideas have now failed on *active* return. On free, survivorship-free ETF data the momentum, low-risk and trend families are now rejected. Macro-sensitivity sector rotation has now been tried too (S006, rejected); what remains on ETFs is short-term reversal, a weak prior. The stronger families (quality/profitability, PEAD/earnings revisions, single-stock reversal) need point-in-time stock data (fundamentals, earnings dates, delisted names). That is the binding constraint, and it needs the owner's decision on a paid PIT source (Norgate, Sharadar or similar). Long-only, single-asset-class designs on ~20 years of data may simply lack the power to show a small edge; broader cross-sections (country ETFs since 1996, more assets) would add independent bets.
+- Crypto sleeve (owner decision 2026-12-27): S008 shows short-horizon trend works far better on BTC/ETH than on equity indices, but needs more breadth and lower costs to reach significance. Untested crypto families: futures basis/carry (needs term-structure data; Binance is geoblocked here), funding-rate signals, crypto→equity lead-lag (COIN, MSTR, miners). Cross-venue premium signals can't use the crypto holdout (it was seen while scoping).
 - Data: spin-off double count fixed (94c487b). Remaining: TMUS 2013-05-01 fake −30% (missing cash distribution).
 
 ## Index
@@ -105,10 +110,12 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
 | S005 | Cross-country momentum across 18 equity markets | momentum | rejected | 0.03 | 0.08¶ | 0.25¶ | n/a | 2026-12-19 |
 | S006 | Macro-sensitivity sector rotation | macro-regime sector rotation | rejected | 0.09 | 0.04¶ | 0.46¶ | n/a | 2026-12-19 |
+| S007 | Short-term reversal across 26 sector and country ETFs | short-term reversal | paused | — | — | — | — | 2026-12-27 |
+| S008 | Short-horizon trend timing in bitcoin and ether (crypto sleeve) | trend/regime timing | rejected | 0.73 | 0.72§ | 0.60§ | n/a | 2026-12-27 |
 
-*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW (S005: 18 markets, N_eff 9; S006: 9 sectors, N_eff 11); every config's active SR ≤ 0, so PBO is uninformative.
+*DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW (S005: 18 markets, N_eff 9; S006: 9 sectors, N_eff 11); every config's active SR ≤ 0, so PBO is uninformative. S008 (§): active vs exposure-matched static BTC/ETH + T-bills, N_eff 14 on weekly active residuals (crypto calendar); deflated SR and absolute DSR (0.99) in excess of cash.
 
-**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. S004 4 grid + 46 robustness + 38 benchmark runs. Grid trials across S001–S004: 22; **N_eff on active returns 7** (the DSR N from S004 on, RESEARCH.md §3). S005 4 grid + 38 robustness + 19 benchmark runs; grid trials S001–S005: 26, N_eff 9. S006 4 grid + 33 robustness + 11 benchmark runs; grid trials S001–S006: 30, **N_eff 11**.
+**Running trial count:** S001 10 (8 grid + 2 smoke, 1 crashed); S002 6 grid + 4 robustness (+3 benchmark/overlay runs); S003 4 grid + 33 robustness (2 invalid from a lookback bug, re-run) + benchmark runs. S004 4 grid + 46 robustness + 38 benchmark runs. Grid trials across S001–S004: 22; **N_eff on active returns 7** (the DSR N from S004 on, RESEARCH.md §3). S005 4 grid + 38 robustness + 19 benchmark runs; grid trials S001–S005: 26, N_eff 9. S006 4 grid + 33 robustness + 11 benchmark runs; grid trials S001–S006: 30, **N_eff 11**. S008 4 grid + 26 robustness (13 configs, logged twice: a report run before a report-only fix, then the final run) + 9 benchmark runs; grid trials S001–S006 + S008: 34, **N_eff 14** (weekly residuals; 15 on the daily intersection). S007 IDs are reserved by a paused equity thread.
 
 ---
 
@@ -519,3 +526,84 @@ Critic verdict: PASS (REJECT stands). Independent rebuild matches scores to 1e-1
 
 #### Next step
 - None for S006 (rejected).
+
+
+### S007 · Short-term reversal across 26 sector and country ETFs
+
+**Status:** paused · **Family:** short-term reversal · **Created:** 2026-12-27 · **Last updated:** 2026-12-27
+**Related prior ideas:** S005 (country momentum, opposite direction, longer horizon); S006 momentum proxy · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: see `prereg_commit` in `research/registry.yaml`)
+- **Hypothesis & economic rationale:** over 1–4 weeks, ETFs that fell most relative to peers partly recover, because flow-driven selling is absorbed by liquidity providers who are paid as prices revert (Jegadeesh 1990; Lehmann 1990; Nagel 2012). Prior is weak: industry 1-month returns tend to continue (Moskowitz & Grinblatt 1999). Full text in `research/ideas/S007.md`.
+- **Expected regime:** high-volatility, liquidity-stressed markets (2000–02, 2008–09, 2011, 2020); fails in persistent trends.
+- **Universe, frequency & intended holding period:** 9 Select Sector SPDRs + 17 iShares country ETFs (26, fixed); weekly; fully invested; bottom-n losers at equal weight; holding 1–4 weeks.
+- **Signal definition & decision-time information:** score = −R(t−L−1 → t−1) / (σ₆₃·√L), skipping the last day; hold the n highest scores. Executed at the next open.
+- **Data sources & point-in-time limitations:** `yahoo_sector_etfs` (71f0b3d9/67d5a5bb), `yahoo_country_etfs` (f3ae8866/4dc65c81), `fred_market@e55307e9`; EWK/EWO stale before 2002 (2003+ subperiod reported); non-synchronous closes.
+- **Benchmark (exposure-matched) & cost assumptions:** EW 26 ETFs (primary); PIT-beta residual; gross long-short reversal spread as factor proxy. Default costs, ×1.5/×2, delay +1, offsets 0–4.
+- **Entry / exit families (RISK.md §4):** rank-based at weekly rebalance.
+- **Selection rule for the final configuration:** highest active DSR over L ∈ {5, 21} × n ∈ {5, 9}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08.
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or active PBO > 0.25; excess CAGR ≤ 0; costs ×2 DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; dropping the sector or country block gives active SR ≤ 0; PIT-beta residual SR ≤ 0; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; active ρ with S005 ≈ −0.1 to −0.3.
+
+#### Development results (CPCV)
+- None run. Paused 2026-12-27 when the owner redirected research to crypto. The strategy (`strategies/reversal.py`, unit and leakage tests) and the grid/report runner (`backtest/s007.py`) are built; no development trial was logged and nothing was looked at beyond a 400-day engine smoke run that wasn't scored. The holdout is untouched.
+
+#### Next step
+- To resume: `uv run python -m claudetrade.backtest.run --strategy S007 --split development`, then `uv run python -m claudetrade.backtest.s007 report`, critic, decide. The pre-registration stands unchanged.
+
+---
+
+### S008 · Short-horizon trend timing in bitcoin and ether
+
+**Status:** rejected · **Family:** trend / regime timing (crypto sleeve) · **Created:** 2026-12-27 · **Last updated:** 2026-12-27
+**Related prior ideas:** S002, S004 (equity-index trend timing, rejected; reasons this differs are in the idea file) · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: see registry `prereg_commit`)
+- **Hypothesis & economic rationale:** BTC/ETH returns are positively autocorrelated at 1–8 week horizons (Liu & Tsyvinski 2021; Liu, Tsyvinski & Wu 2022) because attention-driven retail flows chase returns and information diffuses slowly; holding each coin only while its trailing L-day return beats cash should beat an exposure-matched static blend. Full text in `research/ideas/S008.md`.
+- **Expected regime:** sustained crypto trends (2017, 2018, 2020–21, 2022); fails in chop (2019 H2, 2023 H1) and V-reversals (March 2020).
+- **Universe, frequency & intended holding period:** BTC (2014-09-17) and ETH (eligible 2018-02-07), equal slots, weekly Sunday decisions, executing Monday 00:00 UTC; long/cash.
+- **Signal definition & decision-time information:** on if the L-day total return beats compounded T-bills over the same days; UTC daily bars available at D+1 00:15 UTC; decisions see bars through D−1 (≥ 25 h stale at execution).
+- **Data sources & point-in-time limitations:** Yahoo aggregate prices (not one venue); new snapshot `yahoo_crypto` pinned in the code commit; DTB3 one-business-day lag.
+- **Benchmark (exposure-matched) & cost assumptions:** exposure-matched static (all kills); equal-slot buy-and-hold (N_eff market); beta-matched static reported. IBKR/Paxos 18 bp commission + 5 bp half-spread + impact; ×1.5/×2.
+- **Entry / exit families (RISK.md §4):** trend-state entry/exit at weekly decisions.
+- **Selection rule for the final configuration:** highest active DSR over L ∈ {7, 14, 28, 56}, subject to neighbour-median (L ×0.5, ×2) active Sharpe ≥ 70%; ties to 28, 14, 56, 7.
+- **Holdout boundary:** 2024-03-20 → 2026-12-25 (`research/holdout_crypto.yaml`; development 2014-09-17 → 2024-02-27).
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or active PBO > 0.25; matched excess CAGR ≤ 0; costs ×2 DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; either coin alone active SR ≤ 0; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; active ρ with S002/S004 ≈ 0.
+
+#### Development results (CPCV)
+- Trials run / cluster contribution to N_eff: 4 grid + 26 robustness + 9 benchmark runs; DSR N = N_eff 14 (34 grid trials S001–S006, S008; weekly CAPM residuals; S008 adds ~3 clusters). A full report run at `74c21d4` was seen before a report-only fix (`4bd0bf0`: RISK.md horizon 365 bars, SPY correlation); kills 1–7 and the selection are identical in both.
+- Grid active SR vs exposure-matched static: L = 7 0.00, 14 0.63, **28 0.83**, 56 0.70 (SE ≈ 0.33). Selected L = 28 (stable: neighbour ratio 0.80).
+- Selected: CAGR 78% vs static 43% and buy-and-hold 67%; Sharpe xs cash 1.33 vs 1.06; max DD 69% vs 73% static, 92% buy-and-hold. **Active +27.7%/yr at 33% TE, active SR 0.83 ± 0.32 (PSR 0.995), active DSR 0.72**; beta-matched 0.81; absolute DSR 0.99; active PBO 0.60 (0.60–0.70 over S 8–20).
+- Robustness: costs ×1.5/×2 active SR 0.77/0.72 (DSR 0.66/**0.59**); delay +1 0.59; offsets 0–6 0.66–0.97 (mean 0.76); inverse-vol 0.86; daily decisions 0.85; BTC alone 0.77 ± 0.33, ETH alone 0.53 ± 0.40. 8 of 11 years positive; top year 2017 = 33%; LOYO min z 2.00. Active positive in 2018 and 2022 bears and in 2017/2021 bulls; negative in 2019, 2023, 2024 (2023–24 active SR −0.92). 20 best days = 73% of active log P&L.
+- Costs 404 bp/yr at 10.4× turnover (mostly weekly slot re-weighting). Weekly ρ with SPY 0.14.
+- Drawdown DD₅₀/DD₉₀/DD₉₉ unscaled 33 / 49 / 70%; σ* 13.9% (drawdown-bound) → DD₉₀ at σ* 15.0% (kill 8 degenerate by construction).
+- Flags: none (two-coin universe mildly ex post, disclosed).
+- Report: `research/reports/S008/4bd0bf0.md`
+
+#### Critic review
+| # | Severity | Finding | Response / evidence | Resolved |
+|---|---|---|---|---|
+| 1 | Minor | No lookahead: Sunday decisions at 20:15–21:15 UTC can't see the Sunday bar (available Mon 00:15). Independent rebuild: gross active SR 0.88, ρ 0.996 with the engine; one bar of lookahead would give 0.99. | None needed. | Yes |
+| 2 | Minor | Cash accrual consistent (DTB3 lagged, /365); discount-yield bias cancels in active. | None needed. | Yes |
+| 3 | Minor | Exposure from the continuous run applied to CPCV series (flat group starts) and cost-free static re-balancing: both conservative. | Noted. | Yes |
+| 4 | Minor | Report said configs' active returns are "highly correlated"; actually ρ 0.24–0.65, so PBO 0.60 is real ranking instability. | Report corrected. | Yes |
+| 5 | Minor | Weekly clustering window shrinks from 1,105 to 338 weeks when S008 is added; prior-only N_eff 12. | Disclosed in the report. | Yes |
+| 6 | Minor | An earlier full report run was seen before the report-only fix; only σ* and kill 8 changed. | Disclosed in the report and here. | Yes |
+| 7 | Minor | Kill 8 is degenerate (σ_DD is solved so DD₉₀ ≈ 15%). | Not counted as a reason; rewrite for future pre-registrations (e.g. DD₉₉ or a σ* floor). | Yes (follow-up) |
+| 8 | Major (follow-ups) | 20 best days carry 73% of active log P&L; year-based kill 5 can't catch day concentration; delay +1 drops active SR to 0.59; decay trend −0.08/yr (p 0.49). | Add a day-level concentration test to successors. | Yes (follow-up) |
+| 9 | — | Kill 1 robust to deflation inputs: active DSR 0.80 at N 14, 0.935 at N 4; passes only at N ≤ 2. | Reject is not too harsh. | Yes |
+
+Critic verdict: PASS (REJECT stands). No Critical findings.
+
+#### Holdout (one-time)
+- Not run. Crypto holdout (2024-03-20 → 2026-12-25) preserved.
+
+#### What went well / what failed
+- **Went well:** first strategy with a large, broad active edge: both coins, 8 of 11 years, bull and bear years, stable neighbours, no lookahead in an independent rebuild. Low correlation with equities (weekly 0.14) and with every earlier trial (≤ 0.16).
+- **Failed:** not significant after deflation (active DSR 0.72 at N_eff 14; ten years of one asset class gives SE ±0.32), unstable ranking across L (PBO 0.60), and costs (404 bp/yr) take the double-cost DSR to 0.59. Caught at development. Root cause: thin evidence and high turnover, not a broken thesis.
+- **Lesson:** short-horizon crypto trend shows a real-looking active edge where equity-index timing showed none, but a two-coin, ten-year test can't reach DSR 0.95; successors need lower turnover and more independent bets (more coins, or futures at lower cost).
+
+#### Next step
+- None for S008 (rejected at this specification). Candidate successor (new pre-registration, own N_eff trials, kimchi-premium signals excluded from this holdout): same rule with a no-trade band and monthly slot re-weighting, executed in CME/Coinbase futures, and widened to more IBKR-tradable coins.

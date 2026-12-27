@@ -3,6 +3,8 @@
 uv run python -m claudetrade.data.fetch yahoo --tickers AAPL MSFT --start 2005-01-01
 uv run python -m claudetrade.data.fetch yahoo --universe config/universes/us_large_cap_static.yaml \
     --extra SPY --start 2000-01-01
+uv run python -m claudetrade.data.fetch yahoo --crypto --name yahoo_crypto \
+    --tickers BTC-USD ETH-USD --start 2014-09-01 --end 2026-12-26
 uv run python -m claudetrade.data.fetch fred --series DGS10 CPIAUCSL UNRATE
 uv run python -m claudetrade.data.fetch fred --market --name fred_market --series DTB3 BAA10Y
 """
@@ -29,6 +31,9 @@ def main(argv=None):
     y.add_argument("--start", required=True)
     y.add_argument("--end")
     y.add_argument("--name", default="yahoo_us_equities")
+    y.add_argument(
+        "--crypto", action="store_true", help="UTC daily crypto bars (e.g. BTC-USD), no actions"
+    )
     f = sub.add_parser("fred")
     f.add_argument("--series", nargs="+", required=True)
     f.add_argument("--name", default="alfred_macro")
@@ -49,14 +54,15 @@ def main(argv=None):
             uni = Universe.from_yaml(args.universe)
             tickers = [s.split(":", 1)[1] for s in uni.members_df["security_id"].unique()]
         tickers = sorted(set(tickers) | set(args.extra))
-        bars, actions = yahoo.fetch(tickers, args.start, args.end)
+        bars, actions = yahoo.fetch(tickers, args.start, args.end, crypto=args.crypto)
         meta = {
             "source": "yahoo",
             "tickers": tickers,
             "universe": args.universe,
             "start": args.start,
             "end": args.end,
-            "flags": sorted(yahoo.FLAGS),
+            "calendar": "crypto_utc_365" if args.crypto else "us_equity",
+            "flags": [] if args.crypto else sorted(yahoo.FLAGS),
         }
         out["bars"] = store.write(bars, "bars", args.name, meta).content_hash
         out["actions"] = store.write(actions, "actions", args.name, meta).content_hash

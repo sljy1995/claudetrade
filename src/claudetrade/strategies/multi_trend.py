@@ -64,6 +64,10 @@ class MultiMarketTrend:
     sma: int = 200
     lookback: int = 252
     vol_window: int = 252
+    periods_per_year: int = 252  # cash hurdle accrual (365 for crypto calendar days)
+    # bars of history before a market is eligible (default 21 keeps the original > 20 rule);
+    # tsmom also waits for ``lookback`` bars when min_history > 21 (crypto, S008)
+    min_history: int = 21
 
     def __post_init__(self):
         if self.signal not in SIGNALS:
@@ -78,7 +82,11 @@ class MultiMarketTrend:
         o = pit.get_observations(as_of, fields=["value"], ids=[CASH_ID])
         if o.empty:
             return None
-        s = o.set_index("effective_at")["value"].sort_index().astype(float) / 100.0 / 252
+        s = (
+            o.set_index("effective_at")["value"].sort_index().astype(float)
+            / 100.0
+            / self.periods_per_year
+        )
         return s.shift(1).dropna()  # rate applied on day d known before d (as the engine)
 
     def target(self, as_of: pd.Timestamp, pit: PITStore) -> pd.Series:
@@ -88,7 +96,10 @@ class MultiMarketTrend:
         r = pit.total_returns(as_of, self.ids, start=start)
         if r.empty:
             return pd.Series(dtype=float)
-        ids = [i for i in self.ids if i in r and r[i].notna().sum() > 20]
+        need_hist = self.min_history
+        if self.min_history > 21 and self.signal == "tsmom":
+            need_hist = max(self.min_history, self.lookback)
+        ids = [i for i in self.ids if i in r and r[i].notna().sum() >= need_hist]
         if not ids:
             return pd.Series(dtype=float)
         w = slot_weights(r, ids, self.weighting, self.vol_window)

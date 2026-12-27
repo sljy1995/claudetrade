@@ -35,8 +35,10 @@ class HoldoutLeakError(RuntimeError):
     """Raised when a dashboard input contains holdout-period data."""
 
 
-def _holdout(research: Path) -> dict:
-    h = yaml.safe_load((research / "holdout.yaml").read_text())
+def _holdout(research: Path, file: str = "holdout.yaml") -> dict:
+    """A sleeve's holdout window. Each registry entry may name its own ``holdout_file``
+    (the crypto sleeve uses ``research/holdout_crypto.yaml``); the default is the equity one."""
+    h = yaml.safe_load((research / Path(file).name).read_text())
     return {
         "dev_start": str(h["development"]["start"]),
         "dev_end": str(h["development"]["end"]),
@@ -117,7 +119,6 @@ def _clean(x):
 def collect(repo: Path = Path(".")) -> dict:
     research = repo / "research"
     hold = _holdout(research)
-    hs = pd.Timestamp(hold["start"])
     registry = yaml.safe_load((research / "registry.yaml").read_text())["strategies"] or {}
     trials = _trial_counts(research)
     strategies = []
@@ -143,7 +144,9 @@ def collect(repo: Path = Path(".")) -> dict:
             row["report"] = hd.pop("report")
             row["headline"] = hd
             if h.series is not None:
-                row["series"] = _series(h.series, repo, hs)
+                own = _holdout(research, meta["holdout_file"]) if meta.get("holdout_file") else hold
+                row["holdout"] = own
+                row["series"] = _series(h.series, repo, pd.Timestamp(own["start"]))
         strategies.append(row)
     bench_trials = sum(sum(v.values()) for k, v in trials.items() if k not in registry)
     return _clean(

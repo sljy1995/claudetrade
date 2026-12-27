@@ -1,0 +1,33 @@
+# Crypto-sleeve holdout boundary (RESEARCH.md §2). Fixed 2026-12-27, BEFORE any crypto
+# strategy development. Never moved. Evaluated once per frozen specification.
+# The equity holdout (research/holdout.yaml) is unchanged and does not apply to crypto.
+#
+# Calendar: crypto trades every day. Bars are UTC calendar days (00:00–24:00 UTC), so all
+# day counts here are calendar days and annualisation uses 365.
+#
+# Sizing: no crypto development Sharpe exists yet, so MinTRL uses a literature prior for
+# the first family (short-horizon time-series momentum in BTC/ETH; Liu & Tsyvinski 2021,
+# Liu, Tsyvinski & Wu 2022): annual SR 1.0, daily skew -0.3, kurtosis 10, 95% one-sided:
+#   MinTRL = 1 + (1 - g3*SR + (g4-1)/4*SR^2) * (z/SR)^2 with SR = 1.0/sqrt(365)
+#          = 1,010.1 -> 1,011 days (2.8 years).
+# That clears the 18-month floor and contains high-volatility episodes (the August 2024
+# deleveraging, the April 2025 tariff shock, and the 2026 decline).
+# If a strategy's development MinTRL later exceeds this length, its holdout result is
+# reported with reduced confidence; the boundary still does not move.
+#
+# Contamination record: on 2026-12-19, while scoping crypto ideas (before this file), the
+# Korean exchange premium (Upbit KRW-BTC vs USD) was inspected over 2017-09 .. 2026-12,
+# including this holdout. Any strategy that uses cross-venue premiums as a signal therefore
+# cannot use this holdout and must use prospective paper trading as its holdout.
+# BTC-USD's latest price (late Dec 2026) was also seen while checking data availability;
+# no returns or signals were computed on holdout dates.
+data_source: yahoo (BTC-USD from 2014-09-17, ETH-USD from 2017-11-09; UTC daily bars)
+calendar: crypto_365
+development:
+  start: 2014-09-17
+  end: 2024-02-27
+embargo_days: 21
+holdout:
+  start: 2024-03-20
+  end: 2026-12-25
+  days: 1011

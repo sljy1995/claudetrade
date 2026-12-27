@@ -70,3 +70,28 @@ strategies:
     prereg_commit: c89175c
     code: [src/claudetrade/strategies/macro_rotation.py, src/claudetrade/backtest/s006.py, tests/test_macro_rotation.py]
     holdout_used: false
+  S007:
+    name: Short-term reversal across 26 sector and country ETFs
+    family: short-term reversal
+    status: paused
+    decided: 2026-12-27
+    reason: owner redirected research to crypto before any development trial ran; resumable as pre-registered (no trials logged, holdout untouched)
+    created: 2026-12-27
+    idea: research/ideas/S007.md
+    prereg_commit: 732b03d
+    code: [src/claudetrade/strategies/reversal.py, src/claudetrade/backtest/s007.py, tests/test_reversal.py]
+    holdout_used: false
+  S008:
+    name: Short-horizon trend timing in bitcoin and ether
+    family: trend/regime timing
+    sleeve: crypto
+    status: rejected
+    decided: 2026-12-27
+    reason: active SR 0.83 ± 0.32 vs exposure-matched static (best result so far) but active DSR 0.72 at N_eff 14; active PBO 0.60; costs x2 active DSR 0.59
+    report: research/reports/S008/4bd0bf0.md
+    created: 2026-12-27
+    idea: research/ideas/S008.md
+    holdout_file: research/holdout_crypto.yaml
+    prereg_commit: cbdba9a
+    code: [src/claudetrade/backtest/s008.py, tests/test_crypto.py]
+    holdout_used: false

@@ -1,0 +1,34 @@
+{
+  "strategy": "S008",
+  "report": "research/reports/S008/4bd0bf0.md",
+  "benchmark": "Exposure-matched static BTC/ETH + T-bills",
+  "chosen": {
+    "L": 28
+  },
+  "sharpe": 1.3587353140493816,
+  "cagr": 0.7846651708773997,
+  "vol": 0.5301868956331927,
+  "max_dd": 0.6892752692694042,
+  "active_sr": 0.8292619579998777,
+  "active_sr_se": 0.3233200929693854,
+  "active_dsr": 0.719018357279839,
+  "dsr_n": 14,
+  "dsr_n_rule": "N_eff on weekly active returns of all grid trials, rho > 0.7",
+  "pbo_active": 0.597,
+  "pbo_total": null,
+  "sharpe_excess_cash": 1.331528049522693,
+  "dsr_excess_cash": 0.9869593918166143,
+  "turnover_ann": 10.368285199750563,
+  "mintrl_days_active": 1433.5180689605875,
+  "grid_trials": 4,
+  "series": {
+    "path": "research/reports/S008/selected_series.parquet",
+    "strategy": "strategy",
+    "benchmark": "benchmark",
+    "active": "active",
+    "benchmark_label": null
+  },
+  "notes": [
+    "Crypto sleeve: 365-day calendar, UTC daily bars; own holdout research/holdout_crypto.yaml (2024-03-20 to 2026-12-25)."
+  ]
+}

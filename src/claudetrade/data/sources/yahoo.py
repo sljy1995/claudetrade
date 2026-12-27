@@ -113,8 +113,55 @@ def from_yfinance_history(ticker: str, hist: pd.DataFrame) -> tuple[pd.DataFrame
     return bars[BAR_COLUMNS].reset_index(drop=True), act[ACTION_COLUMNS].reset_index(drop=True)
 
 
+def crypto_available_at(d) -> pd.Timestamp:
+    """A crypto bar for UTC day ``d`` closes at 00:00 UTC on d+1; usable 15 minutes later."""
+    return pd.Timestamp(pd.Timestamp(d).date(), tz="UTC") + pd.Timedelta(days=1, minutes=15)
+
+
+def from_yfinance_crypto_history(
+    ticker: str, hist: pd.DataFrame, last_complete: pd.Timestamp | None = None
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Convert a crypto ``Ticker.history`` frame (UTC daily bars, volume in quote currency)
+    into (bars, actions). Unlike equities, bars are labelled by **UTC** date, not New York
+    date: converting a 00:00 UTC timestamp to New York would label day D's bar as D-1 and
+    make it look available ~28 hours before its close. Volume is converted to coin units.
+    Bars after ``last_complete`` (default: yesterday UTC) are dropped: today's bar is still
+    forming. Coins have no splits or dividends, so actions are empty."""
+    h = hist.copy()
+    idx = pd.DatetimeIndex(h.index)
+    if idx.tz is None:
+        raise ValueError(f"{ticker}: crypto history must be tz-aware (UTC)")
+    h.index = idx.tz_convert("UTC").tz_localize(None).normalize()
+    h = h[~h.index.duplicated(keep="last")].sort_index()
+    if last_complete is None:
+        last_complete = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize() - pd.Timedelta(
+            days=1
+        )
+    h = h[h.index <= pd.Timestamp(last_complete)]
+    bars = pd.DataFrame(
+        {
+            "security_id": security_id(ticker),
+            "date": h.index,
+            "open": h["Open"].to_numpy(),
+            "high": h["High"].to_numpy(),
+            "low": h["Low"].to_numpy(),
+            "close": h["Close"].to_numpy(),
+            "volume": (h["Volume"] / h["Close"]).to_numpy(),
+        }
+    )
+    bars = bars.dropna(subset=["open", "high", "low", "close"])
+    bars["available_at"] = bars["date"].map(crypto_available_at)
+    bars["source"] = SOURCE
+    bars["volume"] = np.round(bars["volume"].fillna(0.0)).astype("int64")
+    act = pd.DataFrame({c: [] for c in ACTION_COLUMNS})
+    act["available_at"] = pd.to_datetime(act["available_at"], utc=True)
+    act["ex_date"] = pd.to_datetime(act["ex_date"])
+    act["value"] = act["value"].astype(float)
+    return bars[BAR_COLUMNS].reset_index(drop=True), act[ACTION_COLUMNS]
+
+
 def fetch(
-    tickers: list[str], start: str, end: str | None = None
+    tickers: list[str], start: str, end: str | None = None, crypto: bool = False
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     import time
 
@@ -134,7 +181,11 @@ def fetch(
         if hist.empty:
             failed.append(t)
             continue
-        b, a = from_yfinance_history(t, hist)
+        if crypto:
+            last = pd.Timestamp(end) - pd.Timedelta(days=1) if end else None
+            b, a = from_yfinance_crypto_history(t, hist, last)
+        else:
+            b, a = from_yfinance_history(t, hist)
         all_bars.append(b)
         all_actions.append(a)
     if failed:

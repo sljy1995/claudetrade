@@ -20,13 +20,15 @@ class CostModel:
     half_spread_bps: float = 5.0
     impact_coef: float = 0.7  # c in  c · σ_daily · sqrt(Q / ADV)
     multiplier: float = 1.0  # cost stress (RESEARCH.md: ×1.5, ×2)
+    commission_bps: float = 0.0  # percentage-of-value commission (crypto), added per fill
 
     def commission(self, shares: float, price: float) -> float:
         shares = abs(shares)
         if shares == 0:
             return 0.0
         c = max(self.min_commission, self.commission_per_share * shares)
-        return min(c, self.max_commission_pct * shares * price)
+        c = min(c, self.max_commission_pct * shares * price)
+        return c + self.commission_bps / 1e4 * shares * price
 
     def cost(self, shares: float, price: float, adv_shares: float, sigma_daily: float) -> float:
         """Total dollar cost of trading ``shares`` at ``price``."""
@@ -48,3 +50,9 @@ class CostModel:
 
 
 ZERO_COST = CostModel(0.0, 0.0, 0.0, 0.0, 0.0)
+
+# IBKR crypto (Paxos/Zero Hash): 0.12–0.18% of trade value, no per-unit commission; we use
+# the top (small-account) rate, a 5 bp half-spread and the default impact model.
+IBKR_CRYPTO = CostModel(
+    commission_per_share=0.0, min_commission=0.0, commission_bps=18.0, half_spread_bps=5.0
+)
