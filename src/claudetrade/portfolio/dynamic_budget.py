@@ -67,14 +67,14 @@ def _rescale(paths: np.ndarray, r: np.ndarray, sigma_ann: float, periods: int) -
 
 
 def drawdown_quantiles(r, horizon: int = PERIODS, n_paths: int = 2000, seed: int = 0) -> dict:
-    """DD₅₀/DD₉₅/DD₉₉ over ``horizon``: worse of block bootstrap and Student-t (RISK.md §6)."""
+    """DD₅₀/DD₉₀/DD₉₅/DD₉₉ over ``horizon``: worse of block bootstrap and Student-t (RISK.md §6)."""
     a = np.asarray(r, float)
     a = a[np.isfinite(a)]
     rng = np.random.default_rng(seed)
     out = {}
     boot = max_drawdowns(stationary_bootstrap(a, horizon, n_paths, rng=rng))
     tdd = max_drawdowns(_t_paths(a, horizon, n_paths, rng))
-    for q in (50, 95, 99):
+    for q in (50, 90, 95, 99):
         out[f"dd{q}"] = float(max(np.percentile(boot, q), np.percentile(tdd, q)))
     return out
 
