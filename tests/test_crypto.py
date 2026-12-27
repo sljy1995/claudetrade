@@ -199,8 +199,8 @@ def test_neff_fails_loudly_on_unmapped_strategy(tmp_path):
 
 def test_neff_maps_every_logged_strategy():
     rows = neff.load_trials()
-    missing = [s for s in neff.grid_strategies(rows) if s not in neff.MARKETS]
-    assert not missing, f"add {missing} to neff.MARKETS"
+    missing = [s for s in neff.grid_strategies(rows) if s not in neff.BENCHMARKS]
+    assert not missing, f"add {missing} to neff.BENCHMARKS"
 
 
 def test_neff_weekly_matrix_aligns_calendars():
