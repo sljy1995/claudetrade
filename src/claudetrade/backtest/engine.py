@@ -65,6 +65,8 @@ class Engine:
     # Annual cash yield by date (decimal), already lagged so the value on date d was known
     # before d's open (e.g. the previous day's 3-month T-bill). None → cash earns nothing.
     cash_rate: pd.Series | None = None
+    # Bars per year for cash accrual: 252 (US equity sessions) or 365 (crypto calendar days).
+    periods_per_year: int = 252
 
     def run(self, strategy: Strategy, start, end, ids=None) -> BacktestResult:
         bars = self.pit.bars
@@ -103,7 +105,9 @@ class Engine:
 
         for i, d in enumerate(dates):
             # 0. interest on the overnight cash balance (one trading day's accrual)
-            interest = cash * float(rate.loc[d]) / 252 if (i > 0 and cash > 0) else 0.0
+            interest = (
+                cash * float(rate.loc[d]) / self.periods_per_year if (i > 0 and cash > 0) else 0.0
+            )
             cash += interest
 
             # 1. corporate actions (before the open)

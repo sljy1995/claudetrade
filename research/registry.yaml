@@ -78,4 +78,6 @@ strategies:
     created: 2026-12-27
     idea: research/ideas/S008.md
     holdout_file: research/holdout_crypto.yaml
+    prereg_commit: cbdba9a
+    code: [src/claudetrade/backtest/s008.py, src/claudetrade/backtest/neff.py, tests/test_crypto.py]
     holdout_used: false

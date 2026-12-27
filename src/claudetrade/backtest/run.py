@@ -99,6 +99,9 @@ def run_config(
     engine_kw: dict | None = None,
     ids: list[str] | None = None,
     snapshot: str | None = None,
+    periods: int = 252,
+    delay_ref: str = "YF:SPY",
+    split_meta: dict | None = None,
 ) -> pd.Series | None:
     """CPCV OOS returns for one configuration; logs the trial either way."""
     engine_kw = {"rebalance": "M", **(engine_kw or {})}
@@ -113,6 +116,7 @@ def run_config(
         "commit": git_commit(),
         "snapshot": snapshot or holdout_cfg()["data_snapshot"],
         "split": "development",
+        **(split_meta or {}),
         "data_range": [str(dates[0].date()), str(dates[-1].date())],
         "cv": CV,
         "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -120,7 +124,7 @@ def run_config(
     try:
         engine = Engine(pit, costs=costs, **engine_kw)
         if delay:
-            factory = _delayed(factory, delay)
+            factory = _delayed(factory, delay, delay_ref)
         paths = run_cpcv(engine, factory, dates, CPCV(**CV), ids=ids)
         r = paths.median(axis=1)  # identical paths for rule-based strategies
         out_dir = ROOT / f"research/reports/{strategy}/returns"
@@ -130,7 +134,7 @@ def run_config(
         rec.update(
             status="ok",
             returns_path=str(path),
-            metrics={k: round(v, 6) for k, v in metrics.summary(r).items()},
+            metrics={k: round(v, 6) for k, v in metrics.summary(r, periods).items()},
         )
         append_trial(rec)
         return r
@@ -140,7 +144,7 @@ def run_config(
         raise
 
 
-def _delayed(factory, delay: int):
+def _delayed(factory, delay: int, ref: str = "YF:SPY"):
     """Execution delay robustness: decide on data as of ``delay`` trading days earlier."""
 
     class Delayed:
@@ -148,7 +152,7 @@ def _delayed(factory, delay: int):
             self.inner = inner
 
         def target(self, as_of, pit):
-            bars = pit.get_bars(as_of, ["YF:SPY"])
+            bars = pit.get_bars(as_of, [ref])
             if len(bars) <= delay:
                 return pd.Series(dtype=float)
             from claudetrade.data.schema import eod_available_at
@@ -183,6 +187,10 @@ def main(argv=None):
         from claudetrade.backtest import s006
 
         return s006.run_grid()
+    if args.strategy == "S008":
+        from claudetrade.backtest import s008
+
+        return s008.run_grid()
     if args.strategy != "S001":
         raise SystemExit(f"Unknown strategy {args.strategy}")
     cfg = holdout_cfg()["development"]
