@@ -70,3 +70,10 @@ strategies:
     prereg_commit: c89175c
     code: [src/claudetrade/strategies/macro_rotation.py, src/claudetrade/backtest/s006.py, tests/test_macro_rotation.py]
     holdout_used: false
+  S007:
+    name: Short-term reversal across 26 sector and country ETFs
+    family: short-term reversal
+    status: in_development
+    created: 2026-12-27
+    idea: research/ideas/S007.md
+    holdout_used: false

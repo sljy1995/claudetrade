@@ -105,6 +105,7 @@ A re-parameterised idea must never be logged as fresh, because that hides earlie
 | S004 | Trend timing across 18 country equity markets | trend/regime timing | rejected | 0.20 | 0.24§ | 0.57§ | n/a | 2026-12-15 |
 | S005 | Cross-country momentum across 18 equity markets | momentum | rejected | 0.03 | 0.08¶ | 0.25¶ | n/a | 2026-12-19 |
 | S006 | Macro-sensitivity sector rotation | macro-regime sector rotation | rejected | 0.09 | 0.04¶ | 0.46¶ | n/a | 2026-12-19 |
+| S007 | Short-term reversal across 26 sector and country ETFs | short-term reversal | in_development | — | — | — | — | 2026-12-27 |
 
 *DSR vs SR=0; active-return DSR vs EW is 0.52. †Active-return DSR vs exposure-matched SPY + T-bills; absolute DSR in excess of cash 0.926. ‡Active return (CAPM alpha vs EW sectors); deflated SR and absolute DSR (0.70) in excess of cash, N = 18. §Active vs exposure-matched static, N = N_eff 7 on active returns (owner rule); 0.36–0.65 under vol- or beta-matched benchmarks. ¶Active vs EW (S005: 18 markets, N_eff 9; S006: 9 sectors, N_eff 11); every config's active SR ≤ 0, so PBO is uninformative.
 
@@ -519,3 +520,25 @@ Critic verdict: PASS (REJECT stands). Independent rebuild matches scores to 1e-1
 
 #### Next step
 - None for S006 (rejected).
+
+
+### S007 · Short-term reversal across 26 sector and country ETFs
+
+**Status:** in_development · **Family:** short-term reversal · **Created:** 2026-12-27 · **Last updated:** 2026-12-27
+**Related prior ideas:** S005 (country momentum, opposite direction, longer horizon); S006 momentum proxy · **Parent (if variant):** none
+
+#### Pre-registration (frozen before testing; commit hash: see `prereg_commit` in `research/registry.yaml`)
+- **Hypothesis & economic rationale:** over 1–4 weeks, ETFs that fell most relative to peers partly recover, because flow-driven selling is absorbed by liquidity providers who are paid as prices revert (Jegadeesh 1990; Lehmann 1990; Nagel 2012). Prior is weak: industry 1-month returns tend to continue (Moskowitz & Grinblatt 1999). Full text in `research/ideas/S007.md`.
+- **Expected regime:** high-volatility, liquidity-stressed markets (2000–02, 2008–09, 2011, 2020); fails in persistent trends.
+- **Universe, frequency & intended holding period:** 9 Select Sector SPDRs + 17 iShares country ETFs (26, fixed); weekly; fully invested; bottom-n losers at equal weight; holding 1–4 weeks.
+- **Signal definition & decision-time information:** score = −R(t−L−1 → t−1) / (σ₆₃·√L), skipping the last day; hold the n highest scores. Executed at the next open.
+- **Data sources & point-in-time limitations:** `yahoo_sector_etfs` (71f0b3d9/67d5a5bb), `yahoo_country_etfs` (f3ae8866/4dc65c81), `fred_market@e55307e9`; EWK/EWO stale before 2002 (2003+ subperiod reported); non-synchronous closes.
+- **Benchmark (exposure-matched) & cost assumptions:** EW 26 ETFs (primary); PIT-beta residual; gross long-short reversal spread as factor proxy. Default costs, ×1.5/×2, delay +1, offsets 0–4.
+- **Entry / exit families (RISK.md §4):** rank-based at weekly rebalance.
+- **Selection rule for the final configuration:** highest active DSR over L ∈ {5, 21} × n ∈ {5, 9}, subject to neighbour-median active Sharpe ≥ 70%.
+- **Holdout boundary:** 2021-04-06 → 2026-12-08.
+- **Kill criteria:** active DSR < 0.95; absolute DSR < 0.95 or active PBO > 0.25; excess CAGR ≤ 0; costs ×2 DSR < 0.90, delay +1 or offset-mean active SR ≤ 0; one year > 50% or LOYO z < 1.28; dropping the sector or country block gives active SR ≤ 0; PIT-beta residual SR ≤ 0; no stable config; DD₉₀ at σ* > 15%.
+- **Expected correlation to existing strategies:** none in paper/live; active ρ with S005 ≈ −0.1 to −0.3.
+
+#### Development results (CPCV)
+- Pending.
