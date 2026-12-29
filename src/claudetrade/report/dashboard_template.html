@@ -164,12 +164,17 @@ const visible = () => S.filter(s => filter === "all" || s.status === filter);
 
 // ---------- header ----------
 function header() {
-  const H = DATA.holdout;
-  $("#sub").textContent = `Development period ${H.dev_start} to ${H.dev_end}. Generated ${DATA.generated}.`;
-  const used = S.filter(s => s.holdout_used);
-  $("#holdout").innerHTML = used.length
-    ? `<span class="icon bad">!</span><span>Holdout ${H.start} to ${H.end} has been evaluated by ${used.map(s => s.id).join(", ")}. This dashboard still shows development results only.</span>`
-    : `<span class="icon good">✓</span><span>Holdout ${H.start} to ${H.end} is untouched by every strategy. Nothing on this page reads it.</span>`;
+  const SL = DATA.sleeves || [{name: "equity", ...DATA.holdout, ids: S.map(s => s.id)}];
+  const multi = SL.length > 1;
+  const lbl = w => multi ? `${w.name[0].toUpperCase()}${w.name.slice(1)}: ` : "";
+  $("#sub").textContent = `Development period${multi ? "s" : ""}: ` +
+    SL.map(w => `${lbl(w)}${w.dev_start} to ${w.dev_end}`).join("; ") + `. Generated ${DATA.generated}.`;
+  $("#holdout").innerHTML = SL.map(w => {
+    const used = S.filter(s => s.holdout_used && w.ids.includes(s.id));
+    return used.length
+      ? `<div><span class="icon bad">!</span><span>${lbl(w)}holdout ${w.start} to ${w.end} has been evaluated by ${used.map(s => s.id).join(", ")}. This dashboard still shows development results only.</span></div>`
+      : `<div><span class="icon good">✓</span><span>${lbl(w)}holdout ${w.start} to ${w.end} is untouched by every strategy. Nothing on this page reads it.</span></div>`;
+  }).join("");
   const n = S.length;
   const promoted = S.filter(s => ["paper", "live"].includes(s.status)).length;
   const rejected = S.filter(s => s.status === "rejected").length;

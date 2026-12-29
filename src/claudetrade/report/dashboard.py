@@ -148,11 +148,20 @@ def collect(repo: Path = Path(".")) -> dict:
                 row["holdout"] = own
                 row["series"] = _series(h.series, repo, pd.Timestamp(own["start"]))
         strategies.append(row)
+    # one development/holdout window per sleeve (equity: holdout.yaml; others name a file)
+    sleeves: dict[str, dict] = {}
+    for sid, meta in registry.items():
+        name = meta.get("sleeve", "equity")
+        if name not in sleeves:
+            w = _holdout(research, meta["holdout_file"]) if meta.get("holdout_file") else hold
+            sleeves[name] = {"name": name, **w, "ids": []}
+        sleeves[name]["ids"].append(sid)
     bench_trials = sum(sum(v.values()) for k, v in trials.items() if k not in registry)
     return _clean(
         {
             "generated": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
             "holdout": hold,
+            "sleeves": list(sleeves.values()),
             "gates": GATES,
             "strategies": strategies,
             "benchmark_trials": bench_trials,
