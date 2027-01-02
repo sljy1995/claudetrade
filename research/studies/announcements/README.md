@@ -1,0 +1,76 @@
+# Study: SPX after Trump, Fed and US military announcements (20 Jan 2025 to 31 Dec 2026)
+
+Exploratory event study requested by the owner on 2027-01-02. **Not a strategy validation**: it has no
+STRATEGIES.md ID, promotes nothing, and every number is in-sample.
+
+## Holdout consequence (read first)
+The window lies inside the equity holdout (`2021-04-06..2026-12-08`, `research/holdout.yaml` on the research
+branches). No existing strategy was evaluated here. But for any SPX announcement, index-volatility, index-option
+or SPX/SPY market-timing idea, **this window is now seen**. Such an idea can't use it as a holdout; it needs
+prospective paper trading instead (RESEARCH.md §2). Cross-sectional equity ideas keep their formal one-time
+holdout, with the caveat that the index path and its main shocks are now known.
+
+## Plan (fixed before any return was computed)
+**Events.** `events.csv`. Included on importance, not market reaction: a new or withdrawn US tariff on a G20-size
+partner, a whole sector or all partners; US force or blockade used, or formally announced/called off; every
+scheduled FOMC decision; a few Fed-independence/chair events (`fed_other`, descriptive only). `t0` is the first
+cash session able to react. `confidence=med` means the release session could not be confirmed.
+Limitation: the list was compiled from retrospectives, which over-represent events that moved markets.
+
+**Entry.** Unscheduled events: close of t0 (news is public, so tradable), stressed to the close of t0+1.
+FOMC: also the close *before* the meeting, the one case where a pre-announcement trade is possible.
+
+**Option prices are modelled**, since no historical SPX chain is available: Black-Scholes, total variance
+interpolated from VIX1D/VIX9D/VIX/VIX3M, ATM level and skew calibrated to real SPX option closes that Yahoo
+still serves (unexpired contracts only). Held to expiry, cash settled. Cost per leg 1% of premium + 0.10 points.
+
+**Structures (tenors 5 and 21 sessions):** long straddle, short straddle, short iron condor (short 1 sd, long
+2 sd), long call, long put, call debit spread and put debit spread (ATM / 1 sd), short put spread (1 sd / 2 sd).
+
+**Primary hypotheses (Holm-adjusted together):**
+- H1 FOMC: a 1-session ATM straddle sold at the prior close makes money.
+- H2 After escalation (trade + military), SPX rebounds over 5 sessions versus matched days.
+- H3 After de-escalation, SPX keeps rising over 5 sessions versus matched days.
+- H4 After escalation, a 21-session short iron condor beats matched days.
+- H5 After de-escalation, a 21-session short iron condor beats matched days.
+Everything else is exploratory and labelled so.
+
+**Inference.** Each event is compared with the 20 non-event sessions closest in VIX; p-values from 10,000 random
+draws of one control per event (two-sided). CIs by calendar-month cluster bootstrap. Windows past 31 Dec 2026 are
+dropped.
+**Robustness:** high-confidence events only; entry +1 session; costs x2; IV level ±10%; drop best/worst event;
+2025 vs 2026.
+
+## Results (2027-01-02, Yahoo data to 2026-12-31)
+**Nothing passes.** No primary hypothesis is significant after Holm adjustment:
+
+| | Event mean | Matched control | 90% CI | p | Holm p | Cluster-aware p |
+|---|---|---|---|---|---|---|
+| H1 short 1-session straddle into FOMC (n=16) | +23 bp | +6 bp | 2 to 42 | 0.069 (vs zero) | 0.35 | 0.15 |
+| H2 SPX 5d after escalation (n=43) | +66 bp | +9 bp | 21 to 123 | 0.098 | 0.39 | 0.19 |
+| H3 SPX 5d after de-escalation (n=30) | +54 bp | +37 bp | -15 to 121 | 0.64 | 1.00 | 0.40 |
+| H4 21d condor after escalation (n=43) | +16 bp | +3 bp | -20 to 48 | 0.44 | 1.00 | 0.36 |
+| H5 21d condor after de-escalation (n=29) | -21 bp | -14 bp | -70 to 19 | 0.78 | 1.00 | 0.40 |
+
+Exploratory: 12 of 136 option cells have raw p < 0.05 (about 7 expected by chance); none survives adjustment.
+Best-looking: long calls/call spreads after military de-escalation (n=12, clustered in Mar-Jun 2026).
+H1 needs about 37 meetings (4-5 years) at the observed effect size for 80% power.
+
+**Deviations from the plan.** The calendar-shift test (`results/clustered.csv`) was added after the first run,
+because the planned control draws ignore overlapping windows and overstate significance. H1 is tested against
+zero, as its wording says; its p versus matched days is 0.12.
+
+**Trials.** 136 option cells + 32 index-return cells + 5 primaries. They are not in `research/trials.jsonl`; any strategy
+derived from this study must count them in its N_eff.
+
+**Pricing limits.** 21- and 5-session prices use a smile fitted to 891 real closes from Nov-Dec 2026 only, assumed
+constant over two years. The 1-session ATM level rests on one real straddle (31 Dec 2026).
+
+## Run
+```bash
+uv run python research/studies/announcements/fetch.py     # Yahoo; old option contracts vanish as they expire
+uv run python research/studies/announcements/pricing.py   # smile calibration
+uv run python research/studies/announcements/study.py     # writes results/
+```
+Event sources: CFR trade calendar 2025 and military-actions guide, RTE and Shapiro tariff timelines, PBS and Wikipedia
+Iran timelines, CBS, CNBC, petersworld.org (FOMC). Some 2025 release times are from general knowledge, not a source.
