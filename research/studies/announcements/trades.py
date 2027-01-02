@@ -14,8 +14,12 @@ from followup import bars, stop_trade
 from metrics import LEGS, legs_at, payoff
 from study import EV, HERE, IDX, SPX, D
 
-NAMES = {"Straddle, no stop": "Sell straddle", "Straddle, capped": "Sell capped straddle",
-         "Sell far call spread": "Sell far call spread", "Buy call spread": "Buy call spread"}  # fmt: skip
+NAMES = {
+    "Straddle, no stop": "Sell straddle",
+    "Straddle, capped": "Sell capped straddle",
+    "Sell far call spread": "Sell far call spread",
+    "Buy call spread": "Buy call spread",
+}
 TYPES = {
     "fomc": "Fed decision",
     "mil_esc": "Military escalation",
