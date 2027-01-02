@@ -1,0 +1,158 @@
+test,n,mean,p_shift
+H1,16,23.2994,0.1490
+H2,43,65.6664,0.1934
+H3,30,54.4136,0.3951
+H4,43,16.4008,0.3638
+H5,29,-21.2293,0.3979
+Trade escalation: SPX 5d,27,52.3192,0.4794
+Trade escalation: SPX 10d,27,59.8099,0.8004
+Trade escalation: SPX 21d,27,89.1888,0.9979
+Trade escalation: Long straddle 5d,27,0.8889,0.9959
+Trade escalation: Long straddle 21d,27,-21.9290,0.8830
+Trade escalation: Short straddle 5d,27,-5.2454,0.9877
+Trade escalation: Short straddle 21d,27,13.5477,0.8809
+Trade escalation: Short iron condor 5d,27,9.3230,0.2346
+Trade escalation: Short iron condor 21d,27,29.4785,0.2489
+Trade escalation: Long call 5d,27,23.7247,0.5473
+Trade escalation: Long call 21d,27,21.5948,0.9830
+Trade escalation: Long put 5d,27,-22.8358,0.5638
+Trade escalation: Long put 21d,27,-43.5238,0.9660
+Trade escalation: Call debit spread 5d,27,31.4319,0.1749
+Trade escalation: Call debit spread 21d,27,45.0234,0.5809
+Trade escalation: Put debit spread 5d,27,-7.7233,0.5226
+Trade escalation: Put debit spread 21d,27,-7.5895,0.8809
+Trade escalation: Short put spread 5d,27,1.9527,0.9321
+Trade escalation: Short put spread 21d,27,6.6371,0.9298
+Trade de-escalation: SPX 5d,18,2.2839,0.6914
+Trade de-escalation: SPX 10d,17,107.1435,0.3867
+Trade de-escalation: SPX 21d,17,159.8555,0.5596
+Trade de-escalation: Long straddle 5d,18,-14.6013,0.5967
+Trade de-escalation: Long straddle 21d,17,-4.5494,0.7404
+Trade de-escalation: Short straddle 5d,18,10.4141,0.6091
+Trade de-escalation: Short straddle 21d,17,-3.6156,0.7362
+Trade de-escalation: Short iron condor 5d,18,9.5777,0.3210
+Trade de-escalation: Short iron condor 21d,17,-5.0165,0.8617
+Trade de-escalation: Long call 5d,18,-9.0458,0.4856
+Trade de-escalation: Long call 21d,17,65.6209,0.4596
+Trade de-escalation: Long put 5d,18,-5.5555,0.9403
+Trade de-escalation: Long put 21d,17,-70.1702,0.7638
+Trade de-escalation: Call debit spread 5d,18,-10.1913,0.5021
+Trade de-escalation: Call debit spread 21d,17,66.2401,0.3213
+Trade de-escalation: Put debit spread 5d,18,21.0951,0.3066
+Trade de-escalation: Put debit spread 21d,17,-49.5212,0.5681
+Trade de-escalation: Short put spread 5d,18,11.0558,0.3128
+Trade de-escalation: Short put spread 21d,17,-5.0495,0.7106
+Military escalation: SPX 5d,16,88.1899,0.1790
+Military escalation: SPX 10d,16,74.3410,0.6590
+Military escalation: SPX 21d,16,124.6051,0.7426
+Military escalation: Long straddle 5d,16,13.3264,0.7407
+Military escalation: Long straddle 21d,16,-23.9510,0.9426
+Military escalation: Short straddle 5d,16,-16.8190,0.7490
+Military escalation: Short straddle 21d,16,16.6545,0.9426
+Military escalation: Short iron condor 5d,16,-15.4250,0.3704
+Military escalation: Short iron condor 21d,16,-5.6678,0.8234
+Military escalation: Long call 5d,16,48.1981,0.1728
+Military escalation: Long call 21d,16,39.7660,0.7319
+Military escalation: Long put 5d,16,-34.8717,0.3992
+Military escalation: Long put 21d,16,-63.7170,0.8404
+Military escalation: Call debit spread 5d,16,27.9274,0.2757
+Military escalation: Call debit spread 21d,16,11.2638,0.9277
+Military escalation: Put debit spread 5d,16,-16.8428,0.3292
+Military escalation: Put debit spread 21d,16,-12.0167,0.9340
+Military escalation: Short put spread 5d,16,5.1314,0.7263
+Military escalation: Short put spread 21d,16,23.3536,0.4851
+Military de-escalation: SPX 5d,12,132.6082,0.1029
+Military de-escalation: SPX 10d,12,270.5642,0.0166
+Military de-escalation: SPX 21d,12,384.4042,0.0745
+Military de-escalation: Long straddle 5d,12,59.8715,0.1173
+Military de-escalation: Long straddle 21d,12,92.0346,0.1340
+Military de-escalation: Short straddle 5d,12,-63.9985,0.1173
+Military de-escalation: Short straddle 21d,12,-100.1325,0.1340
+Military de-escalation: Short iron condor 5d,12,-25.2548,0.1790
+Military de-escalation: Short iron condor 21d,12,-44.1974,0.2404
+Military de-escalation: Long call 5d,12,93.6217,0.0288
+Military de-escalation: Long call 21d,12,227.5821,0.0340
+Military de-escalation: Long put 5d,12,-33.7502,0.5062
+Military de-escalation: Long put 21d,12,-135.5475,0.3191
+Military de-escalation: Call debit spread 5d,12,63.2428,0.0309
+Military de-escalation: Call debit spread 21d,12,165.2236,0.0468
+Military de-escalation: Put debit spread 5d,12,-12.6476,0.5761
+Military de-escalation: Put debit spread 21d,12,-85.1205,0.2553
+Military de-escalation: Short put spread 5d,12,5.4362,0.7407
+Military de-escalation: Short put spread 21d,12,18.7141,0.7277
+FOMC decision: SPX 5d,16,52.1662,0.5844
+FOMC decision: SPX 10d,16,146.7872,0.1040
+FOMC decision: SPX 21d,15,147.5157,0.3128
+FOMC decision: Long straddle 5d,16,30.8048,0.3704
+FOMC decision: Long straddle 21d,15,13.1805,0.2426
+FOMC decision: Short straddle 5d,16,-34.6565,0.3663
+FOMC decision: Short straddle 21d,15,-20.7053,0.2426
+FOMC decision: Short iron condor 5d,16,-28.4795,0.0412
+FOMC decision: Short iron condor 21d,15,-16.4142,0.4596
+FOMC decision: Long call 5d,16,38.8160,0.2984
+FOMC decision: Long call 21d,15,69.1327,0.1234
+FOMC decision: Long put 5d,16,-8.0112,1.0000
+FOMC decision: Long put 21d,15,-55.9522,0.8489
+FOMC decision: Call debit spread 5d,16,5.2032,0.9609
+FOMC decision: Call debit spread 21d,15,53.9145,0.2617
+FOMC decision: Put debit spread 5d,16,5.9534,0.8189
+FOMC decision: Put debit spread 21d,15,-27.4097,0.5553
+FOMC decision: Short put spread 5d,16,-0.4207,0.8930
+FOMC decision: Short put spread 21d,15,-0.6591,0.7617
+Fed politics / speeches: SPX 5d,7,81.9070,0.5103
+Fed politics / speeches: SPX 10d,7,141.8711,0.3597
+Fed politics / speeches: SPX 21d,7,295.8929,0.1468
+Fed politics / speeches: Long straddle 5d,7,20.9057,0.6872
+Fed politics / speeches: Long straddle 21d,7,31.4309,0.4915
+Fed politics / speeches: Short straddle 5d,7,-24.4283,0.6914
+Fed politics / speeches: Short straddle 21d,7,-38.8523,0.4915
+Fed politics / speeches: Short iron condor 5d,7,-39.5276,0.0679
+Fed politics / speeches: Short iron condor 21d,7,-51.6509,0.2021
+Fed politics / speeches: Long call 5d,7,48.6675,0.4177
+Fed politics / speeches: Long call 21d,7,152.2030,0.1191
+Fed politics / speeches: Long put 5d,7,-27.7617,0.7346
+Fed politics / speeches: Long put 21d,7,-120.7721,0.3383
+Fed politics / speeches: Call debit spread 5d,7,13.7559,0.8210
+Fed politics / speeches: Call debit spread 21d,7,72.5390,0.4447
+Fed politics / speeches: Put debit spread 5d,7,-19.3431,0.5309
+Fed politics / speeches: Put debit spread 21d,7,-63.7058,0.3277
+Fed politics / speeches: Short put spread 5d,7,-4.3226,0.8086
+Fed politics / speeches: Short put spread 21d,7,28.5509,0.5191
+All escalation: SPX 5d,43,65.6664,0.1934
+All escalation: SPX 10d,43,65.2168,0.5925
+All escalation: SPX 21d,43,102.3670,0.8660
+All escalation: Long straddle 5d,43,5.5168,0.8169
+All escalation: Long straddle 21d,43,-22.6814,0.8489
+All escalation: Short straddle 5d,43,-9.5519,0.8025
+All escalation: Short straddle 21d,43,14.7037,0.8426
+All escalation: Short iron condor 5d,43,0.1144,0.6605
+All escalation: Short iron condor 21d,43,16.4008,0.3638
+All escalation: Long call 5d,43,32.8311,0.1852
+All escalation: Long call 21d,43,28.3562,0.8830
+All escalation: Long put 5d,43,-27.3143,0.3498
+All escalation: Long put 21d,43,-51.0376,0.9191
+All escalation: Call debit spread 5d,43,30.1279,0.0720
+All escalation: Call debit spread 21d,43,32.4617,0.6426
+All escalation: Put debit spread 5d,43,-11.1166,0.2634
+All escalation: Put debit spread 21d,43,-9.2369,0.7574
+All escalation: Short put spread 5d,43,3.1355,0.7593
+All escalation: Short put spread 21d,43,12.8572,0.5426
+All de-escalation: SPX 5d,30,54.4136,0.3951
+All de-escalation: SPX 10d,29,174.7659,0.0312
+All de-escalation: SPX 21d,29,252.7722,0.1340
+All de-escalation: Long straddle 5d,30,15.1878,0.5288
+All de-escalation: Long straddle 21d,29,35.4164,0.2340
+All de-escalation: Short straddle 5d,30,-19.3510,0.5185
+All de-escalation: Short straddle 21d,29,-43.5536,0.2340
+All de-escalation: Short iron condor 5d,30,-4.3553,0.9218
+All de-escalation: Short iron condor 21d,29,-21.2293,0.3979
+All de-escalation: Long call 5d,30,32.0212,0.2757
+All de-escalation: Long call 21d,29,132.6393,0.0872
+All de-escalation: Long put 5d,30,-16.8334,0.6996
+All de-escalation: Long put 21d,29,-97.2229,0.3787
+All de-escalation: Call debit spread 5d,30,19.1824,0.3128
+All de-escalation: Call debit spread 21d,29,107.1988,0.0596
+All de-escalation: Put debit spread 5d,30,7.5980,0.7140
+All de-escalation: Put debit spread 21d,29,-64.2519,0.2064
+All de-escalation: Short put spread 5d,30,8.8080,0.2757
+All de-escalation: Short put spread 21d,29,4.7837,0.9681

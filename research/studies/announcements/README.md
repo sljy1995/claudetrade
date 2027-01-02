@@ -40,3 +40,37 @@ draws of one control per event (two-sided). CIs by calendar-month cluster bootst
 dropped.
 **Robustness:** high-confidence events only; entry +1 session; costs x2; IV level ±10%; drop best/worst event;
 2025 vs 2026.
+
+## Results (2027-01-02, Yahoo data to 2026-12-31)
+**Nothing passes.** No primary hypothesis is significant after Holm adjustment:
+
+| | Event mean | Matched control | 90% CI | p | Holm p | Cluster-aware p |
+|---|---|---|---|---|---|---|
+| H1 short 1-session straddle into FOMC (n=16) | +23 bp | +6 bp | 2 to 42 | 0.069 (vs zero) | 0.35 | 0.15 |
+| H2 SPX 5d after escalation (n=43) | +66 bp | +9 bp | 21 to 123 | 0.098 | 0.39 | 0.19 |
+| H3 SPX 5d after de-escalation (n=30) | +54 bp | +37 bp | -15 to 121 | 0.64 | 1.00 | 0.40 |
+| H4 21d condor after escalation (n=43) | +16 bp | +3 bp | -20 to 48 | 0.44 | 1.00 | 0.36 |
+| H5 21d condor after de-escalation (n=29) | -21 bp | -14 bp | -70 to 19 | 0.78 | 1.00 | 0.40 |
+
+Exploratory: 12 of 136 option cells have raw p < 0.05 (about 7 expected by chance); none survives adjustment.
+Best-looking: long calls/call spreads after military de-escalation (n=12, clustered in Mar-Jun 2026).
+H1 needs about 37 meetings (4-5 years) at the observed effect size for 80% power.
+
+**Deviations from the plan.** The calendar-shift test (`results/clustered.csv`) was added after the first run,
+because the planned control draws ignore overlapping windows and overstate significance. H1 is tested against
+zero, as its wording says; its p versus matched days is 0.12.
+
+**Trials.** 136 option cells + 32 index-return cells + 5 primaries. They are not in `research/trials.jsonl`; any strategy
+derived from this study must count them in its N_eff.
+
+**Pricing limits.** 21- and 5-session prices use a smile fitted to 891 real closes from Nov-Dec 2026 only, assumed
+constant over two years. The 1-session ATM level rests on one real straddle (31 Dec 2026).
+
+## Run
+```bash
+uv run python research/studies/announcements/fetch.py     # Yahoo; old option contracts vanish as they expire
+uv run python research/studies/announcements/pricing.py   # smile calibration
+uv run python research/studies/announcements/study.py     # writes results/
+```
+Event sources: CFR trade calendar 2025 and military-actions guide, RTE and Shapiro tariff timelines, PBS and Wikipedia
+Iran timelines, CBS, CNBC, petersworld.org (FOMC). Some 2025 release times are from general knowledge, not a source.
