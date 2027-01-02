@@ -1,0 +1,99 @@
+t0,category,timing,confidence,label
+2025-02-03,trade_esc,weekend,high,Tariffs on Canada/Mexico/China signed Sat 1 Feb
+2025-02-10,trade_esc,weekend,high,25% steel and aluminium tariffs announced Sun 9 Feb
+2025-02-13,trade_esc,intraday,high,Reciprocal tariff plan
+2025-02-27,trade_esc,pre,high,Canada/Mexico tariffs confirmed for 4 Mar plus extra 10% on China
+2025-03-03,trade_esc,intraday,high,Trump: no room left for Canada/Mexico deal
+2025-03-11,trade_esc,intraday,high,Threat to double Canadian steel tariff to 50%
+2025-03-13,trade_esc,pre,high,200% EU alcohol tariff threat
+2025-03-27,trade_esc,after_prev_close,high,25% auto tariffs (26 Mar after close)
+2025-04-03,trade_esc,after_prev_close,high,Liberation Day tariffs (2 Apr after close)
+2025-04-07,trade_esc,intraday,high,Threat of extra 50% on China
+2025-05-23,trade_esc,pre,high,50% EU tariff threat
+2025-06-02,trade_esc,after_prev_close,high,Steel tariffs to 50% (Fri 30 May evening)
+2025-07-07,trade_esc,intraday,high,Tariff letters to 14 countries
+2025-07-08,trade_esc,intraday,high,50% copper and 200% pharma threats
+2025-07-11,trade_esc,after_prev_close,high,35% Canada tariff letter (10 Jul evening)
+2025-07-14,trade_esc,weekend,high,30% EU/Mexico tariffs (Sat 12 Jul)
+2025-07-30,trade_esc,pre,high,25% India tariff and copper proclamation (also FOMC day)
+2025-08-01,trade_esc,after_prev_close,high,Reciprocal rates order for 69 partners (31 Jul evening)
+2025-08-06,trade_esc,intraday,high,India tariff doubled to 50%
+2025-09-26,trade_esc,after_prev_close,high,Pharma/truck/furniture tariffs (25 Sep evening)
+2025-10-10,trade_esc,intraday,high,Massive China tariff increase threat
+2026-01-20,trade_esc,weekend,high,Greenland tariffs on eight European countries (Sat 17 Jan)
+2026-02-23,trade_esc,weekend,high,Section 122 surcharge to be raised to 15% (Sat 21 Feb)
+2026-07-16,trade_esc,intraday,med,25% Section 301 tariff on Brazil
+2026-07-21,trade_esc,after_prev_close,med,50% Section 338 tariffs on Canada (20 Jul)
+2026-07-24,trade_esc,pre,med,Section 301 duties on 60 economies
+2026-11-25,trade_esc,intraday,med,Proposed tariffs on 14 economies
+2026-12-31,trade_esc,intraday,med,15% refined copper tariff
+2025-02-04,trade_deesc,after_prev_close,high,Canada/Mexico tariffs paused 30 days (3 Feb)
+2025-03-06,trade_deesc,intraday,high,USMCA goods exempted
+2025-04-09,trade_deesc,intraday,high,90-day reciprocal tariff pause
+2025-04-14,trade_deesc,after_prev_close,high,Electronics exempted (Fri 11 Apr night)
+2025-04-23,trade_deesc,after_prev_close,high,Trump: China tariffs will come down; no plan to fire Powell (22 Apr)
+2025-05-08,trade_deesc,pre,high,UK trade deal
+2025-05-12,trade_deesc,pre,high,Geneva US-China tariff truce
+2025-05-27,trade_deesc,weekend,high,EU 50% tariff delayed (Sun 25 May)
+2025-06-11,trade_deesc,pre,high,London US-China framework done
+2025-07-02,trade_deesc,intraday,high,Vietnam deal
+2025-07-23,trade_deesc,after_prev_close,high,Japan deal (22 Jul evening)
+2025-07-28,trade_deesc,weekend,high,EU deal (Sun 27 Jul)
+2025-08-12,trade_deesc,after_prev_close,med,China truce extended 90 days (11 Aug)
+2025-10-13,trade_deesc,weekend,high,Trump softens on China (Sun 12 Oct)
+2025-10-30,trade_deesc,pre,high,Trump-Xi Busan truce
+2026-01-21,trade_deesc,intraday,high,Greenland framework; Europe tariffs dropped
+2026-02-02,trade_deesc,intraday,med,India trade deal
+2026-12-23,trade_deesc,intraday,med,China truce extended to July 2027
+2025-03-17,mil_esc,weekend,high,Strikes on Houthis begin (Sat 15 Mar)
+2025-06-23,mil_esc,weekend,high,Midnight Hammer strikes on Iran nuclear sites (Sat 21 Jun)
+2025-09-02,mil_esc,intraday,med,First strike on Venezuelan drug boat
+2025-12-17,mil_esc,after_prev_close,high,Blockade of sanctioned Venezuelan tankers (16 Dec evening)
+2025-12-22,mil_esc,after_prev_close,high,Strikes on ISIS in Syria (Fri 19 Dec)
+2025-12-26,mil_esc,weekend,high,Strikes in Nigeria (25 Dec)
+2026-01-05,mil_esc,weekend,high,Maduro captured (Sat 3 Jan)
+2026-01-12,mil_esc,weekend,high,Expanded Syria strikes (Sat 10 Jan)
+2026-03-02,mil_esc,weekend,high,US-Israel war on Iran begins (Sat 28 Feb)
+2026-04-02,mil_esc,after_prev_close,high,Address vowing 2-3 more weeks of escalation (1 Apr evening)
+2026-04-13,mil_esc,weekend,high,Naval blockade of Iran announced (Sun 12 Apr)
+2026-05-08,mil_esc,after_prev_close,med,US strikes Hormozgan (7 May)
+2026-05-26,mil_esc,weekend,high,US strikes Bandar Abbas (Memorial Day 25 May)
+2026-07-08,mil_esc,after_prev_close,high,Strikes resume; Trump calls Iran ceasefire over (7-8 Jul)
+2026-07-13,mil_esc,intraday,high,Iran blockade reinstated
+2026-11-03,mil_esc,after_prev_close,high,Qeshm Island strikes reported (2 Nov after close; midterm day)
+2026-12-28,mil_esc,pre,high,Strike on Cuba
+2025-05-06,mil_deesc,intraday,high,Houthi truce
+2025-06-24,mil_deesc,after_prev_close,high,Israel-Iran ceasefire (23 Jun evening)
+2026-03-23,mil_deesc,pre,high,Iran power-plant strikes postponed five days
+2026-03-27,mil_deesc,after_prev_close,high,Energy-strike pause extended 10 days (26 Mar after close)
+2026-04-08,mil_deesc,after_prev_close,high,Two-week Iran ceasefire (7 Apr evening)
+2026-04-22,mil_deesc,after_prev_close,high,Iran ceasefire extended indefinitely (21 Apr)
+2026-05-19,mil_deesc,after_prev_close,high,Planned Iran strike called off (18 May 4:10pm)
+2026-06-11,mil_deesc,intraday,high,Iran strikes called off; breakthrough claimed
+2026-06-15,mil_deesc,weekend,high,US-Iran deal announced (Sun 14 Jun)
+2026-07-27,mil_deesc,pre,high,Iran strikes paused
+2026-08-03,mil_deesc,weekend,high,Planned Iran strikes cancelled (Sat 1 Aug)
+2026-10-08,mil_deesc,intraday,high,No Iran strikes before midterms
+2025-01-29,fomc,1400ET,high,Hold
+2025-03-19,fomc,1400ET,high,Hold
+2025-05-07,fomc,1400ET,high,Hold
+2025-06-18,fomc,1400ET,high,Hold
+2025-07-30,fomc,1400ET,high,Hold
+2025-09-17,fomc,1400ET,high,Cut 25bp
+2025-10-29,fomc,1400ET,high,Cut 25bp
+2025-12-10,fomc,1400ET,high,Cut 25bp
+2026-01-28,fomc,1400ET,high,Hold
+2026-03-18,fomc,1400ET,high,Hold
+2026-04-29,fomc,1400ET,high,Hold
+2026-06-17,fomc,1400ET,high,Hold (Warsh first; hawkish dots)
+2026-07-29,fomc,1400ET,high,Hold
+2026-09-16,fomc,1400ET,high,Hike 25bp
+2026-10-28,fomc,1400ET,high,Hold
+2026-12-09,fomc,1400ET,high,Hike 25bp
+2025-04-21,fed_other,intraday,high,Trump attacks Powell
+2025-07-16,fed_other,intraday,high,Reports Trump would fire Powell; then denial
+2025-08-22,fed_other,intraday,high,Powell Jackson Hole
+2025-08-26,fed_other,after_prev_close,high,Trump moves to fire Cook (25 Aug evening)
+2026-01-12,fed_other,weekend,high,Powell criminal probe disclosed (Sun 11 Jan)
+2026-01-30,fed_other,pre,high,Warsh named Fed chair
+2026-08-28,fed_other,intraday,high,Warsh Jackson Hole
