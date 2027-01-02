@@ -86,12 +86,17 @@ the 14:00 announcement bar can't be observed. Real slippage could be worse than 
 Call spreads: buying them into FOMC lost 16 bp; selling 1 sd / 2 sd calls won 16 of 16 for +5 bp, but the sample
 never contained a rally beyond 1 sd, and p is 0.15. Nothing survives adjustment.
 
+## Dollar metrics (`metrics.py`, `results/metrics.csv`, `results/fomc_trades.csv`)
+One contract per trade at the SPX level on each entry date. Drawdown is closed-trade for the one-day trades and
+marked daily for the overlapping 21-session spreads. Margin is an estimate, not a broker quote.
+
 ## Run
 ```bash
 uv run python research/studies/announcements/fetch.py     # Yahoo; old option contracts vanish as they expire
 uv run python research/studies/announcements/pricing.py   # smile calibration
 uv run python research/studies/announcements/study.py     # writes results/
 uv run python research/studies/announcements/followup.py  # stops, wings, call spreads
+uv run python research/studies/announcements/metrics.py   # dollar P&L, drawdown, size
 ```
 Event sources: CFR trade calendar 2025 and military-actions guide, RTE and Shapiro tariff timelines, PBS and Wikipedia
 Iran timelines, CBS, CNBC, petersworld.org (FOMC). Some 2025 release times are from general knowledge, not a source.
