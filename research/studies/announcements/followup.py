@@ -1,7 +1,8 @@
-"""Follow-up (2027-01-02, owner question): stops and wings on the pre-FOMC short straddle; call spreads.
+"""Follow-up (2027-01-02, owner question): stops and wings on the FOMC straddle; call spreads.
 
-Stops are an approximation. Yahoo has hourly SPX bars but no intraday option prices, so the straddle is
-re-marked from SPX with an assumed schedule for how the day's variance is used up. Two schedules are run.
+Stops are an approximation. Yahoo has hourly SPX bars but no intraday option prices, so the
+straddle is re-marked from SPX with an assumed schedule for how the day's variance is used up.
+Two schedules are run.
 """
 
 from __future__ import annotations
@@ -43,7 +44,7 @@ def bars() -> pd.DataFrame:
 
 
 def stop_trade(i, day, mult, sched):
-    """Short ATM straddle from close i to close i+1. Returns bp: no stop, ideal stop, next-mark stop."""
+    """Short ATM straddle, close i to close i+1. Returns bp: no stop, ideal stop, bar-close stop."""
     row, s = D.iloc[i], SPX[i]
     cal = (IDX[i + 1] - IDX[i]).days
     w = total_var(row, cal) * smile(0.0, 1) ** 2
@@ -105,8 +106,8 @@ def main():
     for nm, leg in (wings | call).items():
         for mult in (0.9, 1.0, 1.1):
             v = table(lambda i, leg=leg, mult=mult: option_pnl(i, 1, leg, mult))
-            out.append(dict(group="FOMC (enter day before)", trade=nm, tenor=1, iv=mult,
-                            **compare(v, f1, ban_pre), p_shift=shift_p(v, f1)["p_shift"]))  # fmt: skip
+            x = compare(v, f1, ban_pre) | {"p_shift": shift_p(v, f1)["p_shift"]}
+            out.append(dict(group="FOMC (enter day before)", trade=nm, tenor=1, iv=mult, **x))
     for g, c in GROUPS.items():
         for nm, leg in call.items():
             for n in (5, 21):
