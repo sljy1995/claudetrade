@@ -66,11 +66,32 @@ derived from this study must count them in its N_eff.
 **Pricing limits.** 21- and 5-session prices use a smile fitted to 891 real closes from Nov-Dec 2026 only, assumed
 constant over two years. The 1-session ATM level rests on one real straddle (31 Dec 2026).
 
+## Follow-up: stops, wings and call spreads (2027-01-02, owner question; `followup.py`)
+Run after the first results, so all of it is exploratory. Trials to count on top: 3 stop levels (x2 fills, x2
+schedules), 4 wing widths, 27 call-spread cells.
+
+Short 1-session straddle into FOMC, n=16, modelled. Ranges span two fill rules and two variance schedules:
+
+| | Mean | Win rate | Worst |
+|---|---|---|---|
+| No stop | +23 bp | 69% | -82 bp |
+| Stop at 2x credit | +23 bp | 69% | -79 to -81 bp |
+| Stop at 1.5x credit | +20 to +23 bp | 62% | -58 to -60 bp |
+| Stop at 1.25x credit | +15 to +20 bp | 50-56% | -32 to -39 bp |
+| Wings at 1 sd (iron butterfly), no stop | +12 bp | 62% | -41 bp |
+
+**Stops are only approximated.** SPX bars are hourly and option marks are modelled, so a jump and the fill inside
+the 14:00 announcement bar can't be observed. Real slippage could be worse than both fill rules.
+
+Call spreads: buying them into FOMC lost 16 bp; selling 1 sd / 2 sd calls won 16 of 16 for +5 bp, but the sample
+never contained a rally beyond 1 sd, and p is 0.15. Nothing survives adjustment.
+
 ## Run
 ```bash
 uv run python research/studies/announcements/fetch.py     # Yahoo; old option contracts vanish as they expire
 uv run python research/studies/announcements/pricing.py   # smile calibration
 uv run python research/studies/announcements/study.py     # writes results/
+uv run python research/studies/announcements/followup.py  # stops, wings, call spreads
 ```
 Event sources: CFR trade calendar 2025 and military-actions guide, RTE and Shapiro tariff timelines, PBS and Wikipedia
 Iran timelines, CBS, CNBC, petersworld.org (FOMC). Some 2025 release times are from general knowledge, not a source.

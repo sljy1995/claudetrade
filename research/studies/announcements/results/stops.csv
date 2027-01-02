@@ -1,0 +1,19 @@
+schedule,stop,fill,n,stopped,stopped_would_win,mean,win,worst
+event-heavy,1.2500,no stop,16,8,3,23.2233,0.6875,-81.7195
+event-heavy,1.2500,filled at stop,16,8,3,14.9241,0.5000,-31.6468
+event-heavy,1.2500,filled at bar close,16,8,3,19.6533,0.5625,-39.4209
+event-heavy,1.5000,no stop,16,5,1,23.2233,0.6875,-81.7195
+event-heavy,1.5000,filled at stop,16,5,1,20.5050,0.6250,-57.8053
+event-heavy,1.5000,filled at bar close,16,5,1,22.2217,0.6250,-60.2558
+event-heavy,2.0000,no stop,16,1,0,23.2233,0.6875,-81.7195
+event-heavy,2.0000,filled at stop,16,1,0,23.4130,0.6875,-78.6845
+event-heavy,2.0000,filled at bar close,16,1,0,23.2390,0.6875,-81.4678
+even,1.2500,no stop,16,8,3,23.2233,0.6875,-81.7195
+even,1.2500,filled at stop,16,8,3,14.9241,0.5000,-31.6468
+even,1.2500,filled at bar close,16,8,3,17.7093,0.5625,-39.2631
+even,1.5000,no stop,16,5,1,23.2233,0.6875,-81.7195
+even,1.5000,filled at stop,16,5,1,20.5050,0.6250,-57.8053
+even,1.5000,filled at bar close,16,5,1,22.6904,0.6250,-60.2558
+even,2.0000,no stop,16,1,0,23.2233,0.6875,-81.7195
+even,2.0000,filled at stop,16,1,0,23.4130,0.6875,-78.6845
+even,2.0000,filled at bar close,16,1,0,23.2390,0.6875,-81.4678
