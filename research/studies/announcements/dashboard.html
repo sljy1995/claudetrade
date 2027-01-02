@@ -1,0 +1,230 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ta{max-width:1080px;margin:0 auto;display:grid;gap:20px;font-family:var(--font-anthropic-sans);color:var(--color-fg);font-variant-numeric:tabular-nums}
+.ta *{min-width:0;box-sizing:border-box}
+.ta h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0}
+.ta h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.ta p{margin:0;line-height:1.5;max-width:70ch}
+.ta .mut{color:var(--color-fg-muted);font-size:14px}
+.ta-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ta-f label{display:grid;gap:4px;font-size:13px;color:var(--color-fg-muted)}
+.ta-f select{width:100%;min-height:44px;font-size:16px}
+.ta-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--color-border-line);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+.ta-k div{background:var(--color-panel);padding:12px 14px}
+.ta-k span{display:block;font-size:13px;color:var(--color-fg-muted)}
+.ta-k b{display:block;font-size:22px;font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.ta-c{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:16px}
+.ta-plot{position:relative;min-height:240px;margin-top:10px}
+.ta-plot svg{display:block;width:100%}
+.ta-plot text{font-size:12px;fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.ta-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:13px;line-height:1.4;width:210px;top:0}
+.ta-cmp{display:grid;gap:4px;margin-top:10px}
+.ta-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 84px;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:var(--cds-radius);background:none;color:inherit;font:inherit;font-size:14px;text-align:start;cursor:pointer}
+.ta-row:hover,.ta-row[aria-pressed=true]{background:color-mix(in srgb,var(--color-fg) 8%,transparent)}
+.ta-row[aria-pressed=true] .nm{font-weight:var(--cds-font-weight-medium)}
+.ta-row .nm small{display:block;color:var(--color-fg-muted);font-size:13px;font-weight:400}
+.ta-row .tr{position:relative;height:14px}
+.ta-row .tr i{position:absolute;top:0;bottom:0;border-radius:3px}
+.ta-row .tr u{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--cds-chart-reference)}
+.ta-row .v{text-align:end;white-space:nowrap}
+.ta details{border-top:1px solid var(--color-border-line)}
+.ta summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}
+.ta summary::-webkit-details-marker{display:none}
+.ta summary small{display:block;color:var(--color-fg-muted);font-size:13px}
+.ta summary .v{font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.ta dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0;padding:4px 0 16px}
+.ta dt{font-size:13px;color:var(--color-fg-muted)}.ta dd{margin:0;font-size:15px}
+.ta .pos{color:var(--color-ok)}.ta .neg{color:var(--color-bad)}
+.ta ul{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:8px;line-height:1.5;max-width:75ch}
+.ta :focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+@media(max-width:640px){.ta-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="ta">
+<header>
+<h1 id="title">SPX announcement trades</h1>
+<p style="margin-top:8px"><span data-draw="say-name">—</span>: <b data-draw="say-net">—</b> over <b data-draw="say-n">—</b> finished trades, one contract each.</p>
+<p class="mut" style="margin-top:4px">SPX levels are real. Option prices, and so all profits, are modelled.</p>
+</header>
+<div class="ta-f" id="filters">
+<label>Announcements<select class="dash-select" id="f-type">
+<option value="mil" selected>All military</option><option value="Military escalation">Military: strikes and blockades</option><option value="Military easing">Military: pauses and ceasefires</option><option value="Fed decision">Fed decisions</option><option value="tar">All tariffs</option><option value="Tariff escalation">Tariffs: new or higher</option><option value="Tariff easing">Tariffs: eased or paused</option></select></label>
+<label>Trade<select class="dash-select" id="f-strat">
+<option>Sell straddle</option><option data-fed>Sell straddle, 1.5x stop</option><option data-fed>Sell straddle, 1.25x stop</option><option>Sell capped straddle</option><option selected>Buy call spread</option><option>Sell far call spread</option></select></label>
+<label>Held for<select class="dash-select" id="f-hold"><option value="1">1 day</option><option value="5" selected>1 week (5 sessions)</option><option value="21">1 month (21 sessions)</option></select></label>
+<label>Year<select class="dash-select" id="f-year"><option value="all">2025 and 2026</option><option value="2026" selected>2026</option><option value="2025">2025</option></select></label>
+</div>
+<section class="ta-k" id="metrics" aria-label="Key metrics">
+<div><span>Net profit</span><b data-draw="k-net">—</b></div>
+<div><span>Average per trade</span><b data-draw="k-avg">—</b></div>
+<div><span>Win rate</span><b data-draw="k-win">—</b></div>
+<div><span>Best trade</span><b data-draw="k-best">—</b></div>
+<div><span>Worst trade</span><b data-draw="k-worst">—</b></div>
+<div><span>Maximum drawdown</span><b data-draw="k-dd">—</b></div>
+<div><span>Average premium</span><b data-draw="k-prem">—</b></div>
+<div><span>Average capital at risk</span><b data-draw="k-risk">—</b></div>
+</section>
+<section class="ta-c" id="per-trade" data-embeddable>
+<h2 id="h-trades">Profit on each trade</h2>
+<p class="mut">Bars are single trades in entry order. The line is the running total.</p>
+<div class="ta-plot" data-draw="bars" data-source="trades"></div>
+</section>
+<section class="ta-c" id="compare">
+<h2 id="h-compare">Every trade type for these announcements</h2>
+<p class="mut">Net profit for the year chosen. Tap one to see its trades.</p>
+<div class="ta-cmp" data-draw="compare"></div>
+</section>
+<section class="ta-c" id="list">
+<h2 id="h-list">Trade list</h2>
+<p class="mut" style="margin-bottom:10px">Newest first. Tap a trade for its dates, strikes and size.</p>
+<div data-draw="list"></div>
+</section>
+<section class="ta-c" id="notes">
+<h2 id="h-notes">How to read this</h2>
+<ul>
+<li>2026 has <b data-draw="n-esc">—</b> military strikes or blockades and <b data-draw="n-ease">—</b> pauses or ceasefires here. A campaign counts once, when it starts or changes, so daily strikes inside the Iran war are not separate trades. Some smaller actions, such as Ecuador in March, Iraq in July and the later Qeshm Island strikes in November, are not included.</li>
+<li>Military and tariff trades start at the close of the first session that could react. Fed trades start the day before the decision.</li>
+<li>Trades held for a week or a month can overlap, so their results are not independent and more than one contract can be open. Drawdown counts finished trades in the order they ended, so losses on trades still open could make it deeper.</li>
+<li>Capital at risk is the maximum loss for capped straddles and call spreads. For an uncapped straddle it is an estimated margin, and the loss can be larger.</li>
+<li>Stops are tested only on the one-day Fed trades, using hourly SPX prices, so real fills could be worse.</li>
+<li>None of these trades has passed the study's significance tests.</li>
+</ul>
+</section>
+</div>
+<script>
+const S = window.taState = {type: 'mil', strat: 'Buy call spread', hold: '5', year: '2026'};
+const $ = (id) => document.querySelectorAll('#' + id);
+const names = ['say-name','say-net','say-n','k-net','k-avg','k-win','k-best','k-worst','k-dd','k-prem','k-risk','bars','compare','list'];
+window.taSync = () => {
+  const fed = S.type === 'Fed decision';
+  if (fed) S.hold = '1'; else if (S.hold === '1') S.hold = '5';
+  if (!fed && S.strat.includes('stop')) S.strat = 'Sell straddle';
+  $('f-strat').forEach((s) => { s.querySelectorAll('[data-fed]').forEach((o) => { o.disabled = !fed; o.hidden = !fed; }); s.value = S.strat; });
+  $('f-hold').forEach((s) => { [...s.options].forEach((o) => { const off = (o.value === '1') !== fed; o.disabled = off; o.hidden = off; }); s.value = S.hold; });
+  names.forEach((n) => dash.draw(n));
+};
+for (const [id, k] of [['f-type', 'type'], ['f-strat', 'strat'], ['f-hold', 'hold'], ['f-year', 'year']])
+  $(id).forEach((e) => e.addEventListener('change', () => { S[k] = e.value; window.taSync(); }));
+</script>
+<script>
+dash.calc('summary', {
+  title: 'Totals by trade type',
+  description: 'Finished trades added up for each announcement group, trade, holding time and year.',
+  inputs: ['trades'],
+  fn: (trades) => {
+    const groups = {mil: ['Military escalation', 'Military easing'], tar: ['Tariff escalation', 'Tariff easing'], 'Military escalation': ['Military escalation'], 'Military easing': ['Military easing'], 'Tariff escalation': ['Tariff escalation'], 'Tariff easing': ['Tariff easing'], 'Fed decision': ['Fed decision']};
+    const out = [];
+    for (const [g, types] of Object.entries(groups)) for (const year of ['all', '2025', '2026']) {
+      const pool = trades.filter((t) => types.includes(t.type) && (year === 'all' || t.date.startsWith(year)));
+      const kinds = [...new Set(pool.map((t) => t.strategy + '|' + t.hold))];
+      for (const kind of kinds) {
+        const v = pool.filter((t) => t.strategy + '|' + t.hold === kind && t.pnl !== null && t.pnl !== '');
+        if (!v.length) continue;
+        const p = v.map((t) => +t.pnl), sum = (a) => a.reduce((x, y) => x + y, 0);
+        let eq = 0, peak = 0, dd = 0;
+        for (const t of [...v].sort((a, b) => a.exit < b.exit ? -1 : a.exit > b.exit ? 1 : a.entry < b.entry ? -1 : 1)) { eq += +t.pnl; peak = Math.max(peak, eq); dd = Math.min(dd, eq - peak); }
+        out.push({key: [g, kind, year].join('|'), strategy: v[0].strategy, hold: String(v[0].hold), n: v.length, net: sum(p), avg: Math.round(sum(p) / v.length), win: p.filter((x) => x > 0).length / v.length, best: Math.max(...p), worst: Math.min(...p), dd, prem: Math.round(sum(v.map((t) => +t.premium)) / v.length), risk: Math.round(sum(v.map((t) => +t.risk)) / v.length)});
+      }
+    }
+    return out;
+  },
+});
+dash.calc('counts', {
+  title: 'Military announcements in 2026',
+  description: 'Different announcements in the trade file, counted once each.',
+  inputs: ['trades'],
+  fn: (trades) => { const c = (k) => new Set(trades.filter((t) => t.type === k && t.date.startsWith('2026')).map((t) => t.date)).size; return [{esc: c('Military escalation'), ease: c('Military easing')}]; },
+});
+const S = window.taState;
+const usd = (x) => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
+const sgn = (x) => (x > 0 ? '+' : '') + usd(x);
+const day = d3.utcFormat('%-d %b %Y'), fmt = (s) => s ? day(new Date(s + 'T00:00:00Z')) : 'Not finished';
+const holds = {1: '1 day', 5: '1 week', 21: '1 month'};
+const groupName = {mil: 'military news', tar: 'tariff news', 'Military escalation': 'strikes or blockades', 'Military easing': 'pauses or ceasefires', 'Tariff escalation': 'new or higher tariffs', 'Tariff easing': 'tariff relief', 'Fed decision': 'Fed decisions'};
+const key = () => [S.type, S.strat, S.hold, S.year].join('|');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const mark = (e, src, field, where) => { e.dataset.source = src; e.dataset.field = field; e.dataset.where = where; return e; };
+const rows = () => { const d = dash.data('trades'); if (d.status !== 'ok') return null; const want = S.type === 'mil' ? 'Military' : S.type === 'tar' ? 'Tariff' : S.type; return d.data.filter((t) => t.type.startsWith(want) && t.strategy === S.strat && String(t.hold) === S.hold && (S.year === 'all' || t.date.startsWith(S.year))).sort((a, b) => a.entry < b.entry ? -1 : a.entry > b.entry ? 1 : 0); };
+const done = (t) => t.pnl !== null && t.pnl !== '';
+const stat = (name, field, f, color) => dash.draw(name, (e) => {
+  const d = dash.data('summary'), r = d.status === 'ok' ? d.data.find((x) => x.key === key()) : null;
+  if (!r) return e.replaceChildren('—');
+  e.replaceChildren(mark(el('span', color ? (r[field] < 0 ? 'neg' : 'pos') : '', f(r[field])), 'summary', field, 'key=' + key()));
+  e.firstChild.style.cssText = 'display:inline;font-size:inherit' + (color ? '' : ';color:inherit');
+});
+stat('say-net', 'net', sgn, true); stat('say-n', 'n', String);
+stat('k-net', 'net', sgn, true); stat('k-avg', 'avg', sgn, true); stat('k-win', 'win', (x) => Math.round(x * 100) + '%');
+stat('k-best', 'best', sgn); stat('k-worst', 'worst', sgn); stat('k-dd', 'dd', usd);
+stat('k-prem', 'prem', (x) => usd(Math.abs(x)) + (x < 0 ? ' paid' : ' received')); stat('k-risk', 'risk', usd);
+dash.draw('say-name', (e) => { e.textContent = S.strat + (S.type === 'Fed decision' ? ' before ' : ' after ') + groupName[S.type] + ', ' + holds[S.hold] + ', ' + (S.year === 'all' ? '2025 and 2026' : S.year); });
+for (const [n, f] of [['n-esc', 'esc'], ['n-ease', 'ease']]) dash.draw(n, (e) => {
+  const d = dash.data('counts');
+  if (d.status !== 'ok') return e.replaceChildren('—');
+  const s = el('span', '', String(d.data[0][f])); s.dataset.source = 'counts'; s.dataset.field = f; s.dataset.row = '0'; e.replaceChildren(s);
+});
+dash.draw('bars', (e) => {
+  const all = rows();
+  if (!all) return e.replaceChildren('—');
+  const v = all.filter(done), W = e.clientWidth || 340, H = 260, B = 24;
+  if (!v.length) return e.replaceChildren(el('p', 'mut', 'No finished trades for this choice.'));
+  let run = 0; const pts = v.map((t) => ({t, p: +t.pnl, c: run += +t.pnl}));
+  const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Profit on each of ' + v.length + ' trades, and the running total, ending at ' + sgn(run));
+  const y = d3.scaleLinear().domain(d3.extent([0, ...pts.flatMap((d) => [d.p, d.c])])).nice(5).range([H - B, 10]);
+  const x = d3.scaleBand().domain(d3.range(v.length)).range([46, W - 4]).paddingInner(0.25).paddingOuter(0.1);
+  const mid = (i) => x(i) + x.bandwidth() / 2;
+  const g = svg.append('g');
+  for (const k of y.ticks(5)) { g.append('line').attr('x1', 46).attr('x2', W).attr('y1', y(k)).attr('y2', y(k)).style('stroke', k === 0 ? 'var(--cds-chart-reference)' : 'var(--cds-chart-grid)'); g.append('text').attr('x', 40).attr('y', y(k) + 4).attr('text-anchor', 'end').text((k < 0 ? '−$' : '$') + Math.abs(k / 1000) + (k ? 'K' : '')); }
+  const bw = Math.min(x.bandwidth(), 28);
+  const bars = svg.append('g').selectAll('rect').data(pts).join('rect').attr('x', (d, i) => mid(i) - bw / 2).attr('width', bw).attr('y', (d) => Math.min(y(0), y(d.p))).attr('height', (d) => Math.max(1, Math.abs(y(d.p) - y(0)))).attr('rx', 2).style('fill', (d) => d.p < 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0]);
+  svg.append('path').attr('fill', 'none').attr('stroke-width', 2).style('stroke', 'var(--color-fg)').attr('d', d3.line((d, i) => mid(i), (d) => y(d.c))(pts));
+  svg.append('circle').attr('r', 4).attr('cx', mid(v.length - 1)).attr('cy', y(run)).style('fill', 'var(--color-fg)');
+  const mon = d3.utcFormat("%b '%y"), lab = [...new Set([0, Math.floor((v.length - 1) / 2), v.length - 1])];
+  lab.forEach((i, j) => svg.append('text').attr('x', j === 0 ? x(i) : j === lab.length - 1 ? W - 4 : mid(i)).attr('y', H - 6).attr('text-anchor', j === 0 ? 'start' : j === lab.length - 1 ? 'end' : 'middle').text(mon(new Date(v[i].entry + 'T00:00:00Z'))));
+  const tip = el('div', 'ta-tip'); tip.hidden = true;
+  const show = (ev) => {
+    const px = d3.pointer(ev, svg.node())[0], i = Math.max(0, Math.min(v.length - 1, Math.round((px - mid(0)) / (x.step() || 1)))), d = pts[i];
+    bars.style('opacity', (_, j) => j === i ? 1 : 0.45);
+    tip.replaceChildren(el('div', 'mut', fmt(d.t.entry)), el('div', '', d.t.event), el('b', '', sgn(d.p)), el('div', 'mut', 'Running total ' + sgn(d.c)));
+    tip.hidden = false; tip.style.left = Math.max(0, Math.min(W - 212, mid(i) - 105)) + 'px';
+  };
+  svg.on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; bars.style('opacity', 1); });
+  e.replaceChildren(svg.node(), tip);
+});
+dash.draw('compare', (e) => {
+  const d = dash.data('summary');
+  if (d.status !== 'ok') return e.replaceChildren();
+  const r = d.data.filter((x) => x.key.startsWith(S.type + '|') && x.key.endsWith('|' + S.year)).sort((a, b) => b.net - a.net);
+  const lo = Math.min(0, ...r.map((x) => x.net)), hi = Math.max(0, ...r.map((x) => x.net)), at = (v) => (v - lo) / (hi - lo || 1) * 100;
+  e.replaceChildren(...r.map((x) => {
+    const b = el('button', 'ta-row'); b.type = 'button'; b.setAttribute('aria-pressed', x.strategy === S.strat && x.hold === S.hold);
+    const n = el('span', 'nm', x.strategy); n.append(el('small', '', holds[x.hold] + ', ' + x.n + ' trades, ' + Math.round(x.win * 100) + '% won'));
+    const t = el('span', 'tr'), i = el('i'), u = el('u'); u.style.left = at(0) + '%';
+    i.style.cssText = `left:${Math.min(at(0), at(x.net))}%;width:${Math.abs(at(x.net) - at(0))}%;background:${x.net < 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0]}`; t.append(i, u);
+    b.append(n, t, mark(el('span', 'v', sgn(x.net)), 'summary', 'net', 'key=' + x.key));
+    b.onclick = () => { S.strat = x.strategy; S.hold = x.hold; window.taSync(); };
+    return b;
+  }));
+});
+dash.draw('list', (e) => {
+  const v = rows();
+  if (!v) return e.replaceChildren('—');
+  e.replaceChildren(...[...v].reverse().map((t) => {
+    const d = el('details'), s = el('summary'), n = el('span', '', t.event), id = 'id=' + t.id;
+    n.append(el('small', '', fmt(t.date) + ', ' + t.type.toLowerCase().replace('fed', 'Fed')));
+    const p = el('span', 'v ' + (done(t) ? (+t.pnl < 0 ? 'neg' : 'pos') : ''), done(t) ? sgn(+t.pnl) : 'Not finished');
+    if (done(t)) mark(p, 'trades', 'pnl', id);
+    s.append(n, p); d.append(s);
+    const dl = el('dl'), add = (k, txt, f) => { const w = el('div'), dd = el('dd'); const q = el('span', '', txt); if (f) mark(q, 'trades', f, id); dd.append(q); w.append(el('dt', '', k), dd); dl.append(w); };
+    const lvl = (x) => (+x).toLocaleString('en-US', {maximumFractionDigits: 1});
+    add('Entered', fmt(t.entry), 'entry'); add('SPX at entry', lvl(t.spx_in), 'spx_in');
+    if (done(t)) {
+      add('Ended', fmt(t.exit), 'exit'); add('SPX at end', lvl(t.spx_out), 'spx_out'); add('Strikes', t.strikes, 'strikes');
+      add(+t.premium < 0 ? 'Premium paid' : 'Premium received', usd(Math.abs(t.premium)), null);
+      add(t.strategy.startsWith('Sell straddle') ? 'Estimated margin' : 'Maximum loss', usd(+t.risk), 'risk');
+      if (t.strategy.includes('stop')) add('Stop', t.stopped ? 'Hit in the hour from ' + t.stopped : 'Not hit', null);
+    }
+    d.append(dl); return d;
+  }));
+});
+window.taSync();
+</script>
